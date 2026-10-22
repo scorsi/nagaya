@@ -31,6 +31,9 @@
         direnv = {
           enable = true;
           nix-direnv.enable = true;
+          # A nix-direnv reload runs one `nix build` per flake input to root it: a flake with a few
+          # dozen inputs takes just over the 5s default, so the warning fired on every reload.
+          config.global.warn_timeout = "15s";
         };
       };
     };
