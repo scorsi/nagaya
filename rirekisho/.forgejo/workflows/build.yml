@@ -1,6 +1,6 @@
-# Builds the site and its PDFs on every push and publishes them into /var/lib/rirekisho on ishizue,
-# which Caddy serves on the tailnet (sekkeizu's modules/nixos/rirekisho.nix: the runner may write
-# there and nowhere else).
+# Builds the site and its PDFs on every push and publishes them into /var/lib/rirekisho on
+# hashira-02, which genkan serves (sekkeizu's modules/nixos/rirekisho.nix: the runner may write
+# there and nowhere else). Hence that machine's own runner label.
 #
 # RIREKISHO_SITE is left unset until the résumé has a public address: the PDF's QR code would
 # otherwise point recruiters to a tailnet name they can't reach.
@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    runs-on: linux
+    runs-on: hashira-02
     steps:
       - uses: https://code.forgejo.org/actions/checkout@v4
       # RIREKISHO_EMAIL and RIREKISHO_PHONE come from sops on ishizue (sekkeizu-private,
