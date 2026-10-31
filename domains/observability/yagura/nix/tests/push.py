@@ -26,7 +26,7 @@ else:
 record_bytes = json.dumps(record, separators=(",", ":"))
 wire_stream = "".join(f"\\{byte:03o}" for byte in stream)
 text = f'node: "{node}" stream_id: "{wire_stream}" first_seq: 1 records: {json.dumps(record_bytes)}\n'
-text += f'status {{ version: "vm-y0" spool_bytes: 1024 spool_limit_bytes: 4096 paused: {paused} oldest_unacked_ns: {time.time_ns()} }}\n'
+text += f'status {{ version: "vm-node-state" spool_bytes: 1024 spool_limit_bytes: 4096 paused: {paused} oldest_unacked_ns: {time.time_ns()} }}\n'
 protobuf = subprocess.check_output(["protoc", f"--encode={store}.v1.PushRequest", f"--proto_path={proto}", f"{store}/v1/ingest.proto"], input=text.encode())
 body = subprocess.check_output(["zstd", "-q", "-c"], input=protobuf)
 request = urllib.request.Request(f"https://localhost:{port}/v1/push", data=body, headers={

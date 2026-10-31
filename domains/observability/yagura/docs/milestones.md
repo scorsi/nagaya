@@ -19,7 +19,7 @@ are implemented. The visual shell is deliberately plain for the owner's upcoming
 design. The separate Playwright suite covers real WebAuthn ceremonies and management flows
 against a TLS-authenticated status fixture.
 
-`checks.x86_64-linux.vm-y0` passed in Kajiba run `01M69RSC1XN7D4P81NRX7SSGZ3` (exit 0).
+`checks.x86_64-linux.vm-node-state` passed in Kajiba run `01M69S5WRNB6FPCM4GS6K4P8XA` (exit 0).
 The VM runs the packaged yagura service and Chromium against actual masu/nisshi stores:
 genuine protobuf/zstd pushes, reader-authenticated HTTPS status, WebAuthn enrollment,
 receiving and silent streams, paused/running snapshots, disk values, stopping nisshi while
