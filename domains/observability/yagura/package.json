@@ -1,0 +1,4 @@
+{
+  "name": "yagura", "private": true, "type": "module", "packageManager": "pnpm@11.27.0",
+  "scripts": { "dev": "pnpm --filter @yagura/app dev", "build": "pnpm --filter @yagura/app build", "check": "pnpm --filter @yagura/app check", "test": "pnpm --filter @yagura/app test", "test:e2e": "pnpm --filter @yagura/app test:e2e" }
+}
