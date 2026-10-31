@@ -8,6 +8,8 @@ import { configuration } from '../../../server/config.ts';
 export const SESSION_COOKIE = '__Host-yagura-session';
 export const CHALLENGE_COOKIE = '__Host-yagura-challenge';
 export const cookieOptions = { path: '/', httpOnly: true, secure: true, sameSite: 'strict' as const };
+// Match Kajiba's ES256/RS256 policy instead of the runtime's experimental algorithm defaults.
+const REGISTRATION_ALGORITHMS = [-7, -257];
 export function validSession(state: State, token: string | undefined): boolean {
   return !!token && (state.sessions[hash(token)] ?? 0) > Date.now();
 }
@@ -30,7 +32,7 @@ export async function begin(kind: 'register' | 'login', enrollment: unknown, ses
     const authorization = kind === 'register' ? authorized(state, enrollment, sessionToken) : {};
     if (kind === 'login' && !state.credentials.length) error(401, 'Run yagura enroll on the host first');
     const options = kind === 'register'
-      ? await generateRegistrationOptions({ rpName: 'yagura', rpID: config.rpID, userName: 'owner', userID: Buffer.from(state.owner, 'base64url'), attestationType: 'none', excludeCredentials: state.credentials.map(c => ({ id: c.id })), authenticatorSelection: { residentKey: 'required', userVerification: 'required' } })
+      ? await generateRegistrationOptions({ rpName: 'yagura', rpID: config.rpID, userName: 'owner', userID: Buffer.from(state.owner, 'base64url'), attestationType: 'none', supportedAlgorithmIDs: REGISTRATION_ALGORITHMS, excludeCredentials: state.credentials.map(c => ({ id: c.id })), authenticatorSelection: { residentKey: 'required', userVerification: 'required' } })
       : await generateAuthenticationOptions({ rpID: config.rpID, userVerification: 'required' });
     state.ceremonies[hash(token)] = { kind, challenge: options.challenge, expires: Date.now() + CEREMONY_MS, ...authorization };
     return options;
@@ -51,7 +53,7 @@ export async function finish(kind: 'register' | 'login', challengeToken: string 
         if (ceremony.enrollment) {
           if (!state.enrollment || state.enrollment.hash !== ceremony.enrollment || state.enrollment.expires <= Date.now()) throw new Error('Enrollment revoked');
         } else if (!sessionToken || ceremony.session !== hash(sessionToken) || !validSession(state, sessionToken)) throw new Error('Session expired');
-        const result = await verifyRegistrationResponse({ response: response as RegistrationResponseJSON, expectedChallenge: ceremony.challenge, expectedOrigin: config.origin, expectedRPID: config.rpID, requireUserVerification: true });
+        const result = await verifyRegistrationResponse({ response: response as RegistrationResponseJSON, expectedChallenge: ceremony.challenge, expectedOrigin: config.origin, expectedRPID: config.rpID, requireUserVerification: true, supportedAlgorithmIDs: REGISTRATION_ALGORITHMS });
         if (!result.verified) throw new Error('Passkey verification failed');
         const credential = result.registrationInfo.credential;
         if (state.credentials.some(c => c.id === credential.id) || state.credentials.length >= 16) throw new Error('Passkey already registered or limit reached');
