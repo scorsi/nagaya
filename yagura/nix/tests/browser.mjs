@@ -47,5 +47,5 @@ try {
       await expect(page.getByRole('region', { name: 'masu' }).getByRole('table')).toBeVisible();
     } else throw new Error(`Unknown browser test mode ${mode}`);
   }
-  console.log(`PASS vm-y0 browser ${mode}`);
+  console.log(`PASS vm-node-state browser ${mode}`);
 } finally { await context.close(); await browser.close(); }

@@ -123,8 +123,9 @@ Only the origin and state directory are needed by the CLI; it does not read the 
 
 `pnpm test` covers the file transactions across separate processes, recovery revocation,
 corrupt-state refusal, status parsing and integer precision, silence and configuration checks.
-`pnpm test:e2e` runs Playwright against the production build with a virtual authenticator and
-a TLS status fixture. Run `pnpm build` first and install Chromium with
+`pnpm test:e2e` runs feature-oriented Playwright specs for enrollment, passkey login and
+management, recovery, and node-state display. Each test starts fresh private state and a
+production server, with a virtual authenticator and a TLS status fixture. Run `pnpm build` first and install Chromium with
 `pnpm --filter @yagura/app exec playwright install chromium` (or set
 `PLAYWRIGHT_BROWSERS_PATH` to an existing compatible installation). The browser test also needs
 `openssl` on `PATH`; it creates its certificates and secrets in a temporary directory.
@@ -137,7 +138,7 @@ file, fsync and atomic rename; malformed state is never silently replaced.
 
 No query APIs, charts, product-specific views, PATs or mTLS are included in Y0.
 
-The Linux `vm-y0` check starts actual masu/nisshi stores and the packaged yagura service in
+The Linux `vm-node-state` check starts actual masu/nisshi stores and the packaged yagura service in
 one NixOS VM. It pushes real protobuf/zstd batches, enrolls a virtual passkey through the UI,
 checks receive freshness, paused/running agent snapshots and disk values, then verifies
 silence after delivery stops and the UI state when nisshi is stopped. The stores are test-only
@@ -146,10 +147,10 @@ flake inputs; yagura's runtime still depends only on their HTTP contracts.
 Run the VM on a Kajiba runner with KVM (new files must be staged for `--worktree`):
 
 ```sh
-kajiba ci run --worktree --repo scorsi/yagura --system x86_64-linux --check vm-y0 --detach
+kajiba ci run --worktree --repo scorsi/yagura --system x86_64-linux --check vm-node-state --detach
 kajiba ci watch <run-id>
 ```
 
 Y0 acceptance passed on `x86_64-linux` on 2026-10-31 in Kajiba run
-`01M69RSC1XN7D4P81NRX7SSGZ3` (exit 0). This real-store VM test complements the separate browser
+`01M69S5WRNB6FPCM4GS6K4P8XA` (exit 0). This real-store VM test complements the separate browser
 fixture test; it does not deploy yagura.

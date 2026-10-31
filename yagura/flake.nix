@@ -1,7 +1,7 @@
 {
   description = "yagura — observability UI";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
-  # Test-only: Y0 verifies the public status contracts against real stores.
+  # Test-only: node-state integration verifies the public status contracts against real stores.
   inputs.masu = {
     url = "git+https://kajiba.uchi.scorsi.dev/scorsi/masu.git";
     inputs.nixpkgs.follows = "nixpkgs";
@@ -42,7 +42,7 @@
       module-eval = pkgs.writeText "yagura-module-eval" (builtins.unsafeDiscardStringContext moduleEval.config.system.build.toplevel.drvPath);
       package = self.packages.${system}.yagura;
     } // nixpkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-      vm-y0 = import ./nix/tests/y0.nix {
+      vm-node-state = import ./nix/tests/node-state.nix {
         inherit pkgs self masu nisshi;
       };
     });

@@ -2,7 +2,7 @@
 let
   inherit (pkgs) lib;
   package = self.packages.${pkgs.stdenv.hostPlatform.system}.yagura;
-  certs = pkgs.runCommand "yagura-y0-certs" { nativeBuildInputs = [ pkgs.openssl ]; } ''
+  certs = pkgs.runCommand "yagura-node-state-certs" { nativeBuildInputs = [ pkgs.openssl ]; } ''
     mkdir "$out"
     cd "$out"
     openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj /CN=yagura-test-ca \
@@ -26,7 +26,7 @@ let
     ${builtins.hashString "sha256" "test-reader-token"} = "reader";
   };
   suite = pkgs.stdenvNoCC.mkDerivation {
-    pname = "yagura-y0-browser";
+    pname = "yagura-node-state-browser";
     inherit (package) version src pnpmDeps;
     nativeBuildInputs = [ pkgs.nodejs_24 pkgs.pnpm pkgs.pnpmConfigHook ];
     dontBuild = true;
@@ -40,7 +40,7 @@ let
   browser = "env PLAYWRIGHT_BROWSERS_PATH=${pkgs.playwright-driver.browsers} PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true node ${suite}/apps/yagura/browser.mjs";
 in
 pkgs.testers.runNixOSTest {
-  name = "yagura-y0";
+  name = "yagura-node-state";
   nodes.machine = {
     imports = [ self.nixosModules.default masu.nixosModules.default nisshi.nixosModules.default ];
     virtualisation.memorySize = 2048;
