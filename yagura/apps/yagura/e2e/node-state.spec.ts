@@ -4,7 +4,15 @@ test('node state shows delivery and stale snapshots without exposing reader cred
   await app.register();
   await expect(page.getByRole('heading', { name: 'yagura · node state' })).toBeVisible();
   const fresh = page.getByRole('row').filter({ hasText: 'fresh' });
-  await expect(fresh).toContainText('receiving'); await expect(fresh).toContainText('Paused');
+  await expect(fresh).toHaveCount(1);
+  await expect(fresh.getByRole('cell').nth(1)).toHaveText('receiving');
+  await expect(fresh.getByText('Paused', { exact: true })).toHaveCount(1);
+  await fresh.getByText('2 known streams', { exact: true }).click();
+  const streams = fresh.locator('details');
+  await expect(streams.getByRole('listitem')).toHaveCount(2);
+  await expect(streams).toContainText(Buffer.alloc(16, 1).toString('base64'));
+  await expect(streams).toContainText(Buffer.alloc(16, 3).toString('base64'));
+  await expect(streams).toContainText('Ack 7'); await expect(streams).toContainText('Ack 42');
   const silent = page.getByRole('row').filter({ hasText: 'silent' });
   await expect(silent.getByRole('cell').nth(1)).toHaveText('silent');
   await expect(silent).toContainText('Unknown (no snapshot)');

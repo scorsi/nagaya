@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseStatus, receiveState, timestamp } from '../server/status.ts';
+import { groupNodes, parseStatus, receiveState, timestamp } from '../server/status.ts';
 import { configuration } from '../server/config.ts';
 
 const stream = { node: 'node-a', streamId: 'AQEBAQEBAQEBAQEBAQEBAQ==', ackedSeq: '18446744073709551615', lastReceiveNs: '1793430000000000001', lastRecordNs: '1793400000000000000' };
@@ -22,6 +22,47 @@ test('silence uses receive time, not historical record time; zero is unknown', (
   assert.equal(receiveState(stream.lastReceiveNs, now + 600001, 600), 'silent');
   assert.equal(receiveState('0', now, 600), 'unknown');
   assert.equal(timestamp(stream.lastReceiveNs), new Date(now).toISOString());
+});
+
+test('node delivery uses all known streams without repeating its agent snapshot', () => {
+  const old = { ...stream, streamId: Buffer.alloc(16, 2).toString('base64'), ackedSeq: '7', lastReceiveNs: '1793420000000000000', lastRecordNs: '1793440000000000000' };
+  const unknown = { ...stream, streamId: Buffer.alloc(16, 3).toString('base64'), lastReceiveNs: '0', lastRecordNs: '0' };
+  const now = Number(BigInt(stream.lastReceiveNs) / 1_000_000n);
+  for (const streams of [[old, stream, unknown], [unknown, stream, old]]) {
+    const status = parseStatus({ streams, agents: { 'node-a': { paused: true } } });
+    const nodes = groupNodes(status);
+    assert.equal(nodes.length, 1);
+    const node = nodes[0];
+    assert.equal(node.node, 'node-a');
+    assert.equal(node.lastReceiveNs, stream.lastReceiveNs);
+    assert.equal(node.lastRecordNs, old.lastRecordNs);
+    assert.equal(receiveState(node.lastReceiveNs, now, 600), 'receiving');
+    assert.equal(node.agent, status.agents['node-a']);
+    assert.deepEqual(node.streams.map(s => [s.streamId, s.ackedSeq]), streams.map(s => [s.streamId, s.ackedSeq]));
+  }
+  const [silent] = groupNodes(parseStatus({ streams: [old, unknown] }));
+  assert.equal(receiveState(silent.lastReceiveNs, now, 600), 'silent');
+  assert.equal(silent.agent, null);
+  const [empty] = groupNodes(parseStatus({ streams: [unknown] }));
+  assert.equal(receiveState(empty.lastReceiveNs, now, 600), 'unknown');
+  assert.equal(empty.lastRecordNs, '0');
+  assert.deepEqual(groupNodes(parseStatus({})), []);
+});
+
+test('node timestamps keep nanosecond precision and treat zero as unknown, not newer than negative times', () => {
+  const streams = [
+    { ...stream, lastReceiveNs: '9223372036854000001', lastRecordNs: '-2' },
+    { ...stream, streamId: Buffer.alloc(16, 2).toString('base64'), lastReceiveNs: '9223372036854000002', lastRecordNs: '-1' },
+    { ...stream, streamId: Buffer.alloc(16, 3).toString('base64'), lastReceiveNs: '0', lastRecordNs: '0' },
+    { ...stream, node: 'node-b', lastReceiveNs: '-2', lastRecordNs: '-2' },
+    { ...stream, node: 'node-b', streamId: Buffer.alloc(16, 4).toString('base64'), lastReceiveNs: '-1', lastRecordNs: '0' }
+  ];
+  for (const input of [streams, [...streams].reverse()]) {
+    const nodes = groupNodes(parseStatus({ streams: input }));
+    assert.deepEqual(nodes.map(node => [node.node, node.lastReceiveNs, node.lastRecordNs]), [
+      ['node-a', '9223372036854000002', '-1'], ['node-b', '-1', '-2']
+    ]);
+  }
 });
 
 test('malformed upstream state is refused, including overflow and wrong wire types', () => {

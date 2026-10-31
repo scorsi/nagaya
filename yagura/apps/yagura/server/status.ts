@@ -5,6 +5,7 @@ import type { StoreConfig } from './config.ts';
 export interface Stream { node: string; streamId: string; ackedSeq: string; lastReceiveNs: string; lastRecordNs: string }
 export interface Agent { version: string; spoolBytes: string; spoolLimitBytes: string; paused: boolean; oldestUnackedNs: string }
 export interface Status { streams: Stream[]; agents: Record<string, Agent>; diskFreeBytes: string; diskReserveBytes: string }
+export interface NodeStatus { node: string; lastReceiveNs: string; lastRecordNs: string; streams: Stream[]; agent: Agent | null }
 export type StoreResult = { name: string; status: Status; error: null } | { name: string; status: null; error: string };
 const object = (value: unknown): Record<string, unknown> => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Invalid store status');
@@ -46,6 +47,22 @@ export function parseStatus(input: unknown): Status {
 export function receiveState(ns: string, now: number, silentSeconds: number): 'unknown' | 'silent' | 'receiving' {
   if (ns === '0') return 'unknown';
   return BigInt(now) * 1_000_000n - BigInt(ns) > BigInt(silentSeconds) * 1_000_000_000n ? 'silent' : 'receiving';
+}
+export function groupNodes(status: Status): NodeStatus[] {
+  const nodes = new Map<string, NodeStatus>();
+  for (const stream of status.streams) {
+    let node = nodes.get(stream.node);
+    if (!node) {
+      node = { node: stream.node, lastReceiveNs: '0', lastRecordNs: '0', streams: [], agent: status.agents[stream.node] ?? null };
+      nodes.set(stream.node, node);
+    }
+    node.streams.push(stream);
+    for (const field of ['lastReceiveNs', 'lastRecordNs'] as const) {
+      const value = stream[field];
+      if (value !== '0' && (node[field] === '0' || BigInt(value) > BigInt(node[field]))) node[field] = value;
+    }
+  }
+  return [...nodes.values()].sort((a, b) => a.node.localeCompare(b.node));
 }
 export function timestamp(ns: string): string {
   if (ns === '0') return 'Unknown';

@@ -34,7 +34,10 @@ export const test = base.extend<{ app: AppFixture }>({
     const now = BigInt(Date.now()) * 1_000_000n;
     const stream = (node: string, ns: bigint) => ({ node, streamId: Buffer.alloc(16, node === 'fresh' ? 1 : 2).toString('base64'), ackedSeq: '42', lastReceiveNs: ns.toString(), lastRecordNs: ns.toString() });
     const payload = {
-      streams: [stream('fresh', now), stream('silent', now - 1_200_000_000_000n)],
+      streams: [
+        { ...stream('fresh', now - 1_200_000_000_000n), streamId: Buffer.alloc(16, 3).toString('base64'), ackedSeq: '7' },
+        stream('fresh', now), stream('silent', now - 1_200_000_000_000n)
+      ],
       agents: { fresh: { version: 'e2e', spoolBytes: '1024', spoolLimitBytes: '4096', paused: true, oldestUnackedNs: now.toString() } },
       diskFreeBytes: '123456', diskReserveBytes: '2048'
     };
