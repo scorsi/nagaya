@@ -32,7 +32,7 @@ export async function begin(kind: 'register' | 'login', enrollment: unknown, ses
     const authorization = kind === 'register' ? authorized(state, enrollment, sessionToken) : {};
     if (kind === 'login' && !state.credentials.length) error(401, 'Run yagura enroll on the host first');
     const options = kind === 'register'
-      ? await generateRegistrationOptions({ rpName: 'yagura', rpID: config.rpID, userName: 'owner', userID: Buffer.from(state.owner, 'base64url'), attestationType: 'none', supportedAlgorithmIDs: REGISTRATION_ALGORITHMS, excludeCredentials: state.credentials.map(c => ({ id: c.id })), authenticatorSelection: { residentKey: 'required', userVerification: 'required' } })
+      ? await generateRegistrationOptions({ rpName: 'yagura', rpID: config.rpID, userName: 'owner', userDisplayName: 'owner', userID: Buffer.from(state.owner, 'base64url'), attestationType: 'none', supportedAlgorithmIDs: REGISTRATION_ALGORITHMS, excludeCredentials: state.credentials.map(c => ({ id: c.id })), authenticatorSelection: { residentKey: 'required', userVerification: 'required' } })
       : await generateAuthenticationOptions({ rpID: config.rpID, userVerification: 'required' });
     state.ceremonies[hash(token)] = { kind, challenge: options.challenge, expires: Date.now() + CEREMONY_MS, ...authorization };
     return options;
