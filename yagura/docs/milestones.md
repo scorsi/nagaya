@@ -12,13 +12,19 @@ test stores).
 - **Done when**: login with a passkey; the screen shows a node going silent and an agent
   pausing, against test stores.
 
-### Progress — 2026-10-31
+### Completed — 2026-10-31
 
 The minimal SSR app, enrollment and recovery CLI, passkey management and node-state screen
 are implemented. The visual shell is deliberately plain for the owner's upcoming Svelte
-design. Browser acceptance exercises real WebAuthn ceremonies with Chromium's virtual
-authenticator and a TLS-authenticated status fixture. Y0 is **not closed**: the NixOS VM test
-against real stores remains to be implemented and run. No deployment is included.
+design. The separate Playwright suite covers real WebAuthn ceremonies and management flows
+against a TLS-authenticated status fixture.
+
+`checks.x86_64-linux.vm-y0` passed in Kajiba run `01M69RSC1XN7D4P81NRX7SSGZ3` (exit 0).
+The VM runs the packaged yagura service and Chromium against actual masu/nisshi stores:
+genuine protobuf/zstd pushes, reader-authenticated HTTPS status, WebAuthn enrollment,
+receiving and silent streams, paused/running snapshots, disk values, stopping nisshi while
+masu stays readable, and integrity verification of both stores. Y0 acceptance is complete;
+no deployment or Y1 work is included.
 
 ## Y1 — Metrics (needs masu-query)
 

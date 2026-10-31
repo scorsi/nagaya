@@ -5,9 +5,9 @@
 
 *物見櫓 (monomi-yagura): the watchtower, from which the whole quarter is seen at once.*
 
-**Status:** Y0 implementation in progress: minimal SvelteKit SSR UI, passkeys and store status.
-The visual shell is temporary; the owner is preparing the app design to integrate.
-Y0 remains open until its NixOS integration test runs against real stores.
+**Status:** Y0 implemented and acceptance-tested: minimal SvelteKit SSR UI, passkeys and
+store status. The visual shell is temporary; the owner is preparing the app design to
+integrate. The real-store NixOS integration test passes; yagura has not been deployed.
 
 ## Role
 
@@ -135,6 +135,21 @@ yagura and any enrollment command before removing that empty lock directory, the
 Do not remove the lock while a writer is running. The state itself is written by temporary
 file, fsync and atomic rename; malformed state is never silently replaced.
 
-No query APIs, charts, product-specific views, PATs or mTLS are included in Y0. The remaining
-acceptance gate is a NixOS VM test with real masu/nisshi stores; the browser fixture is not a
-substitute for that integration test.
+No query APIs, charts, product-specific views, PATs or mTLS are included in Y0.
+
+The Linux `vm-y0` check starts actual masu/nisshi stores and the packaged yagura service in
+one NixOS VM. It pushes real protobuf/zstd batches, enrolls a virtual passkey through the UI,
+checks receive freshness, paused/running agent snapshots and disk values, then verifies
+silence after delivery stops and the UI state when nisshi is stopped. The stores are test-only
+flake inputs; yagura's runtime still depends only on their HTTP contracts.
+
+Run the VM on a Kajiba runner with KVM (new files must be staged for `--worktree`):
+
+```sh
+kajiba ci run --worktree --repo scorsi/yagura --system x86_64-linux --check vm-y0 --detach
+kajiba ci watch <run-id>
+```
+
+Y0 acceptance passed on `x86_64-linux` on 2026-10-31 in Kajiba run
+`01M69RSC1XN7D4P81NRX7SSGZ3` (exit 0). This real-store VM test complements the separate browser
+fixture test; it does not deploy yagura.
