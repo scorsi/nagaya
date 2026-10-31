@@ -5,9 +5,9 @@
 
 *物見櫓 (monomi-yagura): the watchtower, from which the whole quarter is seen at once.*
 
-**Status:** Y0 implemented and acceptance-tested: minimal SvelteKit SSR UI, passkeys and
-store status. The visual shell is temporary; the owner is preparing the app design to
-integrate. The real-store NixOS integration test passes; yagura has not been deployed.
+**Status:** Y0 implemented and acceptance-tested: SvelteKit SSR UI, passkeys and store
+status. The visual shell follows Kajiba's palette and compact navigation, with collapsible
+source sections and system/light/dark themes. The real-store NixOS integration test passes.
 
 ## Role
 
@@ -127,7 +127,7 @@ Only the origin and state directory are needed by the CLI; it does not read the 
 `pnpm test` covers the file transactions across separate processes, recovery revocation,
 corrupt-state refusal, status parsing and integer precision, silence and configuration checks.
 `pnpm test:e2e` runs feature-oriented Playwright specs for enrollment, passkey login and
-management, recovery, and node-state display. Each test starts fresh private state and a
+management, recovery, node-state display, and navigation/theme preferences. Each test starts fresh private state and a
 production server, with a virtual authenticator and a TLS status fixture. Run `pnpm build` first and install Chromium with
 `pnpm --filter @yagura/app exec playwright install chromium` (or set
 `PLAYWRIGHT_BROWSERS_PATH` to an existing compatible installation). The browser test also needs
