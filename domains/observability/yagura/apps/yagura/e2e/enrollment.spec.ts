@@ -24,6 +24,8 @@ test('USB passkey enrollment previews an unused link and creates a secure sessio
   expect(options.pubKeyCredParams).toEqual([{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }]);
   expect(options.authenticatorSelection).toMatchObject({ residentKey: 'required', userVerification: 'required' });
   expect(options.attestation).toBe('none');
+  // Apple's passkey API (Firefox/Zen on macOS) hangs on an empty displayName.
+  expect(options.user).toMatchObject({ name: 'owner', displayName: 'owner' });
   await expect(page).toHaveURL(origin + '/');
   const { credentials } = await app.cdp.send('WebAuthn.getCredentials', { authenticatorId });
   expect(credentials).toHaveLength(1); expect(credentials[0].isResidentCredential).toBe(true);
