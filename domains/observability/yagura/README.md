@@ -70,8 +70,11 @@ certificate and hostname verification are always enabled. Store redirects are re
 `YAGURA_SILENT_SECONDS` defaults to 600. The status page refreshes every 15 seconds.
 
 An agent's spool and paused state are snapshots from its last accepted push, not live probes.
-Silence uses the last receive time, not the record timestamp. No streams or an unreachable
-store means **unknown**, and a restored stream with receive time zero is also unknown.
+Each node appears once per store: silence uses its latest nonzero receive time across all
+known streams, not the record timestamp. Stream IDs, acknowledgements and individual times
+remain available in the node's details; the newest record time is the maximum across streams.
+No streams or an unreachable store means **unknown**; a node whose streams all have receive
+time zero is also unknown, for example after a restore.
 
 ## Build and run
 
