@@ -11,11 +11,11 @@
   }
 </script>
 <svelte:head><title>Passkeys · yagura</title></svelte:head>
-<main><header><h1>Passkeys</h1><a href="/">Node state</a></header>
+<main id="main" tabindex="-1" class="account-page"><header class="page-heading"><div><p class="eyebrow">Account / security</p><h1>Passkeys</h1></div><a href="/">Node state</a></header>
 <p>Keep a second passkey as a backup. Removing a passkey signs out every session.</p>
-<ul>{#each data.passkeys as key}<li><strong>{key.name}</strong> · added {key.createdAt} <button disabled={busy || data.passkeys.length <= 1} onclick={() => remove(key.id)}>Remove {key.name}</button></li>{/each}</ul>
+<ul class="passkey-list">{#each data.passkeys as key}<li><div><strong>{key.name}</strong><p class="muted">Added {key.createdAt}</p></div> <button disabled={busy || data.passkeys.length <= 1} onclick={() => remove(key.id)}>Remove {key.name}</button></li>{/each}</ul>
 {#if data.passkeys.length <= 1}<p class="muted">Add another passkey before removing the last one.</p>{/if}
 <p><label>Passkey name (optional) <input bind:value={name} maxlength="64" placeholder="e.g. phone" /></label></p>
-<button onclick={add} disabled={busy}>Add passkey</button>
+<button class="primary" onclick={add} disabled={busy}>Add passkey</button>
 {#if message}<p role="alert">{message}</p>{/if}
 </main>
