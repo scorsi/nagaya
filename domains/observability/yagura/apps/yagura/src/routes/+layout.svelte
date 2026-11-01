@@ -1,41 +1,28 @@
 <script lang="ts">
   import './style.css';
-  import { onMount, tick } from 'svelte';
+  import { tick } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { post } from '#lib/passkeys.ts';
+  import Icon from '#lib/components/Icon.svelte';
+  import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
-  let { children } = $props();
+  let { data, children } = $props();
   let menuOpen = $state(false);
-  let menuButton: HTMLButtonElement;
-  let navigation = $state<HTMLElement>();
-  let theme = $state('system');
+  let menuButton = $state<HTMLButtonElement>();
+  let overview = $state<HTMLElement>();
   let busy = $state(false);
   let message = $state('');
   const publicPage = $derived(['/login', '/enroll'].includes(page.url.pathname));
-  const location = $derived(page.url.pathname === '/' ? 'node state' : page.url.pathname === '/passkeys' ? 'passkeys' : page.url.pathname === '/enroll' ? 'enrollment' : 'sign in');
+  const location = $derived(page.url.pathname === '/-/account' ? 'account' : 'node state');
+  const navLink = 'nav-link';
 
-  onMount(() => { theme = document.documentElement.dataset.theme ?? 'system'; });
   afterNavigate(() => { menuOpen = false; message = ''; });
-  $effect(() => {
-    if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = previous; };
-  });
   async function toggleMenu() {
     menuOpen = !menuOpen;
     await tick();
-    if (menuOpen) navigation?.querySelector<HTMLAnchorElement>('a')?.focus();
-    else menuButton.focus({ preventScroll: true });
-  }
-  function changeTheme() {
-    if (theme === 'system') delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = theme;
-    try {
-      if (theme === 'system') localStorage.removeItem('yagura-theme');
-      else localStorage.setItem('yagura-theme', theme);
-    } catch { /* The chosen theme still applies when browser storage is unavailable. */ }
+    if (menuOpen) overview?.querySelector<HTMLAnchorElement>('a')?.focus();
+    else menuButton?.focus({ preventScroll: true });
   }
   async function logout() {
     busy = true; message = '';
@@ -45,28 +32,43 @@
 </script>
 
 <svelte:window onkeydown={(event) => { if (event.key === 'Escape' && menuOpen) { event.preventDefault(); void toggleMenu(); } }} />
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="app-header">
-  <button class="brand quiet" bind:this={menuButton} onclick={toggleMenu} aria-expanded={menuOpen} aria-controls="navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>
-    <span aria-hidden="true">{menuOpen ? '▾' : '▸'}</span> yagura
-  </button>
-  <span class="location">{location}</span>
-  <div class="header-actions">
-    {#if !publicPage}<a href="/passkeys" aria-current={page.url.pathname === '/passkeys' ? 'page' : undefined}>Passkeys</a><button class="quiet" onclick={logout} disabled={busy}>Sign out</button>{/if}
-    <label class="theme-label"><span class="sr-only">Theme</span><select aria-label="Theme" bind:value={theme} onchange={changeTheme}><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-  </div>
-</header>
-{#if menuOpen}
-  <nav id="navigation" class="navigation" aria-label="yagura navigation" bind:this={navigation}>
-    <div class="navigation-intro"><p class="eyebrow">yagura / 櫓</p><h2>Observability</h2><p class="muted">Node delivery, agent snapshots and store status.</p></div>
-    <section aria-label="Pages"><h2 class="eyebrow">Pages</h2>
-      {#if publicPage}<a href="/login">Sign in <span>Use your passkey</span></a>
-      {:else}<a href="/" aria-current={page.url.pathname === '/' ? 'page' : undefined}>Node state <span>Receive freshness and sources</span></a><a href="/passkeys" aria-current={page.url.pathname === '/passkeys' ? 'page' : undefined}>Passkeys <span>Manage your security keys</span></a>{/if}
+<div class="app-shell">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-header">
+    {#if publicPage}
+      <div class="public-header"><span class="public-brand">yagura</span><span class="subtle" lang="ja" aria-hidden="true">櫓</span><ThemeToggle /></div>
+    {:else}
+      <div class="header-row">
+        <button type="button" class="overview-toggle" bind:this={menuButton} onclick={toggleMenu} aria-expanded={menuOpen} aria-controls={menuOpen ? 'overview' : undefined}>
+          <span class="triangle" aria-hidden="true">{menuOpen ? '▾' : '▸'}</span>
+          <span class="brand">yagura</span>
+          <span class="location" aria-hidden="true">{location}</span>
+          <span class="overview-label">{menuOpen ? 'Close' : 'Open'} overview</span>
+        </button>
+        <div class="header-actions">
+          <a href="/-/account" aria-label="Account" aria-current={page.url.pathname === '/-/account' ? 'page' : undefined} class="account-link {navLink}"><Icon name="user" size={14} /><span class="account-user">{data.owner ?? 'Account'}</span></a>
+          {#if data.owner}<button type="button" class="icon-button" onclick={logout} disabled={busy}><Icon name="logout" size={14} label="Sign out" /></button>{/if}
+          <ThemeToggle />
+        </div>
+      </div>
+    {/if}
+  </header>
+  {#if menuOpen && !publicPage}
+    <section id="overview" class="overview" aria-label="yagura overview" bind:this={overview}>
+      <div class="overview-grid">
+        <section aria-label="Views">
+          <h2 class="section-label">Views</h2>
+          <ul class="view-list"><li><a href="/" aria-current={page.url.pathname === '/' ? 'page' : undefined}><span class="view-name">Node state</span><span class="subtle">Receive freshness and store status</span></a></li></ul>
+        </section>
+        <nav aria-label="Pages">
+          <h2 class="section-label">Pages</h2>
+          <ul><li><a href="/" class={navLink} aria-current={page.url.pathname === '/' ? 'page' : undefined}><Icon name="chart" size={13} />Node state</a></li><li><a href="/-/account" class={navLink} aria-current={page.url.pathname === '/-/account' ? 'page' : undefined}><Icon name="user" size={13} />Account</a></li></ul>
+        </nav>
+      </div>
     </section>
-    <p class="navigation-hint muted">Press <kbd>Esc</kbd> to return to your page.</p>
-  </nav>
-{/if}
-<div inert={menuOpen} class="page-content">
-  {#if message}<p class="shell-error" role="alert">{message}</p>{/if}
-  {@render children()}
+  {/if}
+  <main id="main" tabindex="-1" inert={menuOpen} class="page-content" class:public-content={publicPage}>
+    {#if message}<p class="shell-error" role="alert">{message}</p>{/if}
+    {@render children()}
+  </main>
 </div>

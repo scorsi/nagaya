@@ -21,7 +21,7 @@ test('discoverable login rejects the wrong owner then accepts a fresh assertion'
 test('passkey management protects the last key and removing a key revokes sessions', async ({ app, page, context, browser }) => {
   const { origin, cdp } = app;
   await app.register();
-  await page.getByRole('link', { name: 'Passkeys', exact: true }).click();
+  await page.getByRole('link', { name: 'Account', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Remove Laptop', exact: true })).toBeDisabled();
   expect((await context.request.post(origin + '/api/auth/remove-passkey', { headers: { origin }, data: { id: (await app.state()).credentials[0].id } })).status()).toBe(409);
   await cdp.send('WebAuthn.removeVirtualAuthenticator', { authenticatorId: app.authenticatorId });
@@ -32,7 +32,7 @@ test('passkey management protects the last key and removing a key revokes sessio
   const other = await browser.newContext({ storageState: await context.storageState() });
   try {
     const otherPage = await other.newPage(); await otherPage.goto(origin); await expect(otherPage).toHaveURL(origin + '/');
-    await page.getByRole('link', { name: 'Passkeys', exact: true }).click(); await expect(page.getByRole('button', { name: 'Remove Phone', exact: true })).toBeVisible();
+    await page.getByRole('link', { name: 'Account', exact: true }).click(); await expect(page.getByRole('button', { name: 'Remove Phone', exact: true })).toBeVisible();
     page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: 'Remove Laptop', exact: true }).click();
     await expect(page).toHaveURL(origin + '/login'); expect((await app.state()).credentials.map(key => key.name)).toEqual(['Phone']);
     expect(Object.keys((await app.state()).sessions)).toHaveLength(0); await otherPage.reload(); await expect(otherPage).toHaveURL(origin + '/login');
