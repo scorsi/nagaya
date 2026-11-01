@@ -34,6 +34,13 @@ try {
     const text = await page.locator('body').innerText();
     assert(!text.includes('test-reader-token'));
     assert(!text.includes('Unknown (no snapshot)'));
+    await page.getByRole('link', { name: 'Account', exact: true }).click();
+    await expect(page).toHaveURL(origin + '/-/account');
+    await expect(page.getByRole('heading', { name: 'Account owner', exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Passkeys', exact: true }).getByRole('listitem')).toHaveCount(1);
+    await page.goto(origin + '/passkeys');
+    await expect(page).toHaveURL(origin + '/-/account');
+    await page.goto(origin);
     await context.storageState({ path: '/tmp/yagura-browser.json' });
     await writeFile('/tmp/yagura-page.txt', text);
   } else {

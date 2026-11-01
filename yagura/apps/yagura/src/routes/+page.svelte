@@ -5,9 +5,9 @@
   onMount(() => { const timer = setInterval(() => { void invalidateAll(); }, 15000); return () => clearInterval(timer); });
 </script>
 <svelte:head><title>Node state · yagura</title></svelte:head>
-<main id="main" tabindex="-1">
-  <header class="page-heading"><div><p class="eyebrow">Overview / sources</p><h1>yagura · node state</h1></div><button onclick={() => invalidateAll()}>Refresh</button></header>
-  <p class="muted">Checked {data.checkedAt}. Refreshes every 15 seconds. Silent after {data.silentSeconds} seconds without a receive.</p>
+<div class="node-page">
+  <header class="node-pulse"><div><p class="eyebrow">Node state</p><h1>yagura · node state</h1></div><button onclick={() => invalidateAll()}>Refresh</button></header>
+  <p class="check-time subtle">Checked {data.checkedAt}. Refreshes every 15 seconds. Silent after {data.silentSeconds} seconds without a receive.</p>
   {#each data.stores as store (store.name)}
     <section aria-label={store.name} class="store-section">
       <details class="store-panel" open><summary class="store-heading"><h2>{store.name}</h2><span class="muted">{store.error ? 'Unavailable' : `${store.rows.length} nodes`}</span></summary><div class="store-content">
@@ -32,4 +32,4 @@
       </div></details>
     </section>
   {/each}
-</main>
+</div>

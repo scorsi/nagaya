@@ -7,7 +7,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     fileset = lib.fileset.unions [
       ../package.json ../pnpm-workspace.yaml ../pnpm-lock.yaml
       ../apps/yagura/package.json ../apps/yagura/tsconfig.json ../apps/yagura/vite.config.ts
-      ../apps/yagura/server ../apps/yagura/src ../apps/yagura/tests
+      ../apps/yagura/server ../apps/yagura/src ../apps/yagura/static ../apps/yagura/tests
     ];
   };
   pnpmDeps = fetchPnpmDeps {

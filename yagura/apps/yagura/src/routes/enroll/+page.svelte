@@ -11,9 +11,9 @@
   async function register() { busy = true; message = ''; try { await passkey(true, token, name); } catch (error) { message = (error as Error).message; busy = false; } }
 </script>
 <svelte:head><title>Enroll · yagura</title></svelte:head>
-<main id="main" tabindex="-1" class="auth-page"><p class="eyebrow">Account / enrollment</p><h1>Register your passkey</h1>
+<section class="auth-page"><p class="eyebrow">Account / enrollment</p><h1>Register your passkey</h1>
 {#if info}<p>Account: <strong>{info.owner}</strong>. Link expires {info.expires}.</p><p>Checking this link does not consume it. It is used once your passkey is registered.</p>
 <p><label>Passkey name (optional) <input bind:value={name} maxlength="64" placeholder="e.g. laptop" /></label></p>
 <button class="primary" onclick={register} disabled={busy}>Register a passkey</button>
 {:else if !message}<p>Checking enrollment link…</p>{/if}
-{#if message}<p role="alert">{message}</p>{/if}<p><a href="/login">Back to sign in</a></p></main>
+{#if message}<p role="alert">{message}</p>{/if}<p><a href="/login">Back to sign in</a></p></section>

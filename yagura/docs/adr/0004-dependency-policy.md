@@ -37,3 +37,10 @@ A chart library is chosen with the first metric views (milestone Y1) and added h
 ## Consequences
 
 - The dependency set is reviewable in one place, and its reasons outlive the commits.
+
+## Bundled visual assets — 2026-11-01
+
+The Kajiba Inter and JetBrains Mono variable latin WOFF2 subsets are copied into
+`apps/yagura/static/fonts` with their OFL-1.1 licenses. They are served locally,
+without additional npm dependencies or third-party requests. The shell icons and
+band strip follow Kajiba’s existing components.

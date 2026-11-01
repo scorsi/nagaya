@@ -6,7 +6,7 @@
 *物見櫓 (monomi-yagura): the watchtower, from which the whole quarter is seen at once.*
 
 **Status:** Y0 implemented and acceptance-tested: SvelteKit SSR UI, passkeys and store
-status. The visual shell follows Kajiba's palette and compact navigation, with collapsible
+status. The visual shell follows Kajiba's palette and full-height shell, overview, account page and collapsible
 source sections and system/light/dark themes. The real-store NixOS integration test passes.
 
 ## Role
@@ -60,7 +60,7 @@ node apps/yagura/server/cli.ts enroll
 The command revokes all passkeys, sessions and pending ceremonies, then prints a single-use
 link valid for ten minutes. Its secret is in the URL fragment and only its hash is stored.
 Opening the link previews the owner and expiry without consuming it; successful passkey
-registration consumes it and signs in. Further passkeys are managed from **Passkeys** after
+registration consumes it and signs in. Further passkeys are managed from **Account** after
 signing in. Removing a passkey revokes every session and pending ceremony; the last passkey
 cannot be removed. Recovery is another `enroll` command on the host.
 
@@ -157,3 +157,8 @@ kajiba ci watch <run-id>
 Y0 acceptance passed on `x86_64-linux` on 2026-10-31 in Kajiba run
 `01M69S5WRNB6FPCM4GS6K4P8XA` (exit 0). This real-store VM test complements the separate browser
 fixture test; it does not deploy yagura.
+
+The canonical account page is `/-/account`; existing `/passkeys` links redirect there.
+The shell and account bands follow Kajiba, including the icon theme cycle. Inter and
+JetBrains Mono variable font subsets are served locally from `static/fonts`, with their OFL
+licenses alongside the assets. No third-party font requests are made.
