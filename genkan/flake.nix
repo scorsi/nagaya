@@ -6,11 +6,11 @@
 
     # Test-only: the VM test runs their validators on genkan's logs and metrics (ADR 0008).
     nisshi = {
-      url = "git+https://kajiba.uchi.scorsi.dev/scorsi/nisshi.git";
+      url = "path:../nisshi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     masu = {
-      url = "git+https://kajiba.uchi.scorsi.dev/scorsi/masu.git";
+      url = "path:../masu";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

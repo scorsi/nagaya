@@ -18,11 +18,11 @@
 
     # Test-only: the log and metric validators run by the nixosTests (ADR 0019).
     nisshi = {
-      url = "git+https://kajiba.uchi.scorsi.dev/scorsi/nisshi.git";
+      url = "path:../nisshi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     masu = {
-      url = "git+https://kajiba.uchi.scorsi.dev/scorsi/masu.git";
+      url = "path:../masu";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

@@ -9,11 +9,11 @@
     };
     # Test only (ADR 0011): the log and metric validators the nixosTests run on annai's output.
     nisshi = {
-      url = "git+https://kajiba.uchi.scorsi.dev/scorsi/nisshi.git";
+      url = "path:../nisshi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     masu = {
-      url = "git+https://kajiba.uchi.scorsi.dev/scorsi/masu.git";
+      url = "path:../masu";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

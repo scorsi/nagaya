@@ -3,11 +3,11 @@
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
   # Test-only: node-state integration verifies the public status contracts against real stores.
   inputs.masu = {
-    url = "git+https://kajiba.uchi.scorsi.dev/scorsi/masu.git";
+    url = "path:../masu";
     inputs.nixpkgs.follows = "nixpkgs";
   };
   inputs.nisshi = {
-    url = "git+https://kajiba.uchi.scorsi.dev/scorsi/nisshi.git";
+    url = "path:../nisshi";
     inputs.nixpkgs.follows = "nixpkgs";
   };
   outputs = { self, nixpkgs, masu, nisshi }: let
