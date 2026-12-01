@@ -1,0 +1,96 @@
+# Recipients per rule: the host's own key (decrypts at activation, unattended), the two FIDO2 keys
+# (every human edit: a touch per decryption) and the admin key, a break-glass kept only in the
+# password manager, never on disk.
+# Order matters: sops tries the recipients in this order, and the FIDO2 plugin needs a touch for every
+# native stanza it tries, its own or not. The daily key first (and first in keys.txt) makes a
+# decryption one touch; the hosts never decrypt interactively, so they go after the humans.
+# jiban: `ssh-to-age < /etc/ssh/ssh_host_ed25519_key.pub`
+# Remote hosts: copy the ed25519 public host key from a trusted console, then use
+# `nix run .#rekey-host -- <host> --public-key <verified-key.pub>`; never trust ssh-keyscan alone.
+# FIDO2: `age-plugin-fido2-hmac -g`, the classic `age1…` recipient; the anchor carries the serial
+#   number printed on the key, since nothing in the recipient tells which device it belongs to.
+# admin: `age-keygen | pbcopy`, straight into the password manager.
+keys:
+  - &admin age1hxryee5cq0vk5rwf078s3lftpdsh5anfzscpv223ulwggg3hay3qz38s8e
+  - &fido-thetis-102800549530 age19v5h3aa0ypmrwq2vqssmch75ma5qvgmuylh5c7t4llxz2rgpdptqx6y7py
+  - &fido-yubikey-34043456 age12whmd2dhljlatw5ywvanknftjzjpl9xnvhce9ky0d3dcr7lqqfeql5mev0
+  - &ishizue age13v3z9aq5pmxjyllxcljw3t0mag6afccgf3dgwm65xeug35kkp4fs83mves
+  - &jiban age1huncufpm34n6xxjk97fp8dpn5uy66d0ylwzhmrvq0lkz78avwplq59t67f
+  - &torii-cdg age1s0ujqtcptk2n5kdcfldrmx8zqjyz9nztpycg7ym9fqc4gfefhs9sph8ln9
+  - &hashira-01 age1g37areklf58ggn7vylxg2spmc888vm3h288np6uwy68m6jm3gy9syxyzm3
+  - &hashira-02 age1yrpud8759cpx7ppv4aq9ypcj5au5t3kjhnn5n3zarf293qph9fzqn32hyk
+creation_rules:
+  - path_regex: secrets/jiban/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *jiban
+          - *admin
+  - path_regex: secrets/ishizue/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *ishizue
+          - *admin
+  - path_regex: secrets/torii-cdg/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *torii-cdg
+          - *admin
+  - path_regex: secrets/hashira-01/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *hashira-01
+          - *admin
+  - path_regex: secrets/hashira-02/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *hashira-02
+          - *admin
+  # hanko's TSIG key: annai `soto` on torii checks it, hanko on each genkan host signs with it.
+  - path_regex: secrets/hanko/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *torii-cdg
+          - *hashira-01
+          - *hashira-02
+          - *admin
+  # The DAS's LUKS key: the storage's, readable by whichever host carries the DAS (modules/nixos/das.nix).
+  - path_regex: secrets/das/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *hashira-01
+          - *admin
+  # The replica disk's LUKS key, apart from the DAS's (modules/nixos/replica-disk.nix): moves with that disk.
+  - path_regex: secrets/replica/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *hashira-01
+          - *admin
+  # LUKS recovery passphrases of the hosts' disks: humans only, never the host itself.
+  - path_regex: secrets/recovery/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *admin
+  - path_regex: secrets/infra/.*
+    key_groups:
+      - age:
+          - *fido-yubikey-34043456
+          - *fido-thetis-102800549530
+          - *admin
