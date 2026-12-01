@@ -60,7 +60,7 @@ fn base64_decodes() {
 
 #[test]
 fn records_fixtures() {
-    let file = include_str!("../../../fixtures/records/records.ndjson");
+    let file = include_str!("../../fixtures/records/records.ndjson");
     let mut reasons = std::collections::BTreeSet::new();
     for (i, text) in file.lines().enumerate() {
         let line: Value = serde_json::from_str(text).unwrap();

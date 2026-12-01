@@ -11,8 +11,8 @@ if $cargo_version != $version {
 }
 
 for app in [node lighthouse relay cli] {
-    if (open $"apps/($app)/Cargo.toml" | get package.version) != {workspace: true} {
-        print -e $"version mismatch: apps/($app) does not take version.workspace = true"
+    if (open $"kekkai-($app)/Cargo.toml" | get package.version) != {workspace: true} {
+        print -e $"version mismatch: kekkai-($app) does not take version.workspace = true"
         exit 1
     }
 }

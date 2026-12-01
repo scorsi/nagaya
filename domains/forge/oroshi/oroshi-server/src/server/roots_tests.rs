@@ -10,7 +10,7 @@ use tracing::instrument::WithSubscriber;
 use tracing_subscriber::prelude::*;
 
 const HELLO: &str = include_str!(
-    "../../../../crates/oroshi-nix/tests/fixtures/narinfo/cache-f6ivp5fiw1nwq690548fb9qr8p968mj5.narinfo"
+    "../../../oroshi-nix/tests/fixtures/narinfo/cache-f6ivp5fiw1nwq690548fb9qr8p968mj5.narinfo"
 );
 
 /// A store holding libiconv and hello, and an app with a writer and a pinner token.

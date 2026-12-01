@@ -6,8 +6,8 @@ license.workspace = true
 
 # Dependency policy: ADR 0029 and ADR 0033 (prost-reflect, serde_json).
 [dependencies]
-kekkai-control = { path = "../../crates/kekkai-control" }
-kekkai-core = { path = "../../crates/kekkai-core" }
+kekkai-control = { path = "../kekkai-control" }
+kekkai-core = { path = "../kekkai-core" }
 hyper-util = { version = "0.1", features = ["tokio"] }
 prost.workspace = true
 prost-reflect = { version = "0.14", features = ["serde"] }

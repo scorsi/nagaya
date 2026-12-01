@@ -4,7 +4,7 @@ use oroshi_nix::NarInfo;
 use std::pin::Pin;
 
 pub(crate) const FIXTURE: &str = include_str!(
-    "../../../../crates/oroshi-nix/tests/fixtures/narinfo/cache-np8ldxalhj7qkmmf3p5gxx2d9nnm5q3x.narinfo"
+    "../../../oroshi-nix/tests/fixtures/narinfo/cache-np8ldxalhj7qkmmf3p5gxx2d9nnm5q3x.narinfo"
 );
 pub(crate) const HASH: &str = "np8ldxalhj7qkmmf3p5gxx2d9nnm5q3x";
 

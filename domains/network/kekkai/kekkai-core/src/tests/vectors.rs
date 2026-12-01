@@ -23,7 +23,7 @@ use crate::{
     inner,
 };
 
-const DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/spec/vectors/");
+const DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../docs/spec/vectors/");
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()

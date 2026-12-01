@@ -10,9 +10,9 @@ path = "src/main.rs"
 
 # Dependency policy: ADR 0029 (the same crates as kekkai-node, ADR 0030).
 [dependencies]
-kekkai-control = { path = "../../crates/kekkai-control" }
-kekkai-core = { path = "../../crates/kekkai-core" }
-kekkai-io = { path = "../../crates/kekkai-io" }
+kekkai-control = { path = "../kekkai-control" }
+kekkai-core = { path = "../kekkai-core" }
+kekkai-io = { path = "../kekkai-io" }
 prost-types.workspace = true
 tokio = { version = "1", features = ["rt", "net", "time", "macros", "signal"] }
 tokio-stream = { version = "0.1", features = ["net"] }

@@ -10,8 +10,8 @@ cargo-fuzz = true
 
 # Dependency policy: ADR 0020 names cargo-fuzz; ADR 0028 records libfuzzer-sys.
 [dependencies]
-kekkai-core = { path = "../crates/kekkai-core" }
-kekkai-io = { path = "../crates/kekkai-io" }
+kekkai-core = { path = "../kekkai-core" }
+kekkai-io = { path = "../kekkai-io" }
 libfuzzer-sys = "0.4"
 
 [[bin]]

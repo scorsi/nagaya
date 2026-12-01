@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/masu-core", "crates/masu", "crates/masu-store", "crates/masu-pusher", "crates/masu-query"]
+members = ["masu-core", "masu", "masu-store", "masu-pusher", "masu-query"]
 
 [workspace.package]
 version = "0.1.0"
@@ -8,7 +8,7 @@ edition = "2024"
 
 # Direct dependencies are limited to ADR 0002.
 [workspace.dependencies]
-masu-core = { path = "crates/masu-core" }
+masu-core = { path = "masu-core" }
 hyper = { version = "1", features = ["server", "http1", "client"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 prost = "0.13"

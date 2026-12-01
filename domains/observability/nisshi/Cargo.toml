@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/nisshi-core", "crates/nisshi", "crates/nisshi-store", "crates/nisshi-testpush"]
+members = ["nisshi-core", "nisshi", "nisshi-store", "nisshi-testpush"]
 
 [workspace.package]
 version = "0.1.0-dev"
@@ -8,7 +8,7 @@ edition = "2024"
 
 # Direct dependencies are limited to ADR 0015.
 [workspace.dependencies]
-nisshi-core = { path = "crates/nisshi-core" }
+nisshi-core = { path = "nisshi-core" }
 hyper = { version = "1", features = ["server", "http1", "client"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 prost = "0.13"

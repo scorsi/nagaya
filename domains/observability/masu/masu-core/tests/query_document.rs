@@ -66,10 +66,8 @@ fn known(query: DecodedQuery) -> pb::Query {
 
 #[test]
 fn mirrored_envelope_cases() {
-    let cases: serde_json::Value = serde_json::from_str(include_str!(
-        "../../../fixtures/query-document/requests.json"
-    ))
-    .unwrap();
+    let cases: serde_json::Value =
+        serde_json::from_str(include_str!("../../fixtures/query-document/requests.json")).unwrap();
     for case in cases.as_array().unwrap() {
         let result = document::decode_request(
             case["document"].as_str().unwrap().as_bytes(),

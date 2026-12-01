@@ -689,7 +689,7 @@ mod tests {
     fn pubkey_passes_the_shared_vectors() {
         let raw = std::fs::read_to_string(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../docs/spec/vectors/keygen.json"
+            "/../docs/spec/vectors/keygen.json"
         ))
         .unwrap();
         let vectors: serde_json::Value = serde_json::from_str(&raw).unwrap();

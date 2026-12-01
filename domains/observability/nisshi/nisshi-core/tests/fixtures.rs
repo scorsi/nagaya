@@ -58,7 +58,7 @@ impl Fixture {
 }
 
 fn load(name: &str) -> Vec<Fixture> {
-    let path = format!("{}/../../fixtures/logs/{name}", env!("CARGO_MANIFEST_DIR"));
+    let path = format!("{}/../fixtures/logs/{name}", env!("CARGO_MANIFEST_DIR"));
     std::fs::read_to_string(path)
         .unwrap()
         .lines()
@@ -98,7 +98,7 @@ fn fixtures() {
 #[test]
 fn schema_examples_are_fixtures() {
     let doc = std::fs::read_to_string(format!(
-        "{}/../../docs/log-schema.md",
+        "{}/../docs/log-schema.md",
         env!("CARGO_MANIFEST_DIR")
     ))
     .unwrap();

@@ -24,12 +24,10 @@ fn fixture_with_limits(
         uploads: Default::default(),
         priority: 30,
         trusted_keys: vec![
-            include_str!(
-                "../../../../crates/oroshi-nix/tests/fixtures/narinfo/test.example.org-1.pub"
-            )
-            .trim()
-            .parse()
-            .unwrap(),
+            include_str!("../../../oroshi-nix/tests/fixtures/narinfo/test.example.org-1.pub")
+                .trim()
+                .parse()
+                .unwrap(),
         ],
     });
     let config = Config::parse(&format!(

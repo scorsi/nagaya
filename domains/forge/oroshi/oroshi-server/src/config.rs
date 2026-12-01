@@ -393,7 +393,7 @@ max_nar_bytes = 1024
 
     #[test]
     fn complete_example_is_valid() {
-        let config = Config::parse(include_str!("../../../nix/example.toml")).unwrap();
+        let config = Config::parse(include_str!("../../nix/example.toml")).unwrap();
         assert_eq!(config.server.listen, "127.0.0.1:8080".parse().unwrap());
         assert_eq!(
             config.metrics.listen.unwrap(),

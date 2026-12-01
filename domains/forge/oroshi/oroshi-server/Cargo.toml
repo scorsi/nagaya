@@ -5,8 +5,8 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-oroshi-nix = { path = "../../crates/oroshi-nix" }
-oroshi-store = { path = "../../crates/oroshi-store" }
+oroshi-nix = { path = "../oroshi-nix" }
+oroshi-store = { path = "../oroshi-store" }
 tokio-util = { version = "0.7", default-features = false, features = ["io"] }
 base64 = "0.22"
 sha2 = "0.10"
