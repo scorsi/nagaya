@@ -1,0 +1,13 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Go binaries built at the root (go build ./cmd/...)
+/azukari
+/azukari-server
+/azukari-backup
+
+# OS
+.DS_Store
+.claude/napkin.md
