@@ -1,0 +1,13 @@
+# Nix
+result
+result-*
+
+# Rust
+/target
+
+# OS
+.DS_Store
+.claude/napkin.md
+
+# cargo-fuzz crash artifacts (findings go into the corpus once fixed)
+/fuzz/artifacts
