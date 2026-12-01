@@ -14,10 +14,10 @@
         fileset = lib.fileset.unions [
           ../VERSION
           ../Cargo.toml
-          ../apps/node/Cargo.toml
-          ../apps/lighthouse/Cargo.toml
-          ../apps/relay/Cargo.toml
-          ../apps/cli/Cargo.toml
+          ../kekkai-node/Cargo.toml
+          ../kekkai-lighthouse/Cargo.toml
+          ../kekkai-relay/Cargo.toml
+          ../kekkai-cli/Cargo.toml
         ];
       };
       # The Rust workspace sources, for crane checks.
@@ -31,11 +31,13 @@
         src = lib.fileset.toSource {
           root = ../.;
           fileset = lib.fileset.unions [
-            (craneLib.fileset.commonCargoSources ../crates)
-            (craneLib.fileset.commonCargoSources ../apps/node)
-            (craneLib.fileset.commonCargoSources ../apps/lighthouse)
-            (craneLib.fileset.commonCargoSources ../apps/relay)
-            (craneLib.fileset.commonCargoSources ../apps/cli)
+            (craneLib.fileset.commonCargoSources ../kekkai-core)
+            (craneLib.fileset.commonCargoSources ../kekkai-io)
+            (craneLib.fileset.commonCargoSources ../kekkai-control)
+            (craneLib.fileset.commonCargoSources ../kekkai-node)
+            (craneLib.fileset.commonCargoSources ../kekkai-lighthouse)
+            (craneLib.fileset.commonCargoSources ../kekkai-relay)
+            (craneLib.fileset.commonCargoSources ../kekkai-cli)
             (craneLib.fileset.commonCargoSources ../fuzz)
             ../Cargo.toml
             ../Cargo.lock
@@ -43,7 +45,7 @@
             # kekkai-core's tests load the vectors relative to CARGO_MANIFEST_DIR (spec §19).
             ../docs/spec/vectors
             # The CLI's frozen protojson parity goldens (0033).
-            ../apps/cli/testdata
+            ../kekkai-cli/testdata
             # The fuzz crate's tests replay the committed corpus (ADR 0020).
             ../fuzz/corpus
           ];

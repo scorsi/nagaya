@@ -8,9 +8,9 @@ fn main() -> std::io::Result<()> {
         ])
         .compile_protos(
             &[
-                "../../proto/masu/v1/ingest.proto",
-                "../../proto/masu/v1/query.proto",
+                "../proto/masu/v1/ingest.proto",
+                "../proto/masu/v1/query.proto",
             ],
-            &["../../proto"],
+            &["../proto"],
         )
 }

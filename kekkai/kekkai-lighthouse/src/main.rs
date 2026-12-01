@@ -3,7 +3,7 @@
 //! check` validates the file and exits. Unprivileged: no TUN, no route (ADR 0018).
 
 // The schema layer of kekkai-node (ADR 0019), shared as a file rather than a new crate.
-#[path = "../../node/src/log.rs"]
+#[path = "../../kekkai-node/src/log.rs"]
 mod log;
 
 use std::collections::HashMap;

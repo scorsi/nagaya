@@ -6,7 +6,7 @@ use sha2::{Digest, Sha256};
 
 const LIBICONV: &str = crate::nix::tests::FIXTURE;
 const HELLO: &str = include_str!(
-    "../../../../crates/oroshi-nix/tests/fixtures/narinfo/cache-f6ivp5fiw1nwq690548fb9qr8p968mj5.narinfo"
+    "../../../oroshi-nix/tests/fixtures/narinfo/cache-f6ivp5fiw1nwq690548fb9qr8p968mj5.narinfo"
 );
 
 fn path(info: &NarInfo) -> String {
@@ -114,7 +114,7 @@ async fn signatures_merge_without_duplicates_or_metadata_changes() {
     drop(app);
     let mut store = store;
     Arc::get_mut(&mut store).unwrap().trusted_keys.push(
-        include_str!("../../../../crates/oroshi-nix/tests/fixtures/narinfo/cache.nixos.org-1.pub")
+        include_str!("../../../oroshi-nix/tests/fixtures/narinfo/cache.nixos.org-1.pub")
             .trim()
             .parse()
             .unwrap(),
@@ -526,8 +526,7 @@ async fn configured_upstream_key_accepts_upstream_only_and_empty_trust_refuses_i
     let config = Config::parse(&format!(
         "[tokens.writer]\nsha256 = {:?}\nscopes = ['nix:write']\n[nix]\ntrusted_keys = [{:?}]",
         format!("{:x}", Sha256::digest(b"secret")),
-        include_str!("../../../../crates/oroshi-nix/tests/fixtures/narinfo/cache.nixos.org-1.pub")
-            .trim(),
+        include_str!("../../../oroshi-nix/tests/fixtures/narinfo/cache.nixos.org-1.pub").trim(),
     ))
     .unwrap();
     Arc::get_mut(&mut store).unwrap().trusted_keys = config

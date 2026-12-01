@@ -52,7 +52,7 @@ fn invalid_arguments_fail_with_usage() {
 
 #[test]
 fn checks_example_with_both_path_forms() {
-    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../../nix/example.toml");
+    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../nix/example.toml");
     for args in [
         vec!["config", "check", example],
         vec!["config", "check", "--config", example],
@@ -121,7 +121,7 @@ fn log_level_is_validated_even_with_rust_log_override() {
 
 #[test]
 fn config_check_stays_quiet_but_reports_errors_with_logging_off() {
-    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../../nix/example.toml");
+    let example = concat!(env!("CARGO_MANIFEST_DIR"), "/../nix/example.toml");
     let output = Command::new(env!("CARGO_BIN_EXE_oroshi-server"))
         .env("RUST_LOG", "off")
         .args(["config", "check", example])

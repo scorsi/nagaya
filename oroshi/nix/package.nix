@@ -17,9 +17,9 @@ let
       fileset = lib.fileset.unions [
         (craneLib.fileset.commonCargoSources ../.)
         ./example.toml
-        ../apps/oroshi-server/tests/fixtures
-        ../crates/oroshi-nix/tests/fixtures
-        ../crates/oroshi-store/src/schema.sql
+        ../oroshi-server/tests/fixtures
+        ../oroshi-nix/tests/fixtures
+        ../oroshi-store/src/schema.sql
       ];
     };
   };

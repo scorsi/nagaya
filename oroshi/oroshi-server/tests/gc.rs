@@ -11,7 +11,7 @@ use oroshi_store::{BlobStore, Database};
 mod schema;
 
 const FIXTURE: &str = include_str!(
-    "../../../crates/oroshi-nix/tests/fixtures/narinfo/cache-np8ldxalhj7qkmmf3p5gxx2d9nnm5q3x.narinfo"
+    "../../oroshi-nix/tests/fixtures/narinfo/cache-np8ldxalhj7qkmmf3p5gxx2d9nnm5q3x.narinfo"
 );
 const DAY: i64 = 86_400;
 

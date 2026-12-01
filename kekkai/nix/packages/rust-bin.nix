@@ -16,11 +16,13 @@ let
     src = lib.fileset.toSource {
       root = ../..;
       fileset = lib.fileset.unions [
-        (craneLib.fileset.commonCargoSources ../../crates)
-        (craneLib.fileset.commonCargoSources ../../apps/node)
-        (craneLib.fileset.commonCargoSources ../../apps/lighthouse)
-        (craneLib.fileset.commonCargoSources ../../apps/relay)
-        (craneLib.fileset.commonCargoSources ../../apps/cli)
+        (craneLib.fileset.commonCargoSources ../../kekkai-core)
+        (craneLib.fileset.commonCargoSources ../../kekkai-io)
+        (craneLib.fileset.commonCargoSources ../../kekkai-control)
+        (craneLib.fileset.commonCargoSources ../../kekkai-node)
+        (craneLib.fileset.commonCargoSources ../../kekkai-lighthouse)
+        (craneLib.fileset.commonCargoSources ../../kekkai-relay)
+        (craneLib.fileset.commonCargoSources ../../kekkai-cli)
         # A workspace member must be present for cargo to load the manifest.
         (craneLib.fileset.commonCargoSources ../../fuzz)
         ../../Cargo.toml
@@ -28,7 +30,7 @@ let
         ../../proto
         # The CLI's tests read the shared keygen vectors and the status goldens (0033).
         ../../docs/spec/vectors
-        ../../apps/cli/testdata
+        ../../kekkai-cli/testdata
       ];
     };
   };
