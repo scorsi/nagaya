@@ -1,0 +1,14 @@
+[genai]
+order = 1
+label = { fr = "GenAI", en = "GenAI" }
+items = ["LiteLLM", "Azure AI Foundry", "AWS Bedrock", "OpenAI", "LangGraph", "Claude Code"]
+
+[cloud]
+order = 2
+label = { fr = "Cloud & infrastructure", en = "Cloud & infrastructure" }
+items = ["Azure", "AWS", "GCP", "Kubernetes", "Helm", "Terraform", "Docker", "Linux", "Bash", "PowerShell"]
+
+[languages]
+order = 3
+label = { fr = "Langages", en = "Languages" }
+items = ["Go", "Rust", "TypeScript", "Python"]

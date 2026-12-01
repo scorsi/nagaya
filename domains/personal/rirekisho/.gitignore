@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+result
+.env
+.direnv/
+.claude/napkin.md

@@ -1,0 +1,31 @@
+# Contact details that should not live in a public repository (email, phone) are injected at build
+# time: RIREKISHO_EMAIL and RIREKISHO_PHONE, see src/lib/contact.ts.
+[me]
+name = "Sylvain Corsini"
+links = [
+  { label = "GitHub", url = "https://github.com/scorsi" },
+  { label = "LinkedIn", url = "https://www.linkedin.com/in/dev-scorsi/" },
+]
+
+[me.headline]
+fr = "AI Cloud Engineer"
+en = "AI Cloud Engineer"
+
+[me.location]
+fr = "Bordeaux, France"
+en = "Bordeaux, France"
+
+# Update in January 2027: location Tokyo, and drop or rewrite this line.
+[me.availability]
+fr = "Installation à Tokyo en janvier 2027, disponible à partir de cette date."
+en = "Moving to Tokyo in January 2027, available from then on."
+
+[me.summary]
+fr = """
+Plus de 15 ans de code, du développement web au backend, à la data et au cloud, et aujourd'hui \
+l'infrastructure LLM et le MLOps. Ce qui me plaît : rendre des systèmes complexes fiables, scalables \
+et simples à utiliser pour les autres ingénieurs."""
+en = """
+Over 15 years of writing code, from web development to backend, data and cloud, and now LLM \
+infrastructure and MLOps. What I enjoy most: making complex systems reliable, scalable and easy for \
+other engineers to build on."""
