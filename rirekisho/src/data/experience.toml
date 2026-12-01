@@ -1,0 +1,142 @@
+# One table per position; the key is only an identifier. Sorted by `start` on the page.
+# Dates are "YYYY-MM"; no `end` means ongoing. `draft = true` keeps an entry out of the build.
+# Titles are the ones on the employment contract; `contract` (freelance, internship,
+# apprenticeship) is shown next to the company. `compact = true`: one line in the PDF.
+# `pdf_summary`: the PDF's text, in place of the summary and highlights.
+
+[betclic]
+company = "Betclic Group"
+url = "https://betclicgroup.com/"
+location = { fr = "Bordeaux, France", en = "Bordeaux, France" }
+start = "2025-08"
+title = { fr = "Ingénieur Cloud — équipe GenAI", en = "Cloud Engineer — GenAI Team" }
+summary.fr = "Ingénieur cloud et plateforme dans l'équipe IA générative : l'infrastructure derrière les produits LLM internes de Betclic."
+summary.en = "Cloud and platform engineer in the Generative AI team, building and running the infrastructure behind Betclic's internal LLM products."
+highlights = [
+  { fr = "Exploitation de la passerelle LLM centralisée (LiteLLM) devant Azure AI Foundry, AWS Bedrock et OpenAI : plusieurs millions de tokens par heure sur plusieurs régions, avec quotas par équipe, limitation de débit et suivi des coûts.", en = "Run the centralised LLM gateway (LiteLLM) in front of Azure AI Foundry, AWS Bedrock and OpenAI Platform: several million tokens per hour across regions, with per-team quotas, rate limiting and cost tracking." },
+  { fr = "Déploiement, passage à l'échelle, observabilité et maîtrise des coûts des charges IA de l'équipe sur AWS et Azure.", en = "Deployment, scaling, observability and cost-efficiency of the team's AI workloads on AWS and Azure." },
+]
+tags = ["LiteLLM", "Azure AI Foundry", "AWS Bedrock", "OpenAI", "AWS", "Azure"]
+pdf_summary.fr = "Infrastructure des produits LLM internes de l'équipe IA générative : exploitation de la passerelle LLM centralisée (LiteLLM) devant Azure AI Foundry, AWS Bedrock et OpenAI, plusieurs millions de tokens par heure, quotas par équipe et suivi des coûts."
+pdf_summary.en = "Infrastructure behind the Generative AI team's internal LLM products: run the centralised LLM gateway (LiteLLM) in front of Azure AI Foundry, AWS Bedrock and OpenAI, several million tokens per hour, per-team quotas and cost tracking."
+
+[asobo]
+company = "Asobo Studio"
+url = "https://www.asobostudio.com/"
+location = { fr = "Bordeaux, France", en = "Bordeaux, France" }
+start = "2023-09"
+end = "2025-08"
+title = { fr = "Ingénieur Cloud — équipe Online", en = "Cloud Engineer — Online Team" }
+summary.fr = "Conception et exploitation de l'infrastructure cloud des services en ligne de Microsoft Flight Simulator 2024."
+summary.en = "Designed and ran the cloud infrastructure behind Microsoft Flight Simulator 2024's online services."
+highlights = [
+  { fr = "Couche plateforme interne (framework Helm, bibliothèque CDKTF en Python, modèles de CI/CD) pour que les équipes applicatives déploient sur Kubernetes avec un minimum d'effort.", en = "Built the internal platform layer (a Helm framework, a Python CDKTF library and CI/CD templates) that let application teams ship to Kubernetes with minimal effort." },
+  { fr = "Clusters Kubernetes adaptés aux pics de trafic d'un jeu : autoscaling piloté par les événements, déploiements sans interruption.", en = "Tuned the Kubernetes clusters for spiky game traffic with event-driven autoscaling and zero-downtime deployments." },
+  { fr = "Infrastructure ML des équipes data et monde : clusters GPU et traitements ML derrière les données du monde du jeu.", en = "Built and ran the ML infrastructure for the data and world teams: GPU clusters and the ML workloads behind the game's world data." },
+  { fr = "Astreintes, gestion d'incidents et post-mortems, du lancement au service en continu qui a suivi.", en = "On-call, incident response and post-mortems through the day-one launch and the live service that followed." },
+]
+tags = ["Kubernetes", "Helm", "CDKTF", "Python", "PowerShell"]
+pdf_summary.fr = "Infrastructure cloud des services en ligne de Microsoft Flight Simulator 2024 : plateforme interne (Helm, CDKTF, CI/CD) pour déployer sur Kubernetes, autoscaling pour les pics de trafic, infrastructure ML et GPU, astreintes du lancement au service continu."
+pdf_summary.en = "Cloud infrastructure behind Microsoft Flight Simulator 2024's online services: an internal platform (Helm, CDKTF, CI/CD) for shipping to Kubernetes, autoscaling for spiky game traffic, ML and GPU infrastructure, on-call from launch through the live service."
+
+[freelance-2023]
+company = "ENACO, Whatwapp"
+location = { fr = "Roubaix, Milan", en = "Roubaix, Milan" }
+start = "2023-03"
+end = "2023-09"
+title = { fr = "Développeur backend", en = "Backend Developer" }
+contract = "freelance"
+summary.fr = "Deux missions courtes, dans l'e-learning et le jeu mobile."
+summary.en = "Two short missions, in e-learning and mobile games."
+highlights = [
+  { fr = "ENACO, école de commerce en ligne : architecture et développement de la nouvelle plateforme e-learning, API Node.js sur GCP (Cloud Run, MongoDB Atlas, Terraform), charges passées du serverless à GKE pour la tenue en charge et les coûts.", en = "ENACO, an online business school: led the architecture and build of the new e-learning platform, Node.js APIs on GCP (Cloud Run, MongoDB Atlas, Terraform), workloads moved from serverless to GKE for scalability and cost." },
+  { fr = "Whatwapp, jeux mobiles : classement temps réel optimisé et système de matchmaking.", en = "Whatwapp, mobile games: an optimised real-time leaderboard and a matchmaking system." },
+]
+tags = ["Node.js", "TypeScript", "GCP", "Terraform", "GKE"]
+pdf_summary.fr = "Plateforme e-learning d'ENACO (architecture, API Node.js sur GCP, passage sur GKE) ; classement temps réel et matchmaking pour les jeux mobiles de Whatwapp."
+pdf_summary.en = "ENACO's e-learning platform (architecture, Node.js APIs on GCP, move to GKE); a real-time leaderboard and matchmaking for Whatwapp's mobile games."
+
+[virtual-regatta]
+company = "Virtual Regatta"
+url = "https://www.virtualregatta.com/"
+location = { fr = "Villeneuve-d'Ascq, France", en = "Villeneuve-d'Ascq, France" }
+start = "2022-04"
+end = "2023-05"
+title = { fr = "Lead développeur backend", en = "Lead Backend Developer" }
+summary.fr = "Direction de l'équipe backend et de toute l'infrastructure AWS du jeu : serveurs et services en ligne de courses en temps réel, jusqu'à un million de joueurs simultanés."
+summary.en = "Led the backend team and ran the game's whole AWS infrastructure: core servers and live services for real-time races with up to a million concurrent players."
+highlights = [
+  { fr = "Infrastructure : migration complète de GameSparks vers une stack AWS serverless sur mesure (Lambda, Step Functions, API Gateway, DynamoDB), en infrastructure as code (CDK) avec des environnements de dev et de prod identiques.", en = "Infrastructure: led the full migration off GameSparks to a custom serverless AWS stack (Lambda, Step Functions, API Gateway, DynamoDB), as infrastructure as code (CDK) with mirrored dev and prod environments." },
+  { fr = "Moteur de jeu asynchrone réécrit de Node.js en Go : traitement ramené d'environ 5 minutes à 10 secondes, pour un coût d'exploitation plus bas.", en = "Rewrote the asynchronous game engine from Node.js to Go, cutting processing time from about 5 minutes to 10 seconds and lowering operating cost." },
+  { fr = "Responsable de la fiabilité de bout en bout : astreintes, gestion d'incidents et post-mortems pendant les grands événements.", en = "Owned reliability end to end: on-call, incident response and post-mortems through major live events." },
+]
+tags = ["AWS", "CDK", "Lambda", "DynamoDB", "Go", "Node.js"]
+pdf_summary.fr = "Direction de l'équipe backend et de toute l'infrastructure AWS d'un jeu de courses en temps réel (jusqu'à un million de joueurs simultanés) : migration de GameSparks vers une stack serverless en infrastructure as code (CDK, Lambda, Step Functions, DynamoDB), astreintes, moteur réécrit de Node.js en Go (de 5 minutes à 10 secondes)."
+pdf_summary.en = "Led the backend team and the whole AWS infrastructure of a real-time racing game (up to a million concurrent players): migration off GameSparks to a serverless stack as infrastructure as code (CDK, Lambda, Step Functions, DynamoDB), on-call, engine rewritten from Node.js to Go (from 5 minutes down to 10 seconds)."
+
+[adfinitas]
+company = "Adfinitas"
+url = "https://www.adfinitas.fr/"
+location = { fr = "La Madeleine, France", en = "La Madeleine, France" }
+start = "2018-04"
+end = "2022-04"
+title = { fr = "Lead technique", en = "Technical Lead" }
+roles = [
+  { title = { fr = "stage", en = "internship" }, start = "2018-04", end = "2018-09" },
+  { title = { fr = "alternance", en = "apprenticeship" }, start = "2018-10", end = "2020-09" },
+  { title = { fr = "lead technique", en = "technical lead" }, start = "2020-10", end = "2022-04" },
+]
+summary.fr = "Direction de l'équipe technique, des projets internes et clients, et de toute l'infrastructure ; conseil sur la conformité RGPD et la gestion des données."
+summary.en = "Led the technical team, internal and client projects, and the whole infrastructure; advised on GDPR compliance and data management."
+highlights = [
+  { fr = "Infrastructure : conception et exploitation de toute l'infrastructure sur GCP, en serverless, et migrations des clients vers GCP.", en = "Infrastructure: designed and ran the whole infrastructure on GCP (serverless), and migrated clients to GCP." },
+  { fr = "Calicut : plateforme de webhooks événementielle, des milliers de requêtes par seconde, qui automatise les processus des clients (e-mails, désinscriptions).", en = "Calicut: an event-driven webhook platform handling thousands of requests per second to automate client workflows such as emails and unsubscriptions." },
+  { fr = "Data lakes et applications multi-tenant conformes au RGPD, dont Prometer (collecte de NPS et génération de leads).", en = "GDPR-compliant data lakes and multi-tenant apps, including Prometer (NPS collection and lead generation)." },
+]
+tags = ["GCP", "Serverless", "Go", "Svelte"]
+pdf_summary.fr = "Direction de l'équipe technique et de toute l'infrastructure, sur GCP en serverless : Calicut, plateforme de webhooks événementielle (des milliers de requêtes par seconde), data lakes conformes au RGPD, migrations de clients vers GCP."
+pdf_summary.en = "Led the technical team and the whole infrastructure, serverless on GCP: Calicut, an event-driven webhook platform (thousands of requests per second), GDPR-compliant data lakes, client migrations to GCP."
+
+[la-redoute]
+compact = true
+company = "La Redoute"
+url = "https://www.laredoute.fr/"
+location = { fr = "Roubaix, France", en = "Roubaix, France" }
+start = "2017-11"
+end = "2018-04"
+title = { fr = "Ingénieur data", en = "Data Engineer" }
+contract = "internship"
+summary.fr = "Suivi en temps réel pour les recommandations de produits, la prévision des ventes et la segmentation."
+summary.en = "Real-time tracking for product recommendations, sales prediction and user segmentation."
+
+[freelance]
+compact = true
+location = { fr = "France", en = "France" }
+start = "2015-11"
+end = "2017-11"
+title = { fr = "Développeur web fullstack", en = "Full-stack Web Developer" }
+contract = "freelance"
+summary.fr = "En parallèle des études : sites WordPress, PrestaShop et Magento pour des petites entreprises."
+summary.en = "Alongside my studies: WordPress, PrestaShop and Magento sites for small businesses."
+
+[epitech-trainer]
+compact = true
+company = "Epitech"
+url = "https://www.epitech.eu/"
+location = { fr = "Lille, France", en = "Lille, France" }
+start = "2017-07"
+end = "2017-08"
+title = { fr = "Formateur en informatique", en = "Computer Science Instructor" }
+summary.fr = "Développement web pour une promotion de 30 étudiants sans formation informatique."
+summary.en = "Web development for a cohort of 30+ students with no CS background."
+
+[nuukik]
+compact = true
+company = "Nuukik"
+location = { fr = "Villeneuve-d'Ascq, France", en = "Villeneuve-d'Ascq, France" }
+start = "2016-07"
+end = "2016-12"
+title = { fr = "Ingénieur logiciel", en = "Software Engineer" }
+contract = "internship"
+summary.fr = "Plugins e-commerce intégrant un moteur de recommandation de produits."
+summary.en = "E-commerce plugins integrating a product recommendation engine."
