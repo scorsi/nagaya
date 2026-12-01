@@ -14,7 +14,7 @@ fn version_matches_repository_version() {
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert_eq!(
         std::str::from_utf8(&output.stdout).unwrap(),
-        format!("kajiba-git {}\n", include_str!("../../../VERSION").trim())
+        format!("kajiba-git {}\n", include_str!("../../VERSION").trim())
     );
     assert!(output.stderr.is_empty(), "{output:?}");
 }
@@ -59,7 +59,7 @@ fn help_succeeds_and_usage_errors_exit_two() {
 fn config_check_loads_example() {
     let fixture = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../crates/kajiba-core/tests/fixtures/git.toml"
+        "/../kajiba-core/tests/fixtures/git.toml"
     );
     let output = run(&["config", "check", fixture]);
     assert_eq!(output.status.code(), Some(0), "{output:?}");

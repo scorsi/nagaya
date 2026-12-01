@@ -1322,8 +1322,7 @@ async fn ui_dir_serves_pages_and_assets_behind_every_route() {
 
 #[tokio::test]
 async fn runner_listener_requires_h2_alpn() {
-    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../crates/kajiba-core/tests/fixtures/svid");
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../kajiba-core/tests/fixtures/svid");
     let source = |leaf: &str| {
         svid::Source::load(svid::Files {
             trust_domain: "example.org".into(),
@@ -1452,8 +1451,8 @@ async fn a_persistent_bundle_channel_reconnects_after_svid_renewal() {
     let state = State::new();
     let dir = state.health.state_dir.join("tls");
     fs::create_dir(&dir).unwrap();
-    let fixtures = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../crates/kajiba-core/tests/fixtures/svid");
+    let fixtures =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../kajiba-core/tests/fixtures/svid");
     let put = |from: &str, to: &str| {
         fs::copy(fixtures.join(from), dir.join("staged")).unwrap();
         fs::rename(dir.join("staged"), dir.join(to)).unwrap();

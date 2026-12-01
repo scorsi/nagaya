@@ -4,7 +4,7 @@ let
   inherit (pkgs) lib;
   heldGit = kajibaGitPackage.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
-      substituteInPlace apps/git/src/hook.rs --replace-fail \
+      substituteInPlace kajiba-git/src/hook.rs --replace-fail \
         'if response.allowed {' \
         'if response.allowed {
             if std::path::Path::new("/var/lib/kajiba-git/hold-hook").exists() {

@@ -1,6 +1,6 @@
 # `nix run .#e2e` (0015): both daemons from the flake's packages, unprivileged in a temporary
 # directory (0093, 0095), the web application through --ui-dir (0094), and the Playwright
-# suite of apps/ui with nixpkgs' browsers. Exits with the suite's status. Outside the Nix
+# suite of kajiba-ui with nixpkgs' browsers. Exits with the suite's status. Outside the Nix
 # sandbox only (CI job `e2e`), never part of `nix flake check`.
 {
   lib,
@@ -32,8 +32,8 @@ let
       root = ../..;
       fileset = lib.fileset.unions [
         (lib.fileset.fromSource kajibaUi.src)
-        ../../apps/ui/playwright.config.ts
-        ../../apps/ui/e2e
+        ../../kajiba-ui/playwright.config.ts
+        ../../kajiba-ui/e2e
       ];
     };
     nativeBuildInputs = [
@@ -43,9 +43,9 @@ let
     ];
     dontBuild = true;
     installPhase = ''
-      mkdir -p "$out/apps"
+      mkdir -p "$out"
       cp -a node_modules "$out/"
-      cp -a apps/ui "$out/apps/"
+      cp -a kajiba-ui "$out/"
     '';
   };
 in
@@ -260,7 +260,7 @@ writeShellApplication {
     export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
     export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
     status=0
-    (cd ${suite}/apps/ui && ./node_modules/.bin/playwright test "$@") || status=$?
+    (cd ${suite}/kajiba-ui && ./node_modules/.bin/playwright test "$@") || status=$?
     if [ "$status" -ne 0 ]; then logs; fi
     exit "$status"
   '';

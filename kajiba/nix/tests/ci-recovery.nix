@@ -18,16 +18,16 @@ let
       doCheck = false;
     });
   serverPackage = shortened kajibaServerPackage ''
-    substituteInPlace apps/server/src/db/attempts.rs \
+    substituteInPlace kajiba-server/src/db/attempts.rs \
       --replace-fail 'pub const LEASE_MS: i64 = 30_000;' 'pub const LEASE_MS: i64 = 10_000;'
-    substituteInPlace apps/server/src/transport.rs \
+    substituteInPlace kajiba-server/src/transport.rs \
       --replace-fail '    request: Duration::from_secs(30),' '    request: Duration::from_secs(10),'
-    substituteInPlace apps/server/src/transport/runs.rs \
+    substituteInPlace kajiba-server/src/transport/runs.rs \
       --replace-fail 'const WATCH_KEEPALIVE: Duration = Duration::from_secs(20);' \
                      'const WATCH_KEEPALIVE: Duration = Duration::from_secs(5);'
   '';
   runnerPackage = shortened kajibaRunnerPackage ''
-    substituteInPlace apps/runner/src/session.rs \
+    substituteInPlace kajiba-runner/src/session.rs \
       --replace-fail 'pub const HEARTBEAT: Duration = Duration::from_secs(10);' \
                      'pub const HEARTBEAT: Duration = Duration::from_secs(3);'
   '';

@@ -248,7 +248,7 @@ mod tests {
 
     const EXAMPLE: &str = concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/../../crates/kajiba-core/tests/fixtures/runner.toml"
+        "/../kajiba-core/tests/fixtures/runner.toml"
     );
 
     #[test]

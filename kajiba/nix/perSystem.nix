@@ -52,7 +52,7 @@
         ];
         PROTOC = "${pkgs.protobuf}/bin/protoc";
         shellHook = ''
-          export PATH="$PWD/apps/ui/node_modules/.bin:$PATH"
+          export PATH="$PWD/kajiba-ui/node_modules/.bin:$PATH"
         '';
       };
 
@@ -100,8 +100,8 @@
                 fileset = lib.fileset.unions [
                   ../VERSION
                   ../Cargo.toml
-                  ../apps/git/Cargo.toml
-                  ../apps/ui/package.json
+                  ../kajiba-git/Cargo.toml
+                  ../kajiba-ui/package.json
                 ];
               };
             }
@@ -159,7 +159,7 @@
           buildPhase = ''
             runHook preBuild
             export HOME=$TMPDIR
-            export PATH="$PWD/apps/ui/node_modules/.bin:$PATH"
+            export PATH="$PWD/kajiba-ui/node_modules/.bin:$PATH"
             bash ${./checks/proto-generated.sh}
             bash ${./checks/proto-generated-test.sh} ${./checks/proto-generated.sh}
             runHook postBuild
@@ -324,9 +324,9 @@
           nixfmt.enable = true;
         };
         settings.excludes = [
-          "apps/ui/src/lib/gen/**"
-          "apps/ui/build/**"
-          "apps/ui/.svelte-kit/**"
+          "kajiba-ui/src/lib/gen/**"
+          "kajiba-ui/build/**"
+          "kajiba-ui/.svelte-kit/**"
           "node_modules/**"
           "target/**"
           "Cargo.lock"

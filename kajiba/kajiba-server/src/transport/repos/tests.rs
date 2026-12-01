@@ -412,7 +412,7 @@ async fn list_pages_by_name_stay_stable_under_inserts_and_mark_archived() {
 
 #[test]
 fn the_service_has_no_mutating_method() {
-    let proto = include_str!("../../../../../proto/kajiba/v1/repo.proto");
+    let proto = include_str!("../../../../proto/kajiba/v1/repo.proto");
     let methods: Vec<&str> = proto
         .lines()
         .filter_map(|line| line.trim().strip_prefix("rpc "))

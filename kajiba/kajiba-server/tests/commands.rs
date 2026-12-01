@@ -56,10 +56,7 @@ fn version_matches_repository_version() {
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert_eq!(
         std::str::from_utf8(&output.stdout).unwrap(),
-        format!(
-            "kajiba-server {}\n",
-            include_str!("../../../VERSION").trim()
-        )
+        format!("kajiba-server {}\n", include_str!("../../VERSION").trim())
     );
     assert!(output.stderr.is_empty(), "{output:?}");
 }
@@ -79,7 +76,7 @@ fn help_succeeds() {
 #[test]
 fn config_check_validates_without_opening_secrets_and_files_checks_access() {
     let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../crates/kajiba-core/tests/fixtures/server.toml");
+        .join("../kajiba-core/tests/fixtures/server.toml");
     let output = run(&["config", "check", fixture.to_str().unwrap()]);
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(output.stdout.is_empty() && output.stderr.is_empty());
@@ -239,7 +236,7 @@ fn serve_emits_start_migrations_and_refuses_an_unreachable_orphan_writer() {
     let line: serde_json::Value = serde_json::from_str(&line.unwrap()).unwrap();
     assert_eq!(line["event"], "start");
     assert_eq!(line["level"], "info");
-    assert_eq!(line["version"], include_str!("../../../VERSION").trim());
+    assert_eq!(line["version"], include_str!("../../VERSION").trim());
     let migration: serde_json::Value = serde_json::from_str(&migration.unwrap()).unwrap();
     assert_eq!(migration["event"], "migration-applied");
     assert_eq!(migration["level"], "info");

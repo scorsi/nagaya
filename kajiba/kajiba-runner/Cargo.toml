@@ -19,9 +19,9 @@ axum.workspace = true
 # Already transitive (tonic): adapts the TLS stream to the channel's connector (0127).
 hyper-util.workspace = true
 clap.workspace = true
-kajiba-proto = { path = "../../crates/kajiba-proto" }
-kajiba-core = { path = "../../crates/kajiba-core" }
-kajiba-exec = { path = "../../crates/kajiba-exec" }
+kajiba-proto = { path = "../kajiba-proto" }
+kajiba-core = { path = "../kajiba-core" }
+kajiba-exec = { path = "../kajiba-exec" }
 # Already transitive: the hostname from the OS (0019 as amended).
 libc.workspace = true
 # Reads `nix config show --json` (0009).
@@ -40,4 +40,4 @@ tracing.workspace = true
 
 [dev-dependencies]
 # The fake forge serves the bundles the server would (0106).
-kajiba-gitstore = { path = "../../crates/kajiba-gitstore" }
+kajiba-gitstore = { path = "../kajiba-gitstore" }
