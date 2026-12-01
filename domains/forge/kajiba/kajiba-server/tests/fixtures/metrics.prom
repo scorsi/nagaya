@@ -1,0 +1,240 @@
+# HELP kajiba_build_info Running build version.
+# TYPE kajiba_build_info gauge
+kajiba_build_info{version="test"} 1
+# HELP kajiba_requests_total Completed requests.
+# TYPE kajiba_requests_total counter
+kajiba_requests_total{kind="grpc",code="OK"} 0
+kajiba_requests_total{kind="grpc",code="CANCELLED"} 0
+kajiba_requests_total{kind="grpc",code="UNKNOWN"} 0
+kajiba_requests_total{kind="grpc",code="INVALID_ARGUMENT"} 0
+kajiba_requests_total{kind="grpc",code="DEADLINE_EXCEEDED"} 0
+kajiba_requests_total{kind="grpc",code="NOT_FOUND"} 0
+kajiba_requests_total{kind="grpc",code="ALREADY_EXISTS"} 0
+kajiba_requests_total{kind="grpc",code="PERMISSION_DENIED"} 0
+kajiba_requests_total{kind="grpc",code="RESOURCE_EXHAUSTED"} 0
+kajiba_requests_total{kind="grpc",code="FAILED_PRECONDITION"} 0
+kajiba_requests_total{kind="grpc",code="ABORTED"} 0
+kajiba_requests_total{kind="grpc",code="OUT_OF_RANGE"} 0
+kajiba_requests_total{kind="grpc",code="UNIMPLEMENTED"} 0
+kajiba_requests_total{kind="grpc",code="INTERNAL"} 0
+kajiba_requests_total{kind="grpc",code="UNAVAILABLE"} 1
+kajiba_requests_total{kind="grpc",code="DATA_LOSS"} 0
+kajiba_requests_total{kind="grpc",code="UNAUTHENTICATED"} 0
+kajiba_requests_total{kind="grpc",code="1xx"} 0
+kajiba_requests_total{kind="grpc",code="2xx"} 0
+kajiba_requests_total{kind="grpc",code="3xx"} 0
+kajiba_requests_total{kind="grpc",code="4xx"} 0
+kajiba_requests_total{kind="grpc",code="5xx"} 0
+kajiba_requests_total{kind="grpc_web",code="OK"} 0
+kajiba_requests_total{kind="grpc_web",code="CANCELLED"} 0
+kajiba_requests_total{kind="grpc_web",code="UNKNOWN"} 0
+kajiba_requests_total{kind="grpc_web",code="INVALID_ARGUMENT"} 0
+kajiba_requests_total{kind="grpc_web",code="DEADLINE_EXCEEDED"} 0
+kajiba_requests_total{kind="grpc_web",code="NOT_FOUND"} 0
+kajiba_requests_total{kind="grpc_web",code="ALREADY_EXISTS"} 0
+kajiba_requests_total{kind="grpc_web",code="PERMISSION_DENIED"} 0
+kajiba_requests_total{kind="grpc_web",code="RESOURCE_EXHAUSTED"} 0
+kajiba_requests_total{kind="grpc_web",code="FAILED_PRECONDITION"} 0
+kajiba_requests_total{kind="grpc_web",code="ABORTED"} 0
+kajiba_requests_total{kind="grpc_web",code="OUT_OF_RANGE"} 0
+kajiba_requests_total{kind="grpc_web",code="UNIMPLEMENTED"} 0
+kajiba_requests_total{kind="grpc_web",code="INTERNAL"} 0
+kajiba_requests_total{kind="grpc_web",code="UNAVAILABLE"} 0
+kajiba_requests_total{kind="grpc_web",code="DATA_LOSS"} 0
+kajiba_requests_total{kind="grpc_web",code="UNAUTHENTICATED"} 0
+kajiba_requests_total{kind="grpc_web",code="1xx"} 0
+kajiba_requests_total{kind="grpc_web",code="2xx"} 0
+kajiba_requests_total{kind="grpc_web",code="3xx"} 0
+kajiba_requests_total{kind="grpc_web",code="4xx"} 0
+kajiba_requests_total{kind="grpc_web",code="5xx"} 0
+kajiba_requests_total{kind="git_http",code="OK"} 0
+kajiba_requests_total{kind="git_http",code="CANCELLED"} 0
+kajiba_requests_total{kind="git_http",code="UNKNOWN"} 0
+kajiba_requests_total{kind="git_http",code="INVALID_ARGUMENT"} 0
+kajiba_requests_total{kind="git_http",code="DEADLINE_EXCEEDED"} 0
+kajiba_requests_total{kind="git_http",code="NOT_FOUND"} 0
+kajiba_requests_total{kind="git_http",code="ALREADY_EXISTS"} 0
+kajiba_requests_total{kind="git_http",code="PERMISSION_DENIED"} 0
+kajiba_requests_total{kind="git_http",code="RESOURCE_EXHAUSTED"} 0
+kajiba_requests_total{kind="git_http",code="FAILED_PRECONDITION"} 0
+kajiba_requests_total{kind="git_http",code="ABORTED"} 0
+kajiba_requests_total{kind="git_http",code="OUT_OF_RANGE"} 0
+kajiba_requests_total{kind="git_http",code="UNIMPLEMENTED"} 0
+kajiba_requests_total{kind="git_http",code="INTERNAL"} 0
+kajiba_requests_total{kind="git_http",code="UNAVAILABLE"} 0
+kajiba_requests_total{kind="git_http",code="DATA_LOSS"} 0
+kajiba_requests_total{kind="git_http",code="UNAUTHENTICATED"} 0
+kajiba_requests_total{kind="git_http",code="1xx"} 0
+kajiba_requests_total{kind="git_http",code="2xx"} 0
+kajiba_requests_total{kind="git_http",code="3xx"} 0
+kajiba_requests_total{kind="git_http",code="4xx"} 0
+kajiba_requests_total{kind="git_http",code="5xx"} 0
+kajiba_requests_total{kind="raw",code="OK"} 0
+kajiba_requests_total{kind="raw",code="CANCELLED"} 0
+kajiba_requests_total{kind="raw",code="UNKNOWN"} 0
+kajiba_requests_total{kind="raw",code="INVALID_ARGUMENT"} 0
+kajiba_requests_total{kind="raw",code="DEADLINE_EXCEEDED"} 0
+kajiba_requests_total{kind="raw",code="NOT_FOUND"} 0
+kajiba_requests_total{kind="raw",code="ALREADY_EXISTS"} 0
+kajiba_requests_total{kind="raw",code="PERMISSION_DENIED"} 0
+kajiba_requests_total{kind="raw",code="RESOURCE_EXHAUSTED"} 0
+kajiba_requests_total{kind="raw",code="FAILED_PRECONDITION"} 0
+kajiba_requests_total{kind="raw",code="ABORTED"} 0
+kajiba_requests_total{kind="raw",code="OUT_OF_RANGE"} 0
+kajiba_requests_total{kind="raw",code="UNIMPLEMENTED"} 0
+kajiba_requests_total{kind="raw",code="INTERNAL"} 0
+kajiba_requests_total{kind="raw",code="UNAVAILABLE"} 0
+kajiba_requests_total{kind="raw",code="DATA_LOSS"} 0
+kajiba_requests_total{kind="raw",code="UNAUTHENTICATED"} 0
+kajiba_requests_total{kind="raw",code="1xx"} 0
+kajiba_requests_total{kind="raw",code="2xx"} 0
+kajiba_requests_total{kind="raw",code="3xx"} 0
+kajiba_requests_total{kind="raw",code="4xx"} 0
+kajiba_requests_total{kind="raw",code="5xx"} 0
+kajiba_requests_total{kind="ui",code="OK"} 0
+kajiba_requests_total{kind="ui",code="CANCELLED"} 0
+kajiba_requests_total{kind="ui",code="UNKNOWN"} 0
+kajiba_requests_total{kind="ui",code="INVALID_ARGUMENT"} 0
+kajiba_requests_total{kind="ui",code="DEADLINE_EXCEEDED"} 0
+kajiba_requests_total{kind="ui",code="NOT_FOUND"} 0
+kajiba_requests_total{kind="ui",code="ALREADY_EXISTS"} 0
+kajiba_requests_total{kind="ui",code="PERMISSION_DENIED"} 0
+kajiba_requests_total{kind="ui",code="RESOURCE_EXHAUSTED"} 0
+kajiba_requests_total{kind="ui",code="FAILED_PRECONDITION"} 0
+kajiba_requests_total{kind="ui",code="ABORTED"} 0
+kajiba_requests_total{kind="ui",code="OUT_OF_RANGE"} 0
+kajiba_requests_total{kind="ui",code="UNIMPLEMENTED"} 0
+kajiba_requests_total{kind="ui",code="INTERNAL"} 0
+kajiba_requests_total{kind="ui",code="UNAVAILABLE"} 0
+kajiba_requests_total{kind="ui",code="DATA_LOSS"} 0
+kajiba_requests_total{kind="ui",code="UNAUTHENTICATED"} 0
+kajiba_requests_total{kind="ui",code="1xx"} 0
+kajiba_requests_total{kind="ui",code="2xx"} 0
+kajiba_requests_total{kind="ui",code="3xx"} 0
+kajiba_requests_total{kind="ui",code="4xx"} 0
+kajiba_requests_total{kind="ui",code="5xx"} 0
+kajiba_requests_total{kind="other",code="OK"} 0
+kajiba_requests_total{kind="other",code="CANCELLED"} 0
+kajiba_requests_total{kind="other",code="UNKNOWN"} 0
+kajiba_requests_total{kind="other",code="INVALID_ARGUMENT"} 0
+kajiba_requests_total{kind="other",code="DEADLINE_EXCEEDED"} 0
+kajiba_requests_total{kind="other",code="NOT_FOUND"} 0
+kajiba_requests_total{kind="other",code="ALREADY_EXISTS"} 0
+kajiba_requests_total{kind="other",code="PERMISSION_DENIED"} 0
+kajiba_requests_total{kind="other",code="RESOURCE_EXHAUSTED"} 0
+kajiba_requests_total{kind="other",code="FAILED_PRECONDITION"} 0
+kajiba_requests_total{kind="other",code="ABORTED"} 0
+kajiba_requests_total{kind="other",code="OUT_OF_RANGE"} 0
+kajiba_requests_total{kind="other",code="UNIMPLEMENTED"} 0
+kajiba_requests_total{kind="other",code="INTERNAL"} 0
+kajiba_requests_total{kind="other",code="UNAVAILABLE"} 0
+kajiba_requests_total{kind="other",code="DATA_LOSS"} 0
+kajiba_requests_total{kind="other",code="UNAUTHENTICATED"} 0
+kajiba_requests_total{kind="other",code="1xx"} 0
+kajiba_requests_total{kind="other",code="2xx"} 1
+kajiba_requests_total{kind="other",code="3xx"} 0
+kajiba_requests_total{kind="other",code="4xx"} 1
+kajiba_requests_total{kind="other",code="5xx"} 0
+# HELP kajiba_request_duration_seconds Time to complete a request.
+# TYPE kajiba_request_duration_seconds histogram
+kajiba_request_duration_seconds_bucket{kind="grpc",le="0.01"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc",le="0.05"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc",le="0.25"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc",le="1"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc",le="5"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc",le="30"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc",le="+Inf"} 1
+kajiba_request_duration_seconds_sum{kind="grpc"} 0
+kajiba_request_duration_seconds_count{kind="grpc"} 1
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="0.01"} 0
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="0.05"} 0
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="0.25"} 0
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="1"} 0
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="5"} 0
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="30"} 0
+kajiba_request_duration_seconds_bucket{kind="grpc_web",le="+Inf"} 0
+kajiba_request_duration_seconds_sum{kind="grpc_web"} 0
+kajiba_request_duration_seconds_count{kind="grpc_web"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="0.01"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="0.05"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="0.25"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="1"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="5"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="30"} 0
+kajiba_request_duration_seconds_bucket{kind="git_http",le="+Inf"} 0
+kajiba_request_duration_seconds_sum{kind="git_http"} 0
+kajiba_request_duration_seconds_count{kind="git_http"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="0.01"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="0.05"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="0.25"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="1"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="5"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="30"} 0
+kajiba_request_duration_seconds_bucket{kind="raw",le="+Inf"} 0
+kajiba_request_duration_seconds_sum{kind="raw"} 0
+kajiba_request_duration_seconds_count{kind="raw"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="0.01"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="0.05"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="0.25"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="1"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="5"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="30"} 0
+kajiba_request_duration_seconds_bucket{kind="ui",le="+Inf"} 0
+kajiba_request_duration_seconds_sum{kind="ui"} 0
+kajiba_request_duration_seconds_count{kind="ui"} 0
+kajiba_request_duration_seconds_bucket{kind="other",le="0.01"} 0
+kajiba_request_duration_seconds_bucket{kind="other",le="0.05"} 0
+kajiba_request_duration_seconds_bucket{kind="other",le="0.25"} 1
+kajiba_request_duration_seconds_bucket{kind="other",le="1"} 1
+kajiba_request_duration_seconds_bucket{kind="other",le="5"} 1
+kajiba_request_duration_seconds_bucket{kind="other",le="30"} 1
+kajiba_request_duration_seconds_bucket{kind="other",le="+Inf"} 2
+kajiba_request_duration_seconds_sum{kind="other"} 31.25
+kajiba_request_duration_seconds_count{kind="other"} 2
+# HELP kajiba_pushes_total Push admission decisions.
+# TYPE kajiba_pushes_total counter
+kajiba_pushes_total{result="accepted"} 1
+kajiba_pushes_total{result="refused"} 2
+# HELP kajiba_auth_refusals_total Requests refused by the auth interceptor.
+# TYPE kajiba_auth_refusals_total counter
+kajiba_auth_refusals_total{reason="CREDENTIAL_INVALID"} 0
+kajiba_auth_refusals_total{reason="CREDENTIAL_EXPIRED"} 1
+kajiba_auth_refusals_total{reason="SCOPE_MISSING"} 2
+# HELP kajiba_runners_connected Runners with a live connection.
+# TYPE kajiba_runners_connected gauge
+kajiba_runners_connected 2
+# HELP kajiba_dump_last_success_timestamp_seconds Last verified dump completion time, or zero before success.
+# TYPE kajiba_dump_last_success_timestamp_seconds gauge
+kajiba_dump_last_success_timestamp_seconds 0
+# HELP kajiba_config_generation Configuration generation: 1 at startup, plus one per applied reload.
+# TYPE kajiba_config_generation gauge
+kajiba_config_generation 3
+# HELP kajiba_runner_refusals_total Runner connections refused at admission.
+# TYPE kajiba_runner_refusals_total counter
+kajiba_runner_refusals_total{reason="identity"} 1
+kajiba_runner_refusals_total{reason="disabled"} 0
+kajiba_runner_refusals_total{reason="version"} 2
+kajiba_runner_refusals_total{reason="capabilities"} 0
+# HELP kajiba_runs_total Finished runs.
+# TYPE kajiba_runs_total counter
+kajiba_runs_total{result="succeeded"} 1
+kajiba_runs_total{result="failed"} 2
+kajiba_runs_total{result="cancelled"} 0
+# HELP kajiba_jobs_pending Jobs waiting for a runner.
+# TYPE kajiba_jobs_pending gauge
+kajiba_jobs_pending 3
+# HELP kajiba_logs_truncated_total Attempts whose log reached its size bound.
+# TYPE kajiba_logs_truncated_total counter
+kajiba_logs_truncated_total 1
+# HELP kajiba_handler_lag_events Journal events after the handler checkpoint.
+# TYPE kajiba_handler_lag_events gauge
+kajiba_handler_lag_events{handler="ci"} 2
+kajiba_handler_lag_events{handler="mirror"} 1
+kajiba_handler_lag_events{handler="notifier"} 3
+kajiba_handler_lag_events{handler="webhook"} 3
+# HELP kajiba_handler_failures_total Failed handler attempts.
+# TYPE kajiba_handler_failures_total counter
+kajiba_handler_failures_total{handler="ci"} 1
+kajiba_handler_failures_total{handler="mirror"} 0
+kajiba_handler_failures_total{handler="notifier"} 0
+kajiba_handler_failures_total{handler="webhook"} 0

@@ -1,0 +1,26 @@
+[package]
+name = "kajiba-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "kajiba"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+kajiba-core = { path = "../../crates/kajiba-core" }
+kajiba-proto = { path = "../../crates/kajiba-proto" }
+# Already transitive: terminal echo off while `login` reads a token (ADR 0091).
+libc.workspace = true
+prost.workspace = true
+# protojson for --json (0007, 0076).
+prost-reflect = { workspace = true, features = ["serde"] }
+serde_json.workspace = true
+# Already transitive: exclusive temporary credential files (ADR 0091).
+tempfile = { version = "3", default-features = false }
+tokio.workspace = true
+# TLS for an https forge URL, with the system certificate store (0076).
+tonic = { workspace = true, features = ["tls-native-roots"] }
+tonic-types.workspace = true
