@@ -26,7 +26,7 @@
       mountUnit = "${utils.escapeSystemdPath mountPoint}.mount";
     in
     {
-      sops.secrets.replica-luks-key.sopsFile = ../../secrets/replica/luks.yaml;
+      sops.secrets.replica-luks-key.sopsFile = ./secrets/luks.yaml;
 
       # Unlocked in stage 2, after sops has decrypted the key; nofail so the host boots without the disk.
       environment.etc.crypttab.text = ''

@@ -150,7 +150,7 @@ let
     {
       imports = [ inputs.scorsi-kekkai.${platform}.node ];
 
-      sops.secrets.kekkai-key.sopsFile = ../../secrets/${host}/kekkai.yaml;
+      sops.secrets.kekkai-key.sopsFile = ./secrets/${host}/kekkai.yaml;
 
       services.kekkai-node = {
         enable = true;
@@ -243,7 +243,7 @@ in
     let
       packages = inputs.scorsi-kekkai.packages.${pkgs.stdenv.hostPlatform.system};
       secret = name: {
-        sopsFile = ../../secrets/${config.networking.hostName}/kekkai.yaml;
+        sopsFile = ./secrets/${config.networking.hostName}/kekkai.yaml;
         owner = name;
         restartUnits = [ "${name}.service" ];
       };

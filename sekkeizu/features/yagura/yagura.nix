@@ -22,7 +22,7 @@ let
     {
       url = "https://${store.serverName}:${toString store.port}";
       tokenFile = config.sops.secrets."yagura-${name}-reader-token".path;
-      caFile = "${../../modules-private/observability/ca.pem}";
+      caFile = "${../../shared/private/observability-ca.pem}";
     };
 in
 {
@@ -39,7 +39,7 @@ in
       imports = [ inputs.scorsi-yagura.nixosModules.default ];
 
       sops.secrets = lib.genAttrs [ "yagura-masu-reader-token" "yagura-nisshi-reader-token" ] (_: {
-        sopsFile = ../../secrets/hashira-01/yagura.yaml;
+        sopsFile = ./secrets/hashira-01/yagura.yaml;
         restartUnits = [ "yagura.service" ];
       });
 

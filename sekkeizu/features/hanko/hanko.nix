@@ -22,7 +22,7 @@ in
       ];
 
       sops.secrets.hanko-tsig = {
-        sopsFile = ../../secrets/hanko/tsig.yaml;
+        sopsFile = ./secrets/tsig.yaml;
         owner = "hanko";
         mode = "0400";
       };

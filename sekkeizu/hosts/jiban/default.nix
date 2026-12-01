@@ -78,8 +78,8 @@ in
         # GUI apps of this Mac (Homebrew casks; the mechanism is kiso's `homebrew` feature).
         homebrew.casks = [ "calibre" ];
 
-        sops.defaultSopsFile = ../../secrets/${hostName}/secrets.yaml;
-        sops.secrets.kcpassword.sopsFile = ../../secrets/${hostName}/kcpassword;
+        sops.defaultSopsFile = ./secrets/secrets.yaml;
+        sops.secrets.kcpassword.sopsFile = ./secrets/kcpassword;
 
         sekkeizu.vms.ishizue = {
           # Modest while jiban is still the dev machine; ~8 vCPU / 11-12 GB once it's a pure server.

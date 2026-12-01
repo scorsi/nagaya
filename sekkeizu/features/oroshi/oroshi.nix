@@ -140,7 +140,7 @@ in
               "oroshi-netrc"
             ]
             (_: {
-              sopsFile = ../../secrets/${config.networking.hostName}/oroshi.yaml;
+              sopsFile = ./secrets/${config.networking.hostName}/oroshi.yaml;
             });
         nix.settings = {
           # Nix signs every path built here with it (oroshi ADR 0007).

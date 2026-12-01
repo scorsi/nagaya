@@ -9,7 +9,7 @@
       # Compiled, so no interpreter is needed at runtime.
       setAutologinPassword = pkgs.stdenv.mkDerivation {
         name = "set-autologin-password";
-        src = ./set-autologin-password.nim;
+        src = ../features/autologin/set-autologin-password.nim;
         dontUnpack = true;
         nativeBuildInputs = [ pkgs.nim ];
         # The store file name isn't a valid Nim module name.
@@ -36,8 +36,8 @@
               def main [host?: string] {
                 let host = $host | default (^/bin/hostname -s | str trim)
                 cd (^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim)
-                mkdir $"secrets/($host)"
-                ^${setAutologinPassword}/bin/set-autologin-password ${pkgs.sops}/bin/sops $"secrets/($host)/kcpassword"
+                mkdir $"hosts/($host)/secrets"
+                ^${setAutologinPassword}/bin/set-autologin-password ${pkgs.sops}/bin/sops $"hosts/($host)/secrets/kcpassword"
               }
             ''
           );

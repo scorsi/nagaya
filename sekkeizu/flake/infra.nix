@@ -8,7 +8,7 @@ in
   perSystem =
     { pkgs, ... }:
     let
-      tofuSecrets = "secrets/infra/tofu.yaml";
+      tofuSecrets = "infra/secrets/tofu.yaml";
 
       # External key provider of OpenTofu's state encryption (infra/encryption.tf). Under the `tofu`
       # wrapper below, the key it decrypted once; run by a bare tofu, sops itself (a decryption each

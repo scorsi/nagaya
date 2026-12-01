@@ -90,7 +90,7 @@ in
 
       # ssh refuses a private key others can read.
       sops.secrets.azukari-offsite-key = {
-        sopsFile = ../../secrets/${config.networking.hostName}/azukari-offsite.yaml;
+        sopsFile = ./secrets/${config.networking.hostName}/azukari-offsite.yaml;
         owner = "azukari";
         mode = "0400";
       };
@@ -189,7 +189,7 @@ in
       imports = [ inputs.scorsi-azukari.nixosModules.azukari-backup ];
 
       sops.secrets.azukari-data-key = {
-        sopsFile = ../../secrets/${host}/azukari.yaml;
+        sopsFile = ./secrets/${host}/azukari.yaml;
         owner = "azukari-backup";
         mode = "0400";
       };
