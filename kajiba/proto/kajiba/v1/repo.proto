@@ -1,0 +1,247 @@
+syntax = "proto3";
+
+package kajiba.v1;
+
+import "google/protobuf/timestamp.proto";
+import "kajiba/v1/options.proto";
+
+// Declared repositories, read-only (0026): no method creates, renames or deletes
+// one. Public repositories only until private ones exist (0013).
+service RepoService {
+  // By public id, or by <owner>/<name>: the repository holding the name (active or
+  // archived), then a redirect. REPO_NOT_FOUND otherwise.
+  rpc GetRepo(GetRepoRequest) returns (GetRepoResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+  // Active and archived repositories, ordered by <owner>/<name> (0020).
+  rpc ListRepos(ListReposRequest) returns (ListReposResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+
+  // Code browsing, active and archived repositories alike (0026). `repo` is a public
+  // id or <owner>/<name>, current or previous; `revision` is a branch, a tag or a
+  // full commit id. REPO_NOT_FOUND, REVISION_NOT_FOUND, PATH_NOT_FOUND otherwise.
+
+  // The branches and tags (`refs/heads/*`, `refs/tags/*`), sorted by name, each with
+  // the commit it resolves to; other namespaces are not listed.
+  rpc ListRefs(ListRefsRequest) returns (ListRefsResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+  // The entries of a directory.
+  rpc GetTree(GetTreeRequest) returns (GetTreeResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+  // A file's content; above 1 MiB, RESOURCE_EXHAUSTED / BLOB_TOO_LARGE: /raw/ serves larger files.
+  rpc GetBlob(GetBlobRequest) returns (GetBlobResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+  // The commits reachable from `revision`, newest first (0020 pagination).
+  rpc ListCommits(ListCommitsRequest) returns (ListCommitsResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+  // The files a commit changes against its first parent (the empty tree for a root
+  // commit); renames are not detected.
+  rpc GetCommitDiff(GetCommitDiffRequest) returns (GetCommitDiffResponse) {
+    option (kajiba.v1.scope) = SCOPE_REPO_READ;
+  }
+}
+
+message GetRepoRequest {
+  oneof repo {
+    string public_id = 1;
+    // <owner>/<name>, current or previous.
+    string name = 2;
+  }
+}
+
+message GetRepoResponse {
+  Repo repo = 1;
+}
+
+message ListReposRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+}
+
+message ListReposResponse {
+  repeated Repo repos = 1;
+  string next_page_token = 2;
+}
+
+// The declared fields of a repository (0026).
+message Repo {
+  reserved 7;
+  reserved "ci_enabled";
+  string public_id = 1;
+  string owner = 2;
+  string name = 3;
+  string description = 4;
+  Visibility visibility = 5;
+  string default_branch = 6;
+  CiMode ci_mode = 12;
+  // <owner>/<name> pairs that redirect to this repository.
+  repeated string previous_names = 8;
+  // Declared permissions; the owner is admin implicitly.
+  repeated Permission permissions = 9;
+  repeated Mirror mirrors = 10;
+  // Removed from the configuration: read-only, no git transport or /raw/.
+  bool archived = 11;
+  // How to clone it, as the server advertises them; unset for an archived repository.
+  CloneUrls clone_urls = 13;
+}
+
+// Clone URLs built from `http.public_url`, `ssh.host`, `ssh.port` and the git side's
+// login name.
+message CloneUrls {
+  string https = 1;
+  string ssh = 2;
+}
+
+message ListRefsRequest {
+  string repo = 1;
+}
+
+message ListRefsResponse {
+  repeated GitRef refs = 1;
+}
+
+message GitRef {
+  // The full name, `refs/heads/main` or `refs/tags/v1`.
+  string name = 1;
+  // The commit the ref resolves to (an annotated tag is peeled).
+  string commit_id = 2;
+  // The tag object of an annotated tag, absent otherwise.
+  string tag_id = 3;
+}
+
+// When the repository's CI runs (0133).
+enum CiMode {
+  CI_MODE_UNSPECIFIED = 0;
+  // No run at all.
+  CI_MODE_OFF = 1;
+  // Manual and worktree runs only; pushes create none.
+  CI_MODE_MANUAL = 2;
+  // Pushes create runs; manual and worktree runs too.
+  CI_MODE_PUSH = 3;
+}
+
+enum Visibility {
+  VISIBILITY_UNSPECIFIED = 0;
+  VISIBILITY_PUBLIC = 1;
+}
+
+message Permission {
+  string user = 1;
+  Role role = 2;
+}
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROLE_READ = 1;
+  ROLE_WRITE = 2;
+  ROLE_ADMIN = 3;
+}
+
+// Mirror configuration only; its sync status belongs to MirrorService (0011).
+message Mirror {
+  string remote_url = 1;
+  // A mirror.credentials name, never the secret.
+  string credential = 2;
+  bool enabled = 3;
+}
+
+message GetTreeRequest {
+  string repo = 1;
+  string revision = 2;
+  // `/`-separated, "" for the root.
+  string path = 3;
+}
+
+message GetTreeResponse {
+  // The commit `revision` resolved to.
+  string commit_id = 1;
+  repeated TreeEntry entries = 2;
+}
+
+message TreeEntry {
+  string name = 1;
+  EntryKind kind = 2;
+  string id = 3;
+  // Bytes of a file (blob or executable), from its object header; absent for
+  // trees, links and submodules (0043, 0059).
+  optional uint64 size = 4;
+}
+
+enum EntryKind {
+  ENTRY_KIND_UNSPECIFIED = 0;
+  ENTRY_KIND_TREE = 1;
+  ENTRY_KIND_BLOB = 2;
+  ENTRY_KIND_EXECUTABLE = 3;
+  ENTRY_KIND_LINK = 4;
+  ENTRY_KIND_SUBMODULE = 5;
+}
+
+message GetBlobRequest {
+  string repo = 1;
+  string revision = 2;
+  string path = 3;
+}
+
+message GetBlobResponse {
+  string commit_id = 1;
+  bytes content = 2;
+}
+
+message ListCommitsRequest {
+  string repo = 1;
+  // Ignored with a page token, which keeps the first page's tip.
+  string revision = 2;
+  int32 page_size = 3;
+  string page_token = 4;
+  // Only the commits whose change against their first parent touches this file or
+  // directory (ADR 0137); empty for all. Kept by a page token. A page may hold fewer
+  // commits than requested, even none, and still carry a next_page_token.
+  string path = 5;
+}
+
+message ListCommitsResponse {
+  repeated Commit commits = 1;
+  string next_page_token = 2;
+}
+
+message Commit {
+  string id = 1;
+  repeated string parent_ids = 2;
+  string author_name = 3;
+  string author_email = 4;
+  google.protobuf.Timestamp commit_time = 5;
+  string message = 6;
+  string committer_name = 7;
+  string committer_email = 8;
+}
+
+message GetCommitDiffRequest {
+  string repo = 1;
+  string revision = 2;
+}
+
+message GetCommitDiffResponse {
+  Commit commit = 1;
+  repeated FileChange changes = 2;
+}
+
+message FileChange {
+  string path = 1;
+  ChangeKind kind = 2;
+  // Absent for an added file.
+  string old_id = 3;
+  // Absent for a deleted file.
+  string new_id = 4;
+}
+
+enum ChangeKind {
+  CHANGE_KIND_UNSPECIFIED = 0;
+  CHANGE_KIND_ADDED = 1;
+  CHANGE_KIND_DELETED = 2;
+  CHANGE_KIND_MODIFIED = 3;
+}

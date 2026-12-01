@@ -1,0 +1,12 @@
+[package]
+name = "kajiba-gitstore"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+
+[dependencies]
+gix.workspace = true
+kajiba-core = { path = "../kajiba-core" }
+libc.workspace = true

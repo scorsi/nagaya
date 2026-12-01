@@ -1,0 +1,10 @@
+[package]
+name = "kajiba-exec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Already transitive: signals the step's process group on cancellation (0009).
+libc.workspace = true
+tokio.workspace = true
