@@ -1,0 +1,8 @@
+node_modules/
+.svelte-kit/
+apps/yagura/build/
+result
+.playwright/
+test-results/
+.local/
+playwright-report/
