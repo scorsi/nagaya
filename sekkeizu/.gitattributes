@@ -1,4 +1,6 @@
 # git-crypt: these trees are encrypted in the repository and plain in an unlocked clone (README,
 # "Encrypted trees"). scripts/hooks/pre-commit refuses a commit that would store them in clear.
-secrets/** filter=git-crypt diff=git-crypt
-modules-private/** filter=git-crypt diff=git-crypt
+# A feature keeps its own secrets/ and private/; a host its secrets/ and recovery.yaml.
+**/secrets/** filter=git-crypt diff=git-crypt
+**/private/** filter=git-crypt diff=git-crypt
+hosts/*/recovery.yaml filter=git-crypt diff=git-crypt
