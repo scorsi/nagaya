@@ -18,13 +18,13 @@
 
     # Test-only inputs: log and metrics schema validators for the nixosTests (0015, 0022).
     nisshi = {
-      url = "github:scorsi/nisshi";
+      url = "path:../nisshi";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.treefmt-nix.follows = "treefmt-nix";
     };
     masu = {
-      url = "github:scorsi/masu";
+      url = "path:../masu";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       inputs.treefmt-nix.follows = "treefmt-nix";

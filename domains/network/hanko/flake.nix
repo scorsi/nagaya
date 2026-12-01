@@ -3,9 +3,9 @@
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
   # Only the M1 nixosTest uses it (two annai `soto` nameservers); never the package or the module.
-  inputs.annai.url = "git+https://kajiba.uchi.scorsi.dev/scorsi/annai.git";
+  inputs.annai.url = "path:../annai";
   # Only the M1 nixosTest uses it too: its log validator checks hanko's lines (ADR 0007).
-  inputs.nisshi.url = "git+https://kajiba.uchi.scorsi.dev/scorsi/nisshi.git";
+  inputs.nisshi.url = "path:../nisshi";
   inputs.nisshi.inputs.nixpkgs.follows = "nixpkgs";
 
   outputs =
