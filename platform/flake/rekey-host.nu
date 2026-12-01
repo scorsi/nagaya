@@ -11,15 +11,15 @@ def main [host: string, --public-key: path] {
   if not ($pub | str starts-with "ssh-ed25519 ") { error make { msg: "expected an ed25519 host public key" } }
   let age = $pub | ^ssh-to-age | str trim
 
-  cd (^git rev-parse --show-toplevel | str trim)
+  if not (".sops.yaml" | path exists) { error make { msg: "run from the directory holding .sops.yaml (sekkeizu/)" } }
   let config = open --raw .sops.yaml
   let anchor = '(?m)^  - &' + $host + ' (?<recipient>age1[0-9a-z]+)'
   let matches = $config | parse --regex $anchor
   if ($matches | length) != 1 { error make { msg: $"expected one &($host) anchor in .sops.yaml" } }
   let old = $matches.0.recipient
   let rules = $config | from yaml | get creation_rules
-  # Follow the first matching SOPS rule, including shared directories such as secrets/hanko/.
-  let files = ^git ls-files -z -- secrets | split row (char nul) | where $it != "" | where { |file|
+  # Follow the first matching SOPS rule, including shared ones such as features/hanko/secrets/.
+  let files = ^git ls-files -z | split row (char nul) | where $it != "" | where { |file|
     let rule = $rules | where { |rule| $file =~ $rule.path_regex } | get 0?
     $rule != null and ($old in ($rule.key_groups | get age | flatten))
   }

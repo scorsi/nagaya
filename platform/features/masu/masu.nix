@@ -15,7 +15,7 @@ let
   tokens =
     lib.mapAttrs' (host: hash: lib.nameValuePair hash "node:${host}") observability.tokenHashes
     // lib.genAttrs observability.stores.masu.readerTokenHashes (_: "reader");
-  retentionDays = builtins.fromJSON (builtins.readFile ./retention-days.json);
+  retentionDays = builtins.fromJSON (builtins.readFile ../../shared/retention-days.json);
   # The hosts whose hikyaku pushes here, and the genkan hosts themselves: a host's own genkan sees
   # its own kekkai address as the peer (hairpin), the other's sees it over kekkai. Both families:
   # the nodes pin genkan's IPv4, jiban resolves it through annai (A and AAAA).
@@ -44,7 +44,7 @@ in
       imports = [ inputs.scorsi-masu.nixosModules.default ];
 
       sops.secrets.masu-tls-key = {
-        sopsFile = ../../secrets/${config.networking.hostName}/observability.yaml;
+        sopsFile = ../../shared/secrets/${config.networking.hostName}/observability.yaml;
         restartUnits = [ "masu.service" ];
       };
 
@@ -67,7 +67,7 @@ in
         inherit retentionDays tokens;
         listen = [ "${overlay}:${toString port}" ];
         tls = {
-          certFile = "${../../modules-private/observability/masu.pem}";
+          certFile = "${./private/masu.pem}";
           keyFile = config.sops.secrets.masu-tls-key.path;
         };
         metrics.listen = "127.0.0.1:9474";
@@ -100,7 +100,7 @@ in
     { config, ... }:
     {
       sops.secrets.masu-reader-token = {
-        sopsFile = ../../secrets/${config.networking.hostName}/masu-reader.yaml;
+        sopsFile = ./secrets/${config.networking.hostName}/masu-reader.yaml;
         owner = owner.name;
       };
     };

@@ -38,7 +38,7 @@
       '';
     in
     {
-      sops.secrets.das-luks-key.sopsFile = ../../secrets/das/luks.yaml;
+      sops.secrets.das-luks-key.sopsFile = ./secrets/luks.yaml;
 
       # Unlocked in stage 2, after sops has decrypted the key; nofail so the host boots without the DAS.
       environment.etc.crypttab.text = lib.concatStrings (

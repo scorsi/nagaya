@@ -133,10 +133,13 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.scorsi-kiso.flakeModules.default
-        # modules-private/ is git-crypt encrypted (.gitattributes): values that stay out of the public tree.
+        # private/ and secrets/ directories are git-crypt encrypted (.gitattributes).
         (inputs.import-tree [
-          ./modules
-          ./modules-private
+          ./features
+          ./hosts
+          ./hardware
+          ./shared
+          ./flake
         ])
       ];
     };

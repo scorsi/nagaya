@@ -38,7 +38,7 @@ in
         system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
         system.stateVersion = stateVersions.nixos;
 
-        sops.defaultSopsFile = ../../secrets/${hostName}/secrets.yaml;
+        sops.defaultSopsFile = ./secrets/secrets.yaml;
 
         # Deploy fallback when kekkai is down: root from the home LAN too (FIDO2 keys only).
         services.openssh.settings.AllowUsers = [ "root@192.168.1.0/24" ];

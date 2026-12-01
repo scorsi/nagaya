@@ -12,7 +12,7 @@ let
   address = kekkai.nodes.${store.host}.ipv4;
   port = 9482;
   origin = "https://${store.serverName}:${toString port}";
-  caFile = "${../../modules-private/observability/ca.pem}";
+  caFile = "${../../shared/private/observability-ca.pem}";
 in
 {
   flake.modules.nixos.masu-query =

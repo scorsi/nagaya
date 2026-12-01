@@ -56,7 +56,7 @@ in
         system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
         system.stateVersion = stateVersions.nixos;
 
-        sops.defaultSopsFile = ../../secrets/${hostName}/secrets.yaml;
+        sops.defaultSopsFile = ./secrets/secrets.yaml;
 
         # Inside ci.slice (kajiba.nix), capped so an evaluation cannot starve its builds.
         systemd.services.kajiba-runner.serviceConfig.MemoryMax = "2G";

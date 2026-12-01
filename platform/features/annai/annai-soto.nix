@@ -79,7 +79,7 @@ in
       imports = [ inputs.scorsi-annai.nixosModules.default ];
 
       sops.secrets.hanko-tsig = {
-        sopsFile = ../../secrets/hanko/tsig.yaml;
+        sopsFile = ../hanko/secrets/tsig.yaml;
         # A rotated key reaches annai on reload (RefreshOnReload=credentials): no restart, dynamic records kept.
         reloadUnits = [ "annai.service" ];
       };

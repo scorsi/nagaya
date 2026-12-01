@@ -15,7 +15,7 @@ let
   tokens =
     lib.mapAttrs' (host: hash: lib.nameValuePair hash "node:${host}") observability.tokenHashes
     // lib.genAttrs observability.stores.nisshi.readerTokenHashes (_: "reader");
-  retentionDays = builtins.fromJSON (builtins.readFile ./retention-days.json);
+  retentionDays = builtins.fromJSON (builtins.readFile ../../shared/retention-days.json);
   # The hosts whose hikyaku pushes here, and the genkan hosts themselves: a host's own genkan sees
   # its own kekkai address as the peer (hairpin), the other's sees it over kekkai. Both families:
   # the nodes pin genkan's IPv4, jiban resolves it through annai (A and AAAA).
@@ -44,7 +44,7 @@ in
       imports = [ inputs.scorsi-nisshi.nixosModules.default ];
 
       sops.secrets.nisshi-tls-key = {
-        sopsFile = ../../secrets/${config.networking.hostName}/observability.yaml;
+        sopsFile = ../../shared/secrets/${config.networking.hostName}/observability.yaml;
         restartUnits = [ "nisshi.service" ];
       };
 
@@ -67,7 +67,7 @@ in
         inherit retentionDays tokens;
         listen = [ "${overlay}:${toString port}" ];
         tls = {
-          certFile = "${../../modules-private/observability/nisshi.pem}";
+          certFile = "${./private/nisshi.pem}";
           keyFile = config.sops.secrets.nisshi-tls-key.path;
         };
         metrics.listen = "127.0.0.1:9475";
@@ -100,7 +100,7 @@ in
     { config, ... }:
     {
       sops.secrets.nisshi-reader-token = {
-        sopsFile = ../../secrets/${config.networking.hostName}/nisshi-reader.yaml;
+        sopsFile = ./secrets/${config.networking.hostName}/nisshi-reader.yaml;
         owner = owner.name;
       };
     };

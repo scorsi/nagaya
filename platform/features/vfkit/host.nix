@@ -159,7 +159,7 @@ in
                 let repo = ^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim
                 let state = "${stateDir name}"
                 let agent = $"gui/(^id -u | str trim)/${label name}"
-                let identity = $"($repo)/secrets/${name}/identity.yaml"
+                let identity = $"($repo)/sekkeizu/hosts/${name}/secrets/identity.yaml"
 
                 if (^launchctl print $agent | complete).exit_code != 0 {
                   die "agent ${label name} missing: declare sekkeizu.vms.${name} on this host, then switch"
@@ -209,7 +209,7 @@ in
           type = "app";
           program = toString (
             pkgs.writers.writeNu "deploy-${name}" ''
-              ${builtins.readFile ../flake/nixos-deploy.nu}
+              ${builtins.readFile ../../flake/nixos-deploy.nu}
               def --wrapped main [...args] {
                 $env.PATH = $env.PATH | prepend ${pkgs.nixos-rebuild}/bin
                 let repo = ^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim

@@ -30,7 +30,7 @@ let
       destination = name: {
         url = "https://${genkan}:${toString genkanServicesPort}";
         inherit (observability.stores.${name}) serverName;
-        caFile = "${../../modules-private/observability/ca.pem}";
+        caFile = "${../../shared/private/observability-ca.pem}";
         tokenFile = config.sops.secrets.hikyaku-token.path;
       };
       # A loopback /metrics of a service this host runs, by name; absent when it has none.
@@ -58,7 +58,7 @@ let
     {
       imports = [ inputs.scorsi-hikyaku.${platform}.default ];
 
-      sops.secrets.hikyaku-token.sopsFile = ../../secrets/${host}/hikyaku.yaml;
+      sops.secrets.hikyaku-token.sopsFile = ./secrets/${host}/hikyaku.yaml;
 
       services.hikyaku = {
         enable = true;

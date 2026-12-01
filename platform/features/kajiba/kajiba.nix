@@ -147,7 +147,7 @@ in
       # The module generates a host key when none is there; on the tmpfs root that would be a new one
       # at every boot. Read by sshd as root.
       sops.secrets.kajiba-ssh-host-key = {
-        sopsFile = ../../secrets/${config.networking.hostName}/kajiba.yaml;
+        sopsFile = ./secrets/${config.networking.hostName}/kajiba.yaml;
         path = "/etc/ssh/kajiba_host_ed25519_key";
         mode = "0400";
         restartUnits = [ "kajiba-sshd.service" ];
