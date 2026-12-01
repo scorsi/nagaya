@@ -7,14 +7,14 @@
 }:
 let
   members = [
-    "crates/kajiba-core"
-    "crates/kajiba-exec"
-    "crates/kajiba-gitstore"
-    "crates/kajiba-proto"
-    "apps/server"
-    "apps/git"
-    "apps/runner"
-    "apps/cli"
+    "kajiba-core"
+    "kajiba-exec"
+    "kajiba-gitstore"
+    "kajiba-proto"
+    "kajiba-server"
+    "kajiba-git"
+    "kajiba-runner"
+    "kajiba-cli"
   ];
   manifests = map (member: root + "/${member}/Cargo.toml") members;
   cargoSource =
@@ -64,12 +64,24 @@ let
       # stub only unselected targets so the shared lockfile remains valid.
       postPatch = lib.concatMapStringsSep "\n" (member: ''
         mkdir -p ${member}/src
-        echo 'fn main() {}' > ${member}/src/${if lib.hasPrefix "apps/" member then "main" else "lib"}.rs
+        echo 'fn main() {}' > ${member}/src/${
+          if
+            lib.elem member [
+              "kajiba-server"
+              "kajiba-git"
+              "kajiba-runner"
+              "kajiba-cli"
+            ]
+          then
+            "main"
+          else
+            "lib"
+        }.rs
       '') (lib.subtractLists selected members);
     };
   shared = [
-    "crates/kajiba-core"
-    "crates/kajiba-proto"
+    "kajiba-core"
+    "kajiba-proto"
   ];
 in
 {
@@ -80,8 +92,8 @@ in
       commonCargoArgs = cargoArgsFor (
         shared
         ++ [
-          "apps/server"
-          "crates/kajiba-gitstore"
+          "kajiba-server"
+          "kajiba-gitstore"
         ]
       );
     };
@@ -90,8 +102,8 @@ in
       commonCargoArgs = cargoArgsFor (
         shared
         ++ [
-          "apps/git"
-          "crates/kajiba-gitstore"
+          "kajiba-git"
+          "kajiba-gitstore"
         ]
       );
     };
@@ -101,15 +113,15 @@ in
       commonCargoArgs = cargoArgsFor (
         shared
         ++ [
-          "apps/runner"
-          "crates/kajiba-exec"
-          "crates/kajiba-gitstore"
+          "kajiba-runner"
+          "kajiba-exec"
+          "kajiba-gitstore"
         ]
       );
     };
     kajiba-cli = pkgs.callPackage ./kajiba-cli.nix {
       inherit craneLib cargoArtifacts;
-      commonCargoArgs = cargoArgsFor (shared ++ [ "apps/cli" ]);
+      commonCargoArgs = cargoArgsFor (shared ++ [ "kajiba-cli" ]);
     };
     kajiba-ui = pkgs.callPackage ./kajiba-ui.nix { inherit root; };
   };

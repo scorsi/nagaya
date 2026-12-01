@@ -26,7 +26,7 @@ let
   '';
   # Every migration shipped with the binary: a fresh stateDir applies all of them.
   migrations = map (file: lib.toInt (lib.head (lib.splitString "_" file))) (
-    lib.attrNames (builtins.readDir ../../apps/server/migrations)
+    lib.attrNames (builtins.readDir ../../kajiba-server/migrations)
   );
 in
 pkgs.testers.runNixOSTest {

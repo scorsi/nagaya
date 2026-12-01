@@ -12,9 +12,9 @@ path = "src/main.rs"
 axum.workspace = true
 clap.workspace = true
 libc.workspace = true
-kajiba-proto = { path = "../../crates/kajiba-proto" }
-kajiba-core = { path = "../../crates/kajiba-core" }
-kajiba-gitstore = { path = "../../crates/kajiba-gitstore" }
+kajiba-proto = { path = "../kajiba-proto" }
+kajiba-core = { path = "../kajiba-core" }
+kajiba-gitstore = { path = "../kajiba-gitstore" }
 
 tokio.workspace = true
 tonic.workspace = true

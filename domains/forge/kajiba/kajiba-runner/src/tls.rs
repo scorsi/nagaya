@@ -167,7 +167,7 @@ mod tests {
 
     fn files(leaf: &str) -> RunnerTlsConfig {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../crates/kajiba-core/tests/fixtures/svid");
+            .join("../kajiba-core/tests/fixtures/svid");
         RunnerTlsConfig {
             trust_domain: "example.org".into(),
             server_id: "spiffe://example.org/forge/kajiba-server".into(),

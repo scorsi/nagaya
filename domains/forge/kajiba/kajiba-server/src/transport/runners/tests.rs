@@ -750,8 +750,8 @@ impl tonic::codegen::Service<tonic::codegen::http::Uri> for Tls {
 }
 
 fn svid(leaf: &str) -> Arc<kajiba_core::svid::Source> {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../crates/kajiba-core/tests/fixtures/svid");
+    let dir =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../kajiba-core/tests/fixtures/svid");
     kajiba_core::svid::Source::load(kajiba_core::svid::Files {
         trust_domain: "example.org".into(),
         svid_file: dir.join(format!("{leaf}.pem")),

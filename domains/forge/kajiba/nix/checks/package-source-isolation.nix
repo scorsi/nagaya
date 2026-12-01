@@ -23,47 +23,47 @@ let
   ];
   probes = [
     {
-      file = "apps/ui/src/lib/api.ts";
+      file = "kajiba-ui/src/lib/api.ts";
       affected = [ "kajiba-ui" ];
     }
     {
-      file = "apps/server/src/metrics.rs";
+      file = "kajiba-server/src/metrics.rs";
       affected = [ "kajiba-server" ];
     }
     {
-      file = "apps/git/src/metrics.rs";
+      file = "kajiba-git/src/metrics.rs";
       affected = [ "kajiba-git" ];
     }
     {
-      file = "apps/runner/src/metrics.rs";
+      file = "kajiba-runner/src/metrics.rs";
       affected = [ "kajiba-runner" ];
     }
     {
-      file = "apps/cli/src/client.rs";
+      file = "kajiba-cli/src/client.rs";
       affected = [ "kajiba-cli" ];
     }
     {
-      file = "crates/kajiba-exec/src/tests.rs";
+      file = "kajiba-exec/src/tests.rs";
       affected = [ "kajiba-runner" ];
     }
     {
-      file = "apps/server/build.rs";
+      file = "kajiba-server/build.rs";
       affected = [ "kajiba-server" ];
     }
     {
-      file = "crates/kajiba-proto/build.rs";
+      file = "kajiba-proto/build.rs";
       affected = rust;
     }
     {
-      file = "apps/server/migrations/1_initial.sql";
+      file = "kajiba-server/migrations/1_initial.sql";
       affected = [ "kajiba-server" ];
     }
     {
-      file = "apps/ui/src/lib/gen/kajiba/v1/health_pb.ts";
+      file = "kajiba-ui/src/lib/gen/kajiba/v1/health_pb.ts";
       affected = [ "kajiba-ui" ];
     }
     {
-      file = "crates/kajiba-core/tests/fixtures/runner.toml";
+      file = "kajiba-core/tests/fixtures/runner.toml";
       affected = rust;
     }
     {

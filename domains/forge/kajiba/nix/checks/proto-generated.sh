@@ -6,9 +6,9 @@ repo=$PWD
 generated=$(mktemp -d)
 trap 'rm -rf "$generated"' EXIT
 cp -R proto "$generated/proto"
-mkdir -p "$generated/apps/ui/src/lib/gen"
+mkdir -p "$generated/kajiba-ui/src/lib/gen"
 (
   cd "$generated/proto"
   buf generate
 )
-diff -ru "$repo/apps/ui/src/lib/gen" "$generated/apps/ui/src/lib/gen"
+diff -ru "$repo/kajiba-ui/src/lib/gen" "$generated/kajiba-ui/src/lib/gen"

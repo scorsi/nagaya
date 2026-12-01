@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/*", "apps/server", "apps/git", "apps/runner", "apps/cli"]
+members = ["kajiba-core", "kajiba-exec", "kajiba-gitstore", "kajiba-proto", "kajiba-server", "kajiba-git", "kajiba-runner", "kajiba-cli"]
 
 [workspace.package]
 version = "0.1.0"

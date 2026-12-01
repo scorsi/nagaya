@@ -11,7 +11,7 @@ let
   # Exercise the actual deadline path without waiting an hour; production is unchanged.
   shortDeadlineGit = kajibaGitPackage.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
-      substituteInPlace crates/kajiba-gitstore/src/lib.rs \
+      substituteInPlace kajiba-gitstore/src/lib.rs \
         --replace-fail 'pub const IMPORT_TIMEOUT: Duration = Duration::from_secs(60 * 60);' \
                        'pub const IMPORT_TIMEOUT: Duration = Duration::from_secs(30);'
     '';
