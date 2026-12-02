@@ -91,12 +91,22 @@ func Generate(g *graph.Graph) []byte {
 		}
 		name := label[strings.LastIndex(label, ":")+1:]
 		fmt.Fprintf(&b, "  %s = target %s {\n", str(label), str(t.Builder))
-		fmt.Fprintf(&b, "    label = %s;\n    name = %s;\n    kind = %s;\n    pkg = %s;\n", str(label), str(name), str(t.Kind), str(t.Pkg))
+		fmt.Fprintf(&b, "    label = %s;\n    name = %s;\n    drvName = %s;\n    kind = %s;\n    pkg = %s;\n", str(label), str(name), str(drvName(t.Pkg, name)), str(t.Kind), str(t.Pkg))
 		fmt.Fprintf(&b, "    srcs = %s;\n    deps = %s;\n    inputs = %s;\n", strs(t.Srcs), list(deps), strs(t.Inputs))
 		fmt.Fprintf(&b, "    attrs = builtins.fromJSON %s;\n  };\n", str(string(attrs)))
 	}
 	b.WriteString("})\n")
 	return b.Bytes()
+}
+
+// drvName names a derivation as the root flake names a product's outputs: prefixed by the
+// product, unless the target's name already starts with it.
+func drvName(pkg, name string) string {
+	product, _, _ := strings.Cut(pkg, "/")
+	if product == "" || name == product || strings.HasPrefix(name, product+"-") {
+		return name
+	}
+	return product + "-" + name
 }
 
 // Expr selects labels from the generated file, for nix-eval-jobs.

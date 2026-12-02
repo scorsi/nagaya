@@ -4,6 +4,7 @@
 {
   pkgs,
   name,
+  drvName,
   kind,
   pkg,
   srcs,
@@ -41,7 +42,7 @@ let
   '';
 
   proxy = pkgs.stdenvNoCC.mkDerivation {
-    name = "${name}-go-modules";
+    name = "${drvName}-go-modules";
     src = srcs;
     nativeBuildInputs = [
       pkgs.go
@@ -64,7 +65,7 @@ let
   };
 
   tools = map (t: pkgs.${t}) (attrs.tools or [ ]);
-  run = pkgs.runCommand "dandori-${name}";
+  run = pkgs.runCommand drvName;
 in
 {
   go_module = run { } ''

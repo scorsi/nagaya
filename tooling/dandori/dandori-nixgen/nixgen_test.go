@@ -47,6 +47,7 @@ target(name = "bare", kind = "k")`,
 		`  "//p:lib" = target "r/b.nix" {
     label = "//p:lib";
     name = "lib";
+    drvName = "p-lib";
     kind = "k";
     pkg = "p";
     srcs = [ "p/a.go" ];
@@ -65,6 +66,22 @@ target(name = "bare", kind = "k")`,
 	}
 	if ig, _ := os.ReadFile(filepath.Join(root, Dir, ".gitignore")); string(ig) != "*\n" {
 		t.Errorf(".gitignore = %q", ig)
+	}
+}
+
+func TestDrvName(t *testing.T) {
+	for _, tc := range []struct{ pkg, name, want string }{
+		{"dandori/dandori-graph", "dandori-graph", "dandori-graph"},
+		{"genkan/internal/config", "config", "genkan-config"},
+		{"kekkai/kekkai-core", "kekkai-core", "kekkai-core"},
+		{"kekkai", "kekkai", "kekkai"},
+		{"kekkaix", "kekkaix-a", "kekkaix-a"},
+		{"kekkai/x", "kekkaix", "kekkai-kekkaix"},
+		{"", "top", "top"},
+	} {
+		if got := drvName(tc.pkg, tc.name); got != tc.want {
+			t.Errorf("drvName(%q, %q) = %q, want %q", tc.pkg, tc.name, got, tc.want)
+		}
 	}
 }
 
