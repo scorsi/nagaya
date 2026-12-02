@@ -1,6 +1,10 @@
-"""Go rules (ADR 0004): the module is the compilation unit, the package the test unit."""
+"""Go rules (ADR 0004): the module is the compilation unit, the package the test unit.
 
-def _go(kind, name, srcs, deps, visibility):
+Every Go target depends on its module's go_module, which brings go.mod, go.sum and the
+third-party modules.
+"""
+
+def _go(kind, name, srcs, deps, visibility, attrs = {}):
     target(
         name = name,
         kind = kind,
@@ -8,7 +12,13 @@ def _go(kind, name, srcs, deps, visibility):
         deps = deps,
         visibility = visibility,
         inputs = ["nixpkgs"],
+        builder = "//dandori/rules:go.nix",
+        attrs = attrs,
     )
+
+def go_module(name, modules_hash, visibility = None):
+    """go.mod and go.sum; modules_hash is the hash of the third-party modules they lock."""
+    _go("go_module", name, ["go.mod"] + glob(["go.sum"]), [], visibility, {"modules_hash": modules_hash})
 
 def go_library(name, srcs, deps = [], visibility = None):
     _go("go_library", name, srcs, deps, visibility)
@@ -16,5 +26,6 @@ def go_library(name, srcs, deps = [], visibility = None):
 def go_binary(name, srcs, deps = [], visibility = None):
     _go("go_binary", name, srcs, deps, visibility)
 
-def go_test(name, srcs, deps = [], visibility = None):
-    _go("go_test", name, srcs, deps, visibility)
+def go_test(name, srcs, deps = [], tools = [], visibility = None):
+    """tools: nixpkgs packages the tests run, such as git."""
+    _go("go_test", name, srcs, deps, visibility, {"tools": tools})
