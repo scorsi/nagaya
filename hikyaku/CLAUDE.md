@@ -19,6 +19,6 @@ contract change reaches hikyaku in the same commit, nothing to bump.
 ## Conventions
 
 - Crates limited to ADR 0002; any other crate is an ADR. No async runtime.
-- Formatting is treefmt, checked by `hikyaku-treefmt`.
+- Format with `nix run ..#hikyaku-fmt` from this directory (treefmt), checked by `hikyaku-treefmt`.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

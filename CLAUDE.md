@@ -8,6 +8,7 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 - Run every `nix` command from the repo root. Never `nix flake update`, `nix flake lock` or
   `nix develop` inside a product directory: it would create a stray per-product `flake.lock`.
   Use `nix develop .#<product>` from the root; lock updates happen once, at the root.
+- Format one product with `nix run ..#<product>-fmt` from its directory, never `nix fmt` there.
 - A new external input is declared in the root `flake.nix` and followed by the sub-flakes that
   use it. A product reaches another one through the root, never through its own URL.
 - Never evaluate or build many checks in one `nix` process: evaluating all the NixOS VM tests

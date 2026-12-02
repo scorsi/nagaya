@@ -53,7 +53,7 @@ sees one origin (ADRs 0006, 0102):
 
 ```sh
 nix build ..#checks.x86_64-linux.kajiba-cargo-test   # one check of `kajiba-*`; nixosTests: Linux only
-nix build ..#checks.x86_64-linux.kajiba-treefmt     # formatting (treefmt)
+nix run ..#kajiba-fmt                                # format (treefmt); checked by kajiba-treefmt
 ```
 
 The checks are partial on `aarch64-darwin`: the `nixosTest` integration

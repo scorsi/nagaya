@@ -52,6 +52,7 @@ nix build .#kekkai                                            # a product's defa
 nix build .#checks.x86_64-linux.kekkai-treefmt                # one check
 nix develop .#kekkai                                          # a product's dev shell
 nix fmt
+cd kekkai && nix run ..#kekkai-fmt                            # format one product, from its directory
 ```
 
 Run them from the repo root. Building many checks at once needs a lot of memory: see
