@@ -1,0 +1,47 @@
+# nagaya — notes for AI assistants
+
+See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` with its own rules
+(loaded when working in its directory); this file only holds the rules that cut across products.
+
+## Nix
+
+- Run every `nix` command from the repo root. Never `nix flake update`, `nix flake lock` or
+  `nix develop` inside a product directory: it would create a stray per-product `flake.lock`.
+  Use `nix develop .#<product>` from the root; lock updates happen once, at the root.
+- A new external input is declared in the root `flake.nix` and followed by the sub-flakes that
+  use it. A product reaches another one through the root, never through its own URL.
+- Never evaluate or build many checks in one `nix` process: evaluating all the NixOS VM tests
+  needs ~12 GB and OOM-kills the laptop. Build per product, memory-capped and with a timeout:
+
+  ```sh
+  timeout 3600 systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=2G \
+    nix build --max-jobs 2 --cores 6 --keep-going -o result-kekkai-treefmt \
+    .#checks.x86_64-linux.kekkai-treefmt
+  ```
+
+  Listing names is cheap: `nix eval .#checks.x86_64-linux --apply builtins.attrNames`.
+- Use `-o <gcroot>`, not `--no-link`, when a result must be kept: nix-gc runs nightly.
+- Only the exit status of `nix build --keep-going` proves success. A failed build can leave a
+  stray output directory: check with `nix-store --check-validity <path>` or `nix path-info <path>`,
+  never `test -e`.
+- In a sub-flake, `self` is a subdirectory of the whole repository's source: anything that
+  interpolates `${self}` (treefmt checks, some VM tests, hikyaku's builds) rebuilds on every commit
+  anywhere in the repo. New code takes its sources through `lib.fileset`.
+
+## Workspaces
+
+- One Cargo/Go/pnpm workspace per product, no global one. Sharing a crate across products is a
+  `path` dependency between workspaces. Go module paths stay `github.com/scorsi/<product>`.
+
+## Secrets
+
+- git-crypt (one key) encrypts what `sekkeizu/.gitattributes` and `koseki/.gitattributes` declare;
+  sops rules are in `sekkeizu/.sops.yaml`. Never commit a secret in clear, never bypass the
+  pre-commit hook (`core.hooksPath=sekkeizu/scripts/hooks`, it refuses git-crypt files in clear).
+
+## Git
+
+- Commit messages: `<product>: <what>`, short, imperative, lowercase (`kajiba: stop the git
+  sockets in outage tests`). Several products: `kekkai, masu: ...`.
+- No `Co-Authored-By` trailer.
+- No CI: verification is the per-product builds above.
