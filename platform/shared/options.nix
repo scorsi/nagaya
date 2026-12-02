@@ -62,6 +62,16 @@ in
       '';
     };
 
+    checkOwnChecksOnly = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Whether `nix run .#check` builds only this flake's own checks, under their names at the
+        root of its git repository, instead of a `nix flake check` of the whole repository: for a
+        flake inside a monorepo whose root re-exports heavier checks of other projects.
+      '';
+    };
+
     stateVersions = mkOption {
       description = ''
         State version of each tool. These lock in compatibility choices

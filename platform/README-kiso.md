@@ -60,7 +60,8 @@ too: add `programs.ssh.settings."<hosts>"` blocks in a feature of your own.
 
 Flake plumbing: supported systems, the `darwinConfigurations` option, `nix fmt`, `nix develop`
 (Nix linters, sops, age), checks that build every host of the current system, and the apps
-`switch` (darwin-rebuild + nvd diff), `check`, `fmt`.
+`switch` (darwin-rebuild + nvd diff), `check` (`nix flake check`, or only the flake's own checks
+with `kiso.checkOwnChecksOnly`), `fmt`.
 
 ## Developing it
 
