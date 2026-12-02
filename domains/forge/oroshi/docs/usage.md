@@ -229,7 +229,7 @@ with a different NAR. There is no `--dry-run`.
 ## Refusals
 
 Upload responses use the closed plain-text reasons in
-[`apps/oroshi-server/src/nix.rs`](../apps/oroshi-server/src/nix.rs), logged as `upload-refused`;
+[`oroshi-server/src/nix.rs`](../oroshi-server/src/nix.rs), logged as `upload-refused`;
 authentication failures are logged as `auth-refused`. These lines and `request`
 carry `client`: the address in `X-Forwarded-For` (its rightmost entry) when the
 connection comes from a loopback address, as from the local reverse proxy, and the
