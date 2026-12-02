@@ -3,7 +3,7 @@
 Read [`docs/adr/`](docs/adr/) before making an architectural choice. [`docs/milestones.md`](docs/milestones.md)
 is the plan: its acceptance criteria are the definition of done for a milestone.
 
-## Mirrored with masu (`~/repositories/masu`)
+## Mirrored with masu (`../masu`)
 
 These files exist, byte-identical, in both repositories (nisshi ADR 0012). Neither repository
 depends on the other, so nothing enforces it but this rule:
@@ -22,7 +22,7 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 
 - `docs/log-schema.md` and `fixtures/logs/` are the log rules; the fixtures are the executable
   definition. A rule change is a fixture change first. hikyaku runs these fixtures too: a
-  change here is a change to hikyaku's validator (`~/repositories/hikyaku`).
+  change here is a change to hikyaku's validator (`../hikyaku`).
 - `proto/nisshi/v1/` is the ingestion API; hikyaku compiles it.
 - `docs/storage-format.md` is a public contract (kenbun, yagura, hansho read it): a change is
   a new format version, never an in-place change.
