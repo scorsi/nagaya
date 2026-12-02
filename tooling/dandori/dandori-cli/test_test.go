@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -51,6 +52,15 @@ func testRepo(t *testing.T) string {
 func TestTest(t *testing.T) {
 	log := fakeNix(t)
 	root := testRepo(t)
+	// A root of a target that no longer exists goes; a file that is not a root stays.
+	roots := filepath.Join(root, "dandori-out", "roots")
+	if err := os.MkdirAll(roots, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("/nix/store/gone", filepath.Join(roots, "p-gone_test")); err != nil {
+		t.Fatal(err)
+	}
+	write(t, roots, map[string]string{"notes": ""})
 	out, err := dandori(t, root, "test", "--timeout", "1s", "//p/...")
 	if err == nil || err.Error() != "3 of 5 test targets failed" {
 		t.Fatalf("err = %v", err)
@@ -75,6 +85,12 @@ func TestTest(t *testing.T) {
 		t.Error("a cached target was built")
 	}
 	if _, err := os.Stat(filepath.Join(root, "dandori-out/default.nix")); err != nil {
+		t.Error(err)
+	}
+	if _, err := os.Lstat(filepath.Join(roots, "p-gone_test")); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("stale root kept: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(roots, "notes")); err != nil {
 		t.Error(err)
 	}
 }

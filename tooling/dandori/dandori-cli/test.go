@@ -5,10 +5,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"maps"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"slices"
@@ -59,6 +61,9 @@ func test(root, here string, files, args []string, out io.Writer) error {
 	}
 	file, err := nixgen.Write(root, g)
 	if err != nil {
+		return err
+	}
+	if err := pruneRoots(root, g); err != nil {
 		return err
 	}
 	jobs, err := evaluate(nixgen.Expr(file, labels))
@@ -166,7 +171,7 @@ var scoped = func() bool {
 // realise builds drv under a GC root in dandori-out/roots, killed past timeout. It returns the
 // status and, on failure, the log's last lines.
 func realise(root, label, drv string, timeout time.Duration, memory string) (string, string) {
-	gcroot := filepath.Join(root, nixgen.Dir, "roots", strings.NewReplacer("//", "", "/", "-", ":", "-").Replace(label))
+	gcroot := filepath.Join(root, nixgen.Dir, "roots", rootName(label))
 	argv := []string{"nix", "build", "--print-build-logs", "-o", gcroot, drv + "^*"}
 	if scoped() {
 		argv = append([]string{"systemd-run", "--user", "--scope", "--quiet", "-p", "MemoryMax=" + memory, "-p", "MemorySwapMax=2G"}, argv...)
@@ -194,4 +199,32 @@ func tail(s string, n int) string {
 
 func indent(s string) string {
 	return "    " + strings.ReplaceAll(s, "\n", "\n    ")
+}
+
+func rootName(label string) string {
+	return strings.NewReplacer("//", "", "/", "-", ":", "-").Replace(label)
+}
+
+// pruneRoots removes the GC roots of targets that no longer exist, so that their outputs can be
+// collected.
+func pruneRoots(root string, g *graph.Graph) error {
+	dir := filepath.Join(root, nixgen.Dir, "roots")
+	entries, err := os.ReadDir(dir)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	keep := map[string]bool{}
+	for l := range g.Targets {
+		keep[rootName(l)] = true
+	}
+	for _, e := range entries {
+		if !keep[e.Name()] && e.Type()&os.ModeSymlink != 0 {
+			if err := os.Remove(filepath.Join(dir, e.Name())); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
