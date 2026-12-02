@@ -9,6 +9,7 @@ its full history imported from its former repository, and [sekkeizu](sekkeizu) d
 |---|---|
 | [annai](annai) | 案内, guidance — DNS server for the homelab. Zig. |
 | [azukari](azukari) | 預かり, kept in custody — store for the homelab's data, starting with backups. Go. |
+| [dandori](dandori) | 段取り, the preparation and ordering of the work — build graph and test runner: BUILD files in Starlark, affected targets. Go. |
 | [genkan](genkan) | 玄関, the entrance — reverse proxy: hostname routing, static files, TLS, SNI passthrough. Go. |
 | [hanko](hanko) | 判子, the seal — certificate service: Let's Encrypt today, SPIFFE identities later. Go. |
 | [hikyaku](hikyaku) | 飛脚 — node agent of the observability stack: scrapes, logs, durable spool, push. Rust. |
