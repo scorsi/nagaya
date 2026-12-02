@@ -1,4 +1,9 @@
-{ pkgs, self, masu, nisshi }:
+{
+  pkgs,
+  self,
+  masu,
+  nisshi,
+}:
 let
   inherit (pkgs) lib;
   package = self.packages.${pkgs.stdenv.hostPlatform.system}.yagura;
@@ -28,7 +33,11 @@ let
   suite = pkgs.stdenvNoCC.mkDerivation {
     pname = "yagura-node-state-browser";
     inherit (package) version src pnpmDeps;
-    nativeBuildInputs = [ pkgs.nodejs_24 pkgs.pnpm pkgs.pnpmConfigHook ];
+    nativeBuildInputs = [
+      pkgs.nodejs_24
+      pkgs.pnpm
+      pkgs.pnpmConfigHook
+    ];
     dontBuild = true;
     installPhase = ''
       mkdir -p "$out/apps/yagura"
@@ -42,20 +51,30 @@ in
 pkgs.testers.runNixOSTest {
   name = "yagura-node-state";
   nodes.machine = {
-    imports = [ self.nixosModules.default masu.nixosModules.default nisshi.nixosModules.default ];
+    imports = [
+      self.nixosModules.default
+      masu.nixosModules.default
+      nisshi.nixosModules.default
+    ];
     virtualisation.memorySize = 2048;
     virtualisation.cores = 2;
     services.masu = {
       enable = true;
       listen = [ "127.0.0.1:9472" ];
-      tls = { certFile = "${certs}/leaf.pem"; keyFile = "${certs}/leaf.key"; };
+      tls = {
+        certFile = "${certs}/leaf.pem";
+        keyFile = "${certs}/leaf.key";
+      };
       diskReserve = 1024 * 1024;
       inherit tokens;
     };
     services.nisshi = {
       enable = true;
       listen = [ "127.0.0.1:9473" ];
-      tls = { certFile = "${certs}/leaf.pem"; keyFile = "${certs}/leaf.key"; };
+      tls = {
+        certFile = "${certs}/leaf.pem";
+        keyFile = "${certs}/leaf.key";
+      };
       diskReserve = 1024 * 1024;
       inherit tokens;
     };
@@ -63,10 +82,25 @@ pkgs.testers.runNixOSTest {
       enable = true;
       origin = "http://localhost:9480";
       silentSeconds = 60;
-      masu = { url = "https://localhost:9472"; tokenFile = "${reader}"; caFile = "${certs}/ca.pem"; };
-      nisshi = { url = "https://localhost:9473"; tokenFile = "${reader}"; caFile = "${certs}/ca.pem"; };
+      masu = {
+        url = "https://localhost:9472";
+        tokenFile = "${reader}";
+        caFile = "${certs}/ca.pem";
+      };
+      nisshi = {
+        url = "https://localhost:9473";
+        tokenFile = "${reader}";
+        caFile = "${certs}/ca.pem";
+      };
     };
-    environment.systemPackages = [ pkgs.nodejs_24 pkgs.python3 pkgs.protobuf pkgs.zstd pkgs.curl pkgs.jq ];
+    environment.systemPackages = [
+      pkgs.nodejs_24
+      pkgs.python3
+      pkgs.protobuf
+      pkgs.zstd
+      pkgs.curl
+      pkgs.jq
+    ];
   };
   testScript = ''
     import json
@@ -110,7 +144,11 @@ pkgs.testers.runNixOSTest {
         machine.succeed("${browser} unreachable")
         machine.succeed("systemctl start nisshi.service")
         machine.wait_for_open_port(9473)
-        machine.succeed("${masu.packages.${pkgs.stdenv.hostPlatform.system}.masu}/bin/masu-store verify --root /var/lib/masu")
-        machine.succeed("${nisshi.packages.${pkgs.stdenv.hostPlatform.system}.nisshi}/bin/nisshi verify /var/lib/nisshi")
+        machine.succeed("${
+          masu.packages.${pkgs.stdenv.hostPlatform.system}.masu
+        }/bin/masu-store verify --root /var/lib/masu")
+        machine.succeed("${
+          nisshi.packages.${pkgs.stdenv.hostPlatform.system}.nisshi
+        }/bin/nisshi verify /var/lib/nisshi")
   '';
 }

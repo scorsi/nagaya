@@ -1,13 +1,28 @@
-{ lib, stdenvNoCC, nodejs_24, pnpm, fetchPnpmDeps, pnpmConfigHook, makeWrapper }:
+{
+  lib,
+  stdenvNoCC,
+  nodejs_24,
+  pnpm,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  makeWrapper,
+}:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "yagura";
   version = "0.1.0";
   src = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [
-      ../package.json ../pnpm-workspace.yaml ../pnpm-lock.yaml
-      ../apps/yagura/package.json ../apps/yagura/tsconfig.json ../apps/yagura/vite.config.ts
-      ../apps/yagura/server ../apps/yagura/src ../apps/yagura/static ../apps/yagura/tests
+      ../package.json
+      ../pnpm-workspace.yaml
+      ../pnpm-lock.yaml
+      ../apps/yagura/package.json
+      ../apps/yagura/tsconfig.json
+      ../apps/yagura/vite.config.ts
+      ../apps/yagura/server
+      ../apps/yagura/src
+      ../apps/yagura/static
+      ../apps/yagura/tests
     ];
   };
   pnpmDeps = fetchPnpmDeps {
@@ -16,7 +31,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     fetcherVersion = 4;
     hash = "sha256-e/QL7cCSvyOaOQSIq/jg8Xy6vME7y4uRTMRvULQMxVY=";
   };
-  nativeBuildInputs = [ nodejs_24 pnpm pnpmConfigHook makeWrapper ];
+  nativeBuildInputs = [
+    nodejs_24
+    pnpm
+    pnpmConfigHook
+    makeWrapper
+  ];
   buildPhase = ''
     runHook preBuild
     pnpm build
