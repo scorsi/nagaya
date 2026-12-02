@@ -1,4 +1,4 @@
-load("//dandori/rules:go.star", "go_binary", "go_test")
+load("//dandori/rules:go.bzl", "go_binary", "go_test")
 
 go_binary(
     name = "dandori",

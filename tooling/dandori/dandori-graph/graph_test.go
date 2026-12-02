@@ -62,18 +62,18 @@ func equal(t *testing.T, got, want []string) {
 // sample: //p/lib <- //p/app, //p/lib <- //p/lib:lib_test, a rule file and a README.
 func sample() map[string]string {
 	return map[string]string{
-		"rules/go.star": goRules,
-		"rules/go.nix":  "",
-		"p/go.mod":      "",
-		"p/go.sum":      "",
-		"p/README.md":   "",
-		"p/lib/BUILD": `load("//rules:go.star", "go_library", "go_test")
+		"rules/go.bzl": goRules,
+		"rules/go.nix": "",
+		"p/go.mod":     "",
+		"p/go.sum":     "",
+		"p/README.md":  "",
+		"p/lib/BUILD": `load("//rules:go.bzl", "go_library", "go_test")
 go_library(name = "lib", srcs = glob(["*.go"], exclude = ["*_test.go"]))
 go_test(name = "lib_test", srcs = glob(["*_test.go"]), deps = [":lib"])
 `,
 		"p/lib/a.go":      "",
 		"p/lib/a_test.go": "",
-		"p/app/BUILD": `load("//rules:go.star", "go_library")
+		"p/app/BUILD": `load("//rules:go.bzl", "go_library")
 target(name = "app", kind = "go_binary", srcs = ["main.go"], deps = ["//p/lib"])
 `,
 		"p/app/main.go": "",
@@ -89,7 +89,7 @@ func TestLoad(t *testing.T) {
 	equal(t, lib.Srcs, []string{"p/lib/a.go"})
 	equal(t, lib.Visibility, []string{"//p/..."})
 	equal(t, lib.Inputs, []string{"nixpkgs"})
-	equal(t, lib.Loads, []string{"rules/go.star"})
+	equal(t, lib.Loads, []string{"rules/go.bzl"})
 	equal(t, g.Targets["//p/lib:lib_test"].Deps, []string{"//p/lib:lib"})
 	test := g.Targets["//p/lib:lib_test"]
 	if test.Builder != "rules/go.nix" || fmt.Sprint(test.Attrs) != "map[b:true n:1 tools:[git] x:<nil>]" {
@@ -110,7 +110,7 @@ target(name = "a", kind = "k")`, "defined twice"},
 target(name = "b", kind = "k", deps = [":a"])`, "dependency cycle: //x:a -> //x:b -> //x:a"},
 		{"bad glob", `glob(["["])`, "bad pattern"},
 		{"bad visibility", `target(name = "a", kind = "k", visibility = ["x"])`, "neither public"},
-		{"bad load", `load("rules.star", "r")`, "want //<dir>:<file>.star"},
+		{"bad load", `load("rules.bzl", "r")`, "want //<dir>:<file>.bzl"},
 		{"missing builder", `target(name = "a", kind = "k", builder = "//x:b.nix")`, `builder: no file "//x:b.nix"`},
 		{"bad attrs", `target(name = "a", kind = "k", attrs = {"f": len})`, "attrs: builtin_function_or_method values"},
 		{"bad attrs key", `target(name = "a", kind = "k", attrs = {1: 2})`, "attrs: dict key 1"},
@@ -124,25 +124,35 @@ target(name = "b", kind = "k", deps = [":a"])`, "dependency cycle: //x:a -> //x:
 
 func TestStarFiles(t *testing.T) {
 	_, err := repo(t, map[string]string{
-		"rules/a.star": `load("//rules:b.star", "b")`,
-		"rules/b.star": `load("//rules:a.star", "a")`,
-		"x/BUILD":      `load("//rules:a.star", "a")`,
+		"rules/a.bzl": `load("//rules:b.bzl", "b")`,
+		"rules/b.bzl": `load("//rules:a.bzl", "a")`,
+		"x/BUILD":     `load("//rules:a.bzl", "a")`,
 	})
 	wantErr(t, err, "load cycle")
 
 	_, err = repo(t, map[string]string{
-		"rules/a.star": `target(name = "a", kind = "k")`,
-		"x/BUILD":      `load("//rules:a.star", "a")`,
+		"rules/a.bzl": `target(name = "a", kind = "k")`,
+		"x/BUILD":     `load("//rules:a.bzl", "a")`,
 	})
 	wantErr(t, err, "only callable while a BUILD file is evaluated")
 
-	// Loads are transitive.
+	// The primitive's stubs never run: loading them gives the builtins.
 	g := mustRepo(t, map[string]string{
-		"rules/a.star": "load(\"//rules:b.star\", \"b\")\na = b",
-		"rules/b.star": "def b(name):\n    target(name = name, kind = \"k\")",
-		"x/BUILD":      "load(\"//rules:a.star\", \"a\")\na(\"t\")",
+		"dandori/rules/primitive.bzl": `fail("ran")`,
+		"rules/p.bzl":                 "load(\"//dandori/rules:primitive.bzl\", \"glob\", \"target\")\ndef p(name):\n    target(name = name, kind = \"k\", srcs = glob([\"*.go\"]))",
+		"x/BUILD":                     "load(\"//rules:p.bzl\", \"p\")\np(\"t\")",
+		"x/a.go":                      "",
 	})
-	equal(t, g.Targets["//x:t"].Loads, []string{"rules/a.star", "rules/b.star"})
+	equal(t, g.Targets["//x:t"].Srcs, []string{"x/a.go"})
+	equal(t, g.Targets["//x:t"].Loads, []string{"rules/p.bzl", "dandori/rules/primitive.bzl"})
+
+	// Loads are transitive.
+	g = mustRepo(t, map[string]string{
+		"rules/a.bzl": "load(\"//rules:b.bzl\", \"b\")\na = b",
+		"rules/b.bzl": "def b(name):\n    target(name = name, kind = \"k\")",
+		"x/BUILD":     "load(\"//rules:a.bzl\", \"a\")\na(\"t\")",
+	})
+	equal(t, g.Targets["//x:t"].Loads, []string{"rules/a.bzl", "rules/b.bzl"})
 }
 
 func TestVisibility(t *testing.T) {

@@ -1,4 +1,4 @@
-load("//dandori/rules:go.star", "go_library", "go_test")
+load("//dandori/rules:go.bzl", "go_library", "go_test")
 
 go_library(
     name = "dandori-graph",

@@ -27,7 +27,7 @@ func (g *Graph) Affected(changed, inputs []string) []string {
 		for label, t := range g.Targets {
 			switch {
 			case path.Base(f) == "BUILD" && t.Pkg == dir,
-				strings.HasSuffix(f, ".star") && slices.Contains(t.Loads, f),
+				strings.HasSuffix(f, ".bzl") && slices.Contains(t.Loads, f),
 				// shortcut: only the builder file itself, not what it imports; upgrade when a builder
 				// is split in several files.
 				f == t.Builder,

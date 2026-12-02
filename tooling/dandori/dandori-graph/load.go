@@ -25,8 +25,12 @@ type Target struct {
 	Inputs     []string       // root flake inputs the target uses (its toolchains)
 	Builder    string         // .nix file turning the target into a derivation (ADR 0004)
 	Attrs      map[string]any // rule-specific values passed to the builder, JSON-like
-	Loads      []string       // .star files its BUILD file loads, transitively
+	Loads      []string       // .bzl files its BUILD file loads, transitively
 }
+
+// Primitive declares target() and glob() for the tooling (starpls): loading it gives dandori's
+// builtins, its stub bodies never run. They are predeclared as well.
+const Primitive = "dandori/rules/primitive.bzl"
 
 // Graph is every target of the repository.
 type Graph struct {
@@ -98,9 +102,13 @@ func pkgOf(file string) string {
 
 func (l *loader) thread(name string, loads *[]string) *starlark.Thread {
 	return &starlark.Thread{Name: name, Load: func(_ *starlark.Thread, label string) (starlark.StringDict, error) {
-		file, err := starFileOf(label, ".star")
+		file, err := fileOf(label, ".bzl")
 		if err != nil {
 			return nil, err
+		}
+		if file == Primitive {
+			*loads = append(*loads, file)
+			return l.builtins, nil
 		}
 		m, err := l.module(file)
 		if err != nil {
@@ -139,8 +147,8 @@ func (l *loader) module(file string) (*module, error) {
 	return m, err
 }
 
-// starFileOf maps a file label, //<dir>:<file><ext>, to its repository-relative file.
-func starFileOf(label, ext string) (string, error) {
+// fileOf maps a file label, //<dir>:<file><ext>, to its repository-relative file.
+func fileOf(label, ext string) (string, error) {
 	dir, name, ok := strings.Cut(strings.TrimPrefix(label, "//"), ":")
 	if !ok || !strings.HasPrefix(label, "//") || !strings.HasSuffix(name, ext) {
 		return "", fmt.Errorf("%q: want //<dir>:<file>%s", label, ext)
@@ -224,7 +232,7 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 		return nil, fmt.Errorf("%s: inputs: %w", t.Label, err)
 	}
 	if builder != "" {
-		if t.Builder, err = starFileOf(builder, ".nix"); err != nil || !l.g.files[t.Builder] {
+		if t.Builder, err = fileOf(builder, ".nix"); err != nil || !l.g.files[t.Builder] {
 			return nil, fmt.Errorf("%s: builder: no file %q", t.Label, builder)
 		}
 	}

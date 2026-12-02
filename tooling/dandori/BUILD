@@ -1,4 +1,4 @@
-load("//dandori/rules:go.star", "go_module")
+load("//dandori/rules:go.bzl", "go_module")
 
 go_module(
     name = "mod",

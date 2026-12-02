@@ -25,7 +25,7 @@ target(name = "q", kind = "go_library", srcs = ["q.go"])`
 		{"a source and its rdeps", []string{"p/lib/a.go"}, nil, all},
 		{"a test source", []string{"p/lib/a_test.go"}, nil, []string{"//p/lib:lib_test"}},
 		{"a BUILD file", []string{"p/app/BUILD"}, nil, []string{"//p/app:app"}},
-		{"a rule file", []string{"rules/go.star"}, nil, all},
+		{"a rule file", []string{"rules/go.bzl"}, nil, all},
 		{"a builder", []string{"rules/go.nix"}, nil, []string{"//p/lib:lib_test"}},
 		{"go.sum: the go targets of its module", []string{"p/go.sum"}, nil, all},
 		{"root Cargo.lock: rust targets only", []string{"Cargo.lock"}, nil, []string{"//q:rs"}},

@@ -34,7 +34,7 @@ target(
 ```
 
 `affected` maps changed files to the targets listing them, their BUILD file's targets for a BUILD
-file, the users of a `.star` file, the targets of the lockfile's language under its directory for
+file, the users of a `.bzl` file, the targets of the lockfile's language under its directory for
 `Cargo.lock`, `go.mod`, `go.sum` and `pnpm-lock.yaml`, the targets using a changed input for
 `flake.lock`; then adds the reverse dependencies. A deleted file reaches every target of its
 package.

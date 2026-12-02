@@ -56,10 +56,10 @@ func sample() map[string]string {
 	return map[string]string{
 		"flake.lock": lock,
 		"README.md":  "",
-		"rules/r.star": `def lib(name, srcs, deps = []):
+		"rules/r.bzl": `def lib(name, srcs, deps = []):
     target(name = name, kind = "go_library", srcs = srcs, deps = deps, inputs = ["nixpkgs"])
 `,
-		"p/BUILD": `load("//rules:r.star", "lib")
+		"p/BUILD": `load("//rules:r.bzl", "lib")
 
 lib(
     name = "a",
@@ -111,7 +111,7 @@ func TestAffected(t *testing.T) {
 	if err := os.Remove(filepath.Join(root, "p/b.go")); err != nil {
 		t.Fatal(err)
 	}
-	write(t, root, map[string]string{"p/BUILD": `load("//rules:r.star", "lib")
+	write(t, root, map[string]string{"p/BUILD": `load("//rules:r.bzl", "lib")
 
 lib(
     name = "a",
