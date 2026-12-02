@@ -39,6 +39,10 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 
 ## Secrets
 
+- Never reference this repository as a plain path flake (`builtins.getFlake "/…/nagaya"`,
+  `path:/…/nagaya`, `nix eval --expr` on `./.`): the `path:` fetcher copies `.git`, git-crypt
+  key included, into the world-readable `/nix/store`. Use `.#…`, `git+file://…` or `self`.
+
 - git-crypt (one key) encrypts what `sekkeizu/.gitattributes` and `koseki/.gitattributes` declare;
   sops rules are in `sekkeizu/.sops.yaml`. Never commit a secret in clear, never bypass the
   pre-commit hook (`core.hooksPath=sekkeizu/scripts/hooks`, it refuses git-crypt files in clear).
