@@ -3,7 +3,7 @@
 Read [`docs/adr/`](docs/adr/) before making an architectural choice. [`docs/milestones.md`](docs/milestones.md)
 is the plan: its acceptance criteria are the definition of done for a milestone.
 
-## Mirrored with nisshi (`~/repositories/nisshi`)
+## Mirrored with nisshi (`../nisshi`)
 
 These files exist, byte-identical, in both repositories (masu ADR 0009, nisshi ADR 0012).
 Neither repository depends on the other, so nothing enforces it but this rule:
@@ -22,7 +22,7 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 
 - `docs/metric-convention.md` and `masu validate` are the metric rules for every house service.
 - `fixtures/records/` are the scrape-record rules; hikyaku runs them too: a change here is a
-  change to hikyaku's record builder (`~/repositories/hikyaku`).
+  change to hikyaku's record builder (`../hikyaku`).
 - `proto/masu/v1/` is the ingestion API; hikyaku compiles it.
 - `docs/storage-format.md` (the archive) is a public contract and the source the future engine
   is built from: a change is a new format version, never an in-place change.
