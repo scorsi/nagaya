@@ -10,17 +10,19 @@ Status: **v0.0**, skeleton only, no protocol code yet.
 ## Layout
 
 - `proto/` — the control API contract (`kekkai.control.v1`), buf.
-- `crates/` — Rust libraries: `kekkai-core`, `kekkai-io`, `kekkai-control`.
-- `apps/` — `node`, `lighthouse`, `relay` and `cli` (`kekkai`), Rust binaries.
+- `kekkai-core/`, `kekkai-io/`, `kekkai-control/` — Rust libraries.
+- `kekkai-node/`, `kekkai-lighthouse/`, `kekkai-relay/` and `kekkai-cli/` (`kekkai`) — Rust binaries.
 - `nix/` — packages, NixOS and nix-darwin modules, tests, checks.
 - `docs/` — ADRs, the milestone plan, the protocol specification (`docs/spec/`, with test
   vectors) and the threat model.
 
 ## Building
 
+From the root of the monorepo, whose flake exports kekkai's outputs (`kekkai-*`):
+
 ```sh
-nix develop        # Rust, buf, protoc, cargo-fuzz, nushell
-nix flake check    # unit, lint, format and module checks (nixosTest on Linux only)
+nix develop .#kekkai                             # Rust, buf, protoc, cargo-fuzz, nushell
+nix build .#checks.x86_64-linux.kekkai-cargo-test # one check at a time (kekkai-*; nixosTests: Linux only)
 nix build .#kekkai-node .#kekkai-lighthouse .#kekkai-relay .#kekkai
 ```
 

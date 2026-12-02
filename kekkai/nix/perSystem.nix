@@ -51,7 +51,7 @@
           ];
         };
       };
-      # `nix run .#fuzz -- <target> <seconds>` (ADR 0020): fuzzing by hand, from the repo root,
+      # `nix run ..#kekkai-fuzz -- <target> <seconds>` (ADR 0020): fuzzing by hand, from kekkai's root,
       # with the devShell's stable toolchain, hence no sanitizer; findings land in fuzz/corpus.
       fuzz = pkgs.writeShellApplication {
         name = "kekkai-fuzz";
@@ -62,7 +62,7 @@
         ];
         text = ''
           if [ "$#" -ne 2 ]; then
-            echo "usage: nix run .#fuzz -- <outer_header|tlv_list|inner_message|node_config|lighthouse_config|relay_config|firewall> <seconds>" >&2
+            echo "usage: nix run ..#kekkai-fuzz -- <outer_header|tlv_list|inner_message|node_config|lighthouse_config|relay_config|firewall> <seconds>" >&2
             exit 2
           fi
           exec cargo fuzz run --sanitizer none "$1" -- -max_total_time="$2"
