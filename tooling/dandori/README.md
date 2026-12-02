@@ -4,14 +4,15 @@ The preparation and ordering of the work: nagaya's build graph and test runner. 
 Starlark declare targets next to the code; dandori computes what a change affects without
 evaluating Nix, generates one derivation per target and lets Nix build and cache them.
 
-Design: [docs/adr](docs/adr). Bootstrap (ADR 0008, step 2) in progress: BUILD files, the graph
-and affected targets work; derivations and builds do not exist yet.
+Design: [docs/adr](docs/adr). Bootstrap (ADR 0008, step 2): BUILD files, the graph, affected
+targets, one generated derivation per target and their builds; Go rules only.
 
 ```sh
 dandori affected [<base>]          # targets a change reaches (default base: merge base with main)
 dandori query deps|rdeps <label>   # transitive dependencies or dependents
 dandori query owner <file>         # targets listing the file in their srcs
 dandori fmt [--check] [<file>...]  # format BUILD files (all of them by default)
+dandori test [--all] [//<dir>/... | <label>]...  # build test targets: the affected ones by default
 ```
 
 ## BUILD files
@@ -27,6 +28,8 @@ target(
     deps = [":y", "//masu/proto"],
     visibility = None,         # default: the product, //<product>/...; or "public", "//<dir>", "//<dir>/..."
     inputs = ["nixpkgs"],      # root flake inputs used: a change of their lock affects the target
+    builder = "//dandori/rules:go.nix",  # turns the target into a derivation
+    attrs = {"tools": ["git"]},          # JSON-like values for the builder
 )
 ```
 
@@ -35,6 +38,18 @@ file, the users of a `.star` file, the targets of the lockfile's language under 
 `Cargo.lock`, `go.mod`, `go.sum` and `pnpm-lock.yaml`, the targets using a changed input for
 `flake.lock`; then adds the reverse dependencies. A deleted file reaches every target of its
 package.
+
+## Builds
+
+`dandori test` checks the BUILD files are formatted, writes `dandori-out/default.nix` (one
+derivation per target: its declared files through `lib.fileset`, its dependencies' outputs, the
+inputs of the root `flake.lock` through `fetchTree`), evaluates the selected test targets with
+`nix-eval-jobs`, skips those already built or substitutable, and builds the others one by one
+under a GC root in `dandori-out/roots/`, in a memory-capped systemd scope (`--memory`, 8G) with a
+timeout (`--timeout`, 30m). It reports each target as cached, built, failed or timeout.
+
+Go: a `go_module` per `go.mod` (`modules_hash` is the hash of its third-party modules: set it to
+`""` and read the value from the first build), on which every Go target of the module depends.
 
 ## Development
 
