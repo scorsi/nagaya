@@ -34,6 +34,6 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
   `masu-pusher` (tests only). `masu-query` is reserved for the future query daemon.
 - Check, from this directory, with `nix develop ..#masu -c cargo test --workspace`,
   `nix develop ..#masu -c cargo clippy --workspace --all-targets -- -D warnings`.
-- Formatting is treefmt, checked by `masu-treefmt`.
+- Format with `nix run ..#masu-fmt` from this directory (treefmt), checked by `masu-treefmt`.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

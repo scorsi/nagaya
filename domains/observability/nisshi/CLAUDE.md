@@ -34,6 +34,6 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
   (datastore). `nisshi-query` is reserved for the future query daemon.
 - Check, from this directory, with `nix develop ..#nisshi -c cargo test`,
   `nix develop ..#nisshi -c cargo clippy --all-targets -- -D warnings`.
-- Formatting is treefmt, checked by `nisshi-treefmt`.
+- Format with `nix run ..#nisshi-fmt` from this directory (treefmt), checked by `nisshi-treefmt`.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

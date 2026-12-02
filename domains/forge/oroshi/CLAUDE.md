@@ -11,7 +11,7 @@ are the definition of done for a milestone.
 - The workspace has one version in the root `Cargo.toml`; every member inherits
   it. `oroshi-server --version` and the flake's `versions` check enforce it (0013).
 - Protocol logic lives in `oroshi-store/` and `oroshi-nix/`, HTTP plumbing in `oroshi-server/` (0003).
-- Formatting is treefmt (rustfmt, nixfmt), checked by `oroshi-treefmt`.
+- Format with `nix run ..#oroshi-fmt` from this directory (treefmt: rustfmt, nixfmt), checked by `oroshi-treefmt`.
 - Verify with `cargo test --workspace` and oroshi's checks (`nix build
   .#checks.<system>.oroshi-<name>` from the monorepo's root, one at a time); report checks that
   could not run. Linux-only nixosTests are added by their milestone tasks.

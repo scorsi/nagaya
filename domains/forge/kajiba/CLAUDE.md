@@ -32,8 +32,8 @@ relational schema.
   (0015, 0054). Don't introduce new top-level crates without an ADR.
 - Logs are nisshi schema v1 lines on stderr, metrics follow masu's
   convention on a loopback listener (0022); never log a secret.
-- Formatting is treefmt (rustfmt, prettier, nixfmt), checked by
-  `kajiba-treefmt`. Generated
+- Format with `nix run ..#kajiba-fmt` from this directory (treefmt: rustfmt,
+  prettier, nixfmt), checked by `kajiba-treefmt`. Generated
   code and lockfiles are excluded.
 - Every milestone's acceptance criteria are proven by kajiba's checks
   (`nix build .#checks.<system>.kajiba-<name>` from the repository root:
