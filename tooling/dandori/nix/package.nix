@@ -28,8 +28,10 @@ buildGoModule {
     go vet ./...
   '';
 
-  # `dandori test` evaluates with nix-eval-jobs (ADR 0006); nix itself is the machine's.
+  # dandori-cli builds the dandori binary. `dandori test` evaluates with nix-eval-jobs (ADR 0006);
+  # nix itself is the machine's.
   postInstall = ''
+    mv $out/bin/dandori-cli $out/bin/dandori
     wrapProgram $out/bin/dandori --prefix PATH : ${lib.makeBinPath [ nix-eval-jobs ]}
   '';
 

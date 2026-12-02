@@ -14,7 +14,7 @@ import (
 	"strings"
 
 	"github.com/bazelbuild/buildtools/build"
-	"github.com/scorsi/dandori/internal/graph"
+	graph "github.com/scorsi/dandori/dandori-graph"
 )
 
 const usage = `usage: dandori affected [<base>]

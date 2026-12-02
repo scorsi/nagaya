@@ -8,18 +8,18 @@ go_binary(
     ),
     deps = [
         "//dandori:mod",
-        "//dandori/internal/graph",
-        "//dandori/internal/nixgen",
+        "//dandori/dandori-graph",
+        "//dandori/dandori-nixgen",
     ],
 )
 
 go_test(
-    name = "dandori_test",
+    name = "dandori-cli_test",
     srcs = glob(["*.go"]),
     tools = ["git"],
     deps = [
         "//dandori:mod",
-        "//dandori/internal/graph",
-        "//dandori/internal/nixgen",
+        "//dandori/dandori-graph",
+        "//dandori/dandori-nixgen",
     ],
 )

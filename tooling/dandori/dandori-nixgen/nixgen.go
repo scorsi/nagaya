@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/scorsi/dandori/internal/graph"
+	graph "github.com/scorsi/dandori/dandori-graph"
 )
 
 // Dir holds what dandori generates and its GC roots, at the repository root.
