@@ -1,5 +1,5 @@
-# Neovim: the kanna flake (github:scorsi/kanna), its own repo with its own lockfile. Its
-# home-manager module installs Neovim and owns ~/.config/nvim.
+# Neovim: the kanna flake, a sibling directory of kiso, locked by the consumer's flake.lock.
+# Its home-manager module installs Neovim and owns ~/.config/nvim.
 #
 #   kanna      the config from the store: frozen, the plugins follow the lockfile pinned by flake.lock.
 #   kanna-dev  where the config is worked on: ~/.config/nvim links to the live clone in
