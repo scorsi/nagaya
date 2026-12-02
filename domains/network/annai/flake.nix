@@ -205,7 +205,7 @@
         default = (envFor system).mkShell { };
       });
 
-      # `nix run .#fuzz -- <codec|respond|update|update-state|tcp|forward> <seconds> [seed]` from the repository root
+      # `nix run ..#annai-fuzz -- <codec|respond|update|update-state|tcp|forward> <seconds> [seed]` from annai/
       # (ADR 0011): the seeded mutator of src/fuzz.zig in ReleaseSafe, so safety checks stay on.
       # Findings print as `fuzz: ...` lines; add each to src/corpus/fuzz.txt, which the tests replay.
       apps = forAllSystems (system: {
@@ -217,7 +217,7 @@
               runtimeInputs = [ zig2nix.outputs.packages.${system}.zig-0_16_0 ];
               text = ''
                 if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
-                  echo "usage: nix run .#fuzz -- <codec|respond|update|update-state|tcp|forward> <seconds> [seed]" >&2
+                  echo "usage: nix run ..#annai-fuzz -- <codec|respond|update|update-state|tcp|forward> <seconds> [seed]" >&2
                   exit 2
                 fi
                 exec zig build fuzz -Doptimize=ReleaseSafe -- "$@"
