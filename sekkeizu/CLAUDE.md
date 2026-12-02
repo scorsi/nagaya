@@ -17,7 +17,7 @@ repo is and how it's laid out.
 - **Nix formatting**: run `nix fmt` from the repository root (aliased via `nix run .#fmt`) before
   considering Nix changes done. sekkeizu's checks keep their names in the root flake: build the
   ones a change touches one at a time (`nix build .#checks.<system>.<name>`; on macOS `darwin-jiban`)
-  — never a whole `nix flake check` of the monorepo.
+  — never a whole `nix flake check` of the monorepo (`nix run .#check` builds only sekkeizu's, memory-capped).
 - `shared/owner.nix` (and `shared/private/keys.nix` for the SSH public keys) holds real identity data for
   this specific user/machine: the values of kiso's options. Treat it as config to preserve, not a
   template to genericize.

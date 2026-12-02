@@ -49,7 +49,7 @@ configurations under their own names:
 
 ```bash
 nix run .#switch   # rebuild + diff against the current generation (sudo prompt included)
-nix run .#check     # nix flake check of the whole monorepo: heavy, prefer `nix build .#checks.<system>.<name>`
+nix run .#check     # build sekkeizu's checks (hosts of this system included), memory-capped; one: `nix build .#checks.<system>.<name>`
 nix run .#fmt       # nix fmt (nixfmt-tree)
 nix run .#rekey-host -- <host> --public-key <verified-key.pub>  # new host key: update its recipient, including shared secrets
 nix run .#install-ishizue    # on jiban: build ishizue's disk image and start it (once)

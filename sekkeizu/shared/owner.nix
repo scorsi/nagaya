@@ -20,6 +20,8 @@
   # live clone (kanna-dev) is its kanna/ directory.
   kiso.configDir = "repositories/nagaya";
   kiso.reposDir = "repositories/nagaya";
+  # The root flake also re-exports every product's checks, NixOS VM tests included: too heavy at once.
+  kiso.checkOwnChecksOnly = true;
 
   kiso.stateVersions = {
     darwin = 6;
