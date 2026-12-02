@@ -1,7 +1,7 @@
 # kanna (鉋)
 
 The plane: my Neovim and its Lua config ([lazy.nvim](https://github.com/folke/lazy.nvim)), as a
-Nix flake. Consumed by [sekkeizu](https://github.com/scorsi/sekkeizu) as a pinned input, and usable
+Nix flake. Consumed by [sekkeizu](../sekkeizu) as a `path:../kanna` input, and usable
 on its own:
 
 ```bash
@@ -49,12 +49,11 @@ The update checker is off in both: plugins only move when the lock does.
 ## Changing things
 
 - **Lua** (on a machine with `devPath`, e.g. jiban): edit the clone, restart Neovim. No rebuild.
-- **Nix** (`flake.nix`, `nix/`): test from sekkeizu against the local clone, without pushing:
+- **Nix** (`flake.nix`, `nix/`): sekkeizu reads this directory as is; from the monorepo's root:
   ```bash
-  nix run .#switch -- --override-input scorsi-kanna path:$HOME/repositories/kanna
+  nix run .#switch
   ```
-  Then push kanna, and in sekkeizu: `nix flake update scorsi-kanna`, `nix run .#switch`, commit
-  `flake.lock`.
+  Then commit: no pin to move.
 
 ## No mason
 
