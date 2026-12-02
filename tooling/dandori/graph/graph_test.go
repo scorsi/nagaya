@@ -1,6 +1,7 @@
 package graph
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -13,7 +14,8 @@ def go_library(name, srcs, deps = [], visibility = None):
     target(name = name, kind = "go_library", srcs = srcs, deps = deps, visibility = visibility, inputs = ["nixpkgs"])
 
 def go_test(name, srcs, deps = []):
-    target(name = name, kind = "go_test", srcs = srcs, deps = deps, inputs = ["nixpkgs"])
+    target(name = name, kind = "go_test", srcs = srcs, deps = deps, inputs = ["nixpkgs"],
+           builder = "//rules:go.nix", attrs = {"tools": ("git",), "n": 1, "b": True, "x": None})
 `
 
 // repo writes files into a temporary repository and loads it.
@@ -61,6 +63,7 @@ func equal(t *testing.T, got, want []string) {
 func sample() map[string]string {
 	return map[string]string{
 		"rules/go.star": goRules,
+		"rules/go.nix":  "",
 		"p/go.mod":      "",
 		"p/go.sum":      "",
 		"p/README.md":   "",
@@ -88,6 +91,10 @@ func TestLoad(t *testing.T) {
 	equal(t, lib.Inputs, []string{"nixpkgs"})
 	equal(t, lib.Loads, []string{"rules/go.star"})
 	equal(t, g.Targets["//p/lib:lib_test"].Deps, []string{"//p/lib:lib"})
+	test := g.Targets["//p/lib:lib_test"]
+	if test.Builder != "rules/go.nix" || fmt.Sprint(test.Attrs) != "map[b:true n:1 tools:[git] x:<nil>]" {
+		t.Fatalf("builder %q, attrs %v", test.Builder, test.Attrs)
+	}
 	equal(t, g.Targets["//p/app:app"].Deps, []string{"//p/lib:lib"})
 }
 
@@ -104,6 +111,9 @@ target(name = "b", kind = "k", deps = [":a"])`, "dependency cycle: //x:a -> //x:
 		{"bad glob", `glob(["["])`, "bad pattern"},
 		{"bad visibility", `target(name = "a", kind = "k", visibility = ["x"])`, "neither public"},
 		{"bad load", `load("rules.star", "r")`, "want //<dir>:<file>.star"},
+		{"missing builder", `target(name = "a", kind = "k", builder = "//x:b.nix")`, `builder: no file "//x:b.nix"`},
+		{"bad attrs", `target(name = "a", kind = "k", attrs = {"f": len})`, "attrs: builtin_function_or_method values"},
+		{"bad attrs key", `target(name = "a", kind = "k", attrs = {1: 2})`, "attrs: dict key 1"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			_, err := repo(t, map[string]string{"x/BUILD": tc.build, "x/a.go": ""})

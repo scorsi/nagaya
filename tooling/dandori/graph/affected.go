@@ -28,6 +28,9 @@ func (g *Graph) Affected(changed, inputs []string) []string {
 			switch {
 			case path.Base(f) == "BUILD" && t.Pkg == dir,
 				strings.HasSuffix(f, ".star") && slices.Contains(t.Loads, f),
+				// shortcut: only the builder file itself, not what it imports; upgrade when a builder
+				// is split in several files.
+				f == t.Builder,
 				lockfiles[path.Base(f)] != "" && strings.HasPrefix(t.Kind, lockfiles[path.Base(f)]) && under(t.Pkg, dir),
 				// shortcut: a deleted file reaches every target of its package, since its globs
 				// are no longer known; upgrade by evaluating the BUILD files at the base.

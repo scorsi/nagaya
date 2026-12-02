@@ -19,11 +19,13 @@ type Target struct {
 	Label      string // //<pkg>:<name>
 	Pkg        string // directory of its BUILD file, relative to the repository root
 	Kind       string
-	Srcs       []string // repository-relative files
-	Deps       []string // labels
-	Visibility []string // "public", "//<pkg>" or "//<pkg>/..."
-	Inputs     []string // root flake inputs the target uses (its toolchains)
-	Loads      []string // .star files its BUILD file loads, transitively
+	Srcs       []string       // repository-relative files
+	Deps       []string       // labels
+	Visibility []string       // "public", "//<pkg>" or "//<pkg>/..."
+	Inputs     []string       // root flake inputs the target uses (its toolchains)
+	Builder    string         // .nix file turning the target into a derivation (ADR 0004)
+	Attrs      map[string]any // rule-specific values passed to the builder, JSON-like
+	Loads      []string       // .star files its BUILD file loads, transitively
 }
 
 // Graph is every target of the repository.
@@ -96,7 +98,7 @@ func pkgOf(file string) string {
 
 func (l *loader) thread(name string, loads *[]string) *starlark.Thread {
 	return &starlark.Thread{Name: name, Load: func(_ *starlark.Thread, label string) (starlark.StringDict, error) {
-		file, err := starFile(label)
+		file, err := starFileOf(label, ".star")
 		if err != nil {
 			return nil, err
 		}
@@ -137,11 +139,11 @@ func (l *loader) module(file string) (*module, error) {
 	return m, err
 }
 
-// starFile maps a load label, //<dir>:<file>.star, to its repository-relative file.
-func starFile(label string) (string, error) {
+// starFileOf maps a file label, //<dir>:<file><ext>, to its repository-relative file.
+func starFileOf(label, ext string) (string, error) {
 	dir, name, ok := strings.Cut(strings.TrimPrefix(label, "//"), ":")
-	if !ok || !strings.HasPrefix(label, "//") || !strings.HasSuffix(name, ".star") {
-		return "", fmt.Errorf("load %q: want //<dir>:<file>.star", label)
+	if !ok || !strings.HasPrefix(label, "//") || !strings.HasSuffix(name, ext) {
+		return "", fmt.Errorf("%q: want //<dir>:<file>%s", label, ext)
 	}
 	return path.Join(dir, name), nil
 }
@@ -181,10 +183,12 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 		return nil, err
 	}
 	var name, kind string
+	var builder string
 	var srcs, deps, inputs *starlark.List
+	var attrs *starlark.Dict
 	var visibility starlark.Value = starlark.None
 	if err := starlark.UnpackArgs(b.Name(), args, kwargs, "name", &name, "kind", &kind,
-		"srcs?", &srcs, "deps?", &deps, "visibility?", &visibility, "inputs?", &inputs); err != nil {
+		"srcs?", &srcs, "deps?", &deps, "visibility?", &visibility, "inputs?", &inputs, "builder?", &builder, "attrs?", &attrs); err != nil {
 		return nil, err
 	}
 	if !validName(name) {
@@ -218,6 +222,18 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 	}
 	if t.Inputs, err = stringList(inputs); err != nil {
 		return nil, fmt.Errorf("%s: inputs: %w", t.Label, err)
+	}
+	if builder != "" {
+		if t.Builder, err = starFileOf(builder, ".nix"); err != nil || !l.g.files[t.Builder] {
+			return nil, fmt.Errorf("%s: builder: no file %q", t.Label, builder)
+		}
+	}
+	if attrs != nil {
+		v, err := toJSON(attrs)
+		if err != nil {
+			return nil, fmt.Errorf("%s: attrs: %w", t.Label, err)
+		}
+		t.Attrs = v.(map[string]any)
 	}
 	if visibility == starlark.None {
 		// The default is the product: the target's top-level directory.
@@ -339,4 +355,46 @@ func stringList(l *starlark.List) ([]string, error) {
 		out = append(out, s)
 	}
 	return out, nil
+}
+
+// toJSON converts a Starlark value to what encoding/json marshals: strings, numbers, booleans,
+// None, lists and dicts with string keys.
+func toJSON(v starlark.Value) (any, error) {
+	switch v := v.(type) {
+	case starlark.NoneType:
+		return nil, nil
+	case starlark.Bool:
+		return bool(v), nil
+	case starlark.Int:
+		i, ok := v.Int64()
+		if !ok {
+			return nil, fmt.Errorf("%s does not fit in 64 bits", v)
+		}
+		return i, nil
+	case starlark.String:
+		return string(v), nil
+	case starlark.Indexable: // lists and tuples
+		out := make([]any, v.Len())
+		for i := range v.Len() {
+			var err error
+			if out[i], err = toJSON(v.Index(i)); err != nil {
+				return nil, err
+			}
+		}
+		return out, nil
+	case *starlark.Dict:
+		out := map[string]any{}
+		for _, kv := range v.Items() {
+			k, ok := kv[0].(starlark.String)
+			if !ok {
+				return nil, fmt.Errorf("dict key %s is not a string", kv[0])
+			}
+			var err error
+			if out[string(k)], err = toJSON(kv[1]); err != nil {
+				return nil, err
+			}
+		}
+		return out, nil
+	}
+	return nil, fmt.Errorf("%s values cannot be passed to a builder", v.Type())
 }
