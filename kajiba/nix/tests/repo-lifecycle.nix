@@ -40,6 +40,8 @@ pkgs.testers.runNixOSTest {
       };
       repos.demo = repo;
     };
+    # A refused start must fail once: the readiness probe's queued connection would reactivate it (0157).
+    systemd.sockets.kajiba-server.socketConfig.FlushPending = true;
     specialisation = {
       added.configuration = repos {
         demo = repo;
@@ -175,25 +177,31 @@ pkgs.testers.runNixOSTest {
 
       with subtest("startup needing a new repository fails explicitly while the git side is unavailable"):
           # NixOS units in /etc override runtime masks; a drop-in blocks switch and Wants starts.
-          git_block = "/run/systemd/system/kajiba-git.service.d/unavailable.conf"
+          # The sockets are blocked too: the service Requires them, and a live one reactivates it (0157).
+          git_units = ["kajiba-git.service", "kajiba-git.socket", "kajiba-git-ssh.socket"]
+          git_blocks = [f"/run/systemd/system/{u}.d/unavailable.conf" for u in git_units]
+          for git_block in git_blocks:
+              forge.succeed(
+                  f"mkdir -p {git_block.rsplit('/', 1)[0]}",
+                  f"printf '[Unit]\\nConditionPathExists=!/\\n' > {git_block}",
+              )
           forge.succeed(
-              "mkdir -p /run/systemd/system/kajiba-git.service.d",
-              f"printf '[Unit]\\nConditionPathExists=!/\\n' > {git_block}",
               "systemctl daemon-reload",
-              f"systemctl stop {unit} kajiba-git.service",
+              f"systemctl stop {unit} {' '.join(git_units)}",
           )
           switch("added", check=False)
           # The switch may already have attempted a start; measure a fresh invocation.
           forge.succeed(
               f"systemctl stop {unit}",
               f"systemctl reset-failed {unit}",
-              "test ! -S /run/kajiba-git/local.sock",
+              # Stopping a socket unit leaves its file node: assert nothing listens instead.
+              f"! systemctl is-active {' '.join(git_units)}",
           )
           status, out = forge.execute(f"timeout 60 systemctl start {unit}")
           assert status not in (0, 124), f"start without git: {status}, {out}"
           fatal = [e for e in invocation_events() if e["event"] == "fatal"]
           assert len(fatal) == 1 and "GIT_SIDE_UNAVAILABLE" in fatal[0]["err"], fatal
-          forge.succeed(f"rm {git_block}", "systemctl daemon-reload", "systemctl start kajiba-git.service")
+          forge.succeed(f"rm {' '.join(git_blocks)}", "systemctl daemon-reload", "systemctl start kajiba-git.service")
           start()
           assert get_repo(name="alice/extra")[1:] == ("alice/extra", False)
           assert clone("alice/demo", "/root/recovered.git") == original
