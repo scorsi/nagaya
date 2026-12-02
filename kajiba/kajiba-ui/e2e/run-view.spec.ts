@@ -54,7 +54,7 @@ async function fixture(page: Page, live = false, lineCount = 180) {
   const id = process.env.KAJIBA_E2E_PENDING_RUN;
   if (!id)
     throw new Error(
-      "KAJIBA_E2E_PENDING_RUN is unset: run through nix run .#e2e",
+      "KAJIBA_E2E_PENDING_RUN is unset: run through nix run .#kajiba-e2e",
     );
   const first = "older attempt\n";
   const second = Array.from(

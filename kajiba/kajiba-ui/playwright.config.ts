@@ -1,4 +1,4 @@
-// e2e suite (0015): run by `nix run .#e2e`, which starts the daemons and sets
+// e2e suite (0015): run by `nix run .#kajiba-e2e`, which starts the daemons and sets
 // KAJIBA_E2E_URL; browsers come from nixpkgs (PLAYWRIGHT_BROWSERS_PATH), never downloaded.
 import { defineConfig, devices } from "@playwright/test";
 

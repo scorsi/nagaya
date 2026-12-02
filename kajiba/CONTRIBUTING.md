@@ -9,14 +9,14 @@ contributions aren't accepted yet — the merge workflow described in ADR 0014
 Everything is managed by Nix:
 
 ```sh
-nix develop
+nix develop ..#kajiba   # from this directory: the monorepo's root flake
 ```
 
 gives you Rust (stable), pnpm, buf, protoc, sqlx-cli, mold and Playwright. No
 other toolchain is supported.
 
-The shared GitStore library is `kajiba-gitstore` in `crates/kajiba-gitstore/`
-(ADRs 0002, 0018 and 0054). The git-side app is `kajiba-git` in `apps/git/`,
+The shared GitStore library is `kajiba-gitstore` in `kajiba-gitstore/`
+(ADRs 0002, 0018 and 0054). The git-side app is `kajiba-git` in `kajiba-git/`,
 also the binary and Nix package name. It depends on `kajiba-gitstore` and
 shares the workspace's version and Cargo dependency artifacts. Its commands
 are `kajiba-git --version`, `kajiba-git config check <path>` and
@@ -25,7 +25,7 @@ are `kajiba-git --version`, `kajiba-git config check <path>` and
 ### Web application (`pnpm dev`)
 
 ```sh
-cd apps/ui && pnpm dev   # http://localhost:5173, hot reload, no Rust rebuild
+cd kajiba-ui && pnpm dev  # http://localhost:5173, hot reload, no Rust rebuild
 ```
 
 Vite proxies grpc-web (`/kajiba.v1.*`) and `/auth/webauthn/*` to the server
@@ -52,11 +52,11 @@ sees one origin (ADRs 0006, 0102):
 ## Checks
 
 ```sh
-nix flake check   # unit tests + nixosTest integration (Linux only)
-nix fmt            # format the whole repo (treefmt)
+nix build ..#checks.x86_64-linux.kajiba-cargo-test   # one check of `kajiba-*`; nixosTests: Linux only
+nix build ..#checks.x86_64-linux.kajiba-treefmt     # formatting (treefmt)
 ```
 
-`nix flake check` is partial on `aarch64-darwin`: the `nixosTest` integration
+The checks are partial on `aarch64-darwin`: the `nixosTest` integration
 checks only run on Linux, by construction (NixOS VMs aren't cross-built from
 Darwin). CI runs the full check on `aarch64-linux`, plus the Playwright `e2e`
 job from J4 (ADR 0015).
@@ -64,8 +64,8 @@ job from J4 (ADR 0015).
 ### `e2e` job
 
 ```sh
-nix run .#e2e                      # whole suite
-nix run .#e2e -- --grep enrollment # Playwright arguments pass through
+nix run ..#kajiba-e2e                      # whole suite
+nix run ..#kajiba-e2e -- --grep enrollment # Playwright arguments pass through
 ```
 
 The app starts `kajiba-git` and `kajiba-server` from the flake's packages as
@@ -73,7 +73,7 @@ the current user, in a temporary directory under `/tmp` (socket directories
 and peer identities set in a generated configuration, ADRs 0093 and 0095),
 with `http.public_url = "http://localhost:<port>"` and `auth.session_ttl =
 "1m"`. The server serves `packages.kajiba-ui` through `--ui-dir` (ADR 0094).
-The Playwright suite of `apps/ui/e2e/` then runs with nixpkgs' Chromium
+The Playwright suite of `kajiba-ui/e2e/` then runs with nixpkgs' Chromium
 (`playwright-driver.browsers`, matching the pinned `@playwright/test`);
 Playwright never downloads a browser. The app exits with the suite's status
 and prints both daemons' last log lines on failure.
@@ -81,7 +81,7 @@ and prints both daemons' last log lines on failure.
 - `KAJIBA_E2E_PORT` (default `18080`): the server's port, which must be free.
 - `KAJIBA_E2E_OUTPUT` (default `./e2e-results`): traces of failed tests.
 
-It runs outside the Nix sandbox and is never part of `nix flake check`. The
+It runs outside the Nix sandbox and is never one of the checks. The
 CI job runs it on Linux after the flake check; it needs no root, no `/run`
 directory and no VM.
 
@@ -92,19 +92,19 @@ directory and no VM.
 file:
 
 ```sh
-pnpm install --frozen-lockfile # install UI tools first, from the repository root
+pnpm install --frozen-lockfile # install UI tools first, from kajiba's root
 cd proto && buf lint && buf generate
 ```
 
-This regenerates the TypeScript client (`apps/ui/src/lib/gen/`), which is
+This regenerates the TypeScript client (`kajiba-ui/src/lib/gen/`), which is
 committed. The Rust code isn't touched by `buf generate` — it's generated
-fresh on every `cargo build` by `crates/kajiba-proto/build.rs`, for the
+fresh on every `cargo build` by `kajiba-proto/build.rs`, for the
 server, the runner and the CLI.
 
-The devShell adds `apps/ui/node_modules/.bin` to `PATH` when entered from
-the repository root. `proto-generated` uses the same pnpm dependencies in
+The devShell adds `kajiba-ui/node_modules/.bin` to `PATH` when entered from
+kajiba's root. `proto-generated` uses the same pnpm dependencies in
 the sandbox and compares a fresh generation with the committed directory,
-including missing and extra files. Run the same check locally from the root:
+including missing and extra files. Run the same check locally from kajiba's root:
 
 ```sh
 bash nix/checks/proto-generated.sh
@@ -114,8 +114,9 @@ bash nix/checks/proto-generated-test.sh "$PWD/nix/checks/proto-generated.sh"
 `buf-breaking` compares `proto/` with the last release's `proto/`, pinned as
 the `proto-baseline` flake input (ADR 0101). Until the first release there is
 no such input: the check passes and prints `no release baseline`. With each
-release, point the input at this repository at the release tag, then
-`nix flake update proto-baseline`:
+release, declare the input in the monorepo's root `flake.nix` (kajiba's follows it,
+like its other inputs), pointed at this repository at the release tag, then
+`nix flake update proto-baseline` from the root:
 
 ```nix
 proto-baseline = {
@@ -135,7 +136,7 @@ reports them; from 1.0.0 on, it fails on them (ADRs 0020, 0023).
 
 ## Versioning
 
-One semver version, in `VERSION` at the repo root, mirrored in
-`Cargo.toml`'s `[workspace.package].version` and `apps/ui/package.json`. The
-`versions-identical` check fails if they drift and requires `kajiba-git` to
+One semver version, in `VERSION` at kajiba's root, mirrored in
+`Cargo.toml`'s `[workspace.package].version` and `kajiba-ui/package.json`. The
+`kajiba-versions-identical` check fails if they drift and requires `kajiba-git` to
 inherit the workspace version (ADRs 0023, 0054).

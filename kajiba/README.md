@@ -14,30 +14,35 @@ check remains in J8 task 13. See the milestone plan for verification status.
 
 - `proto/` — `.proto` files, the source of truth for the API and the
   forge↔runner protocol.
-- `crates/` — shared Rust libraries (no binary): `kajiba-core`, `kajiba-gitstore`,
-  `kajiba-proto`, `kajiba-exec`.
-- `apps/` — the five deliverables, one subfolder each:
-  - `server/` — `kajiba-server`, the Rust binary.
-  - `git/` — `kajiba-git`, the repository writer, daemon and SSH helpers.
-  - `runner/` — `kajiba-runner`, the Rust binary.
-  - `cli/` — `kajiba-cli`, the Rust CLI (binary `kajiba`).
-  - `ui/` — SvelteKit SPA, `kajiba-ui`, embedded into `kajiba-server` at
+- `kajiba-core/`, `kajiba-gitstore/`, `kajiba-proto/`, `kajiba-exec/` — shared
+  Rust libraries (no binary).
+- The five deliverables, one folder each:
+  - `kajiba-server/` — `kajiba-server`, the Rust binary.
+  - `kajiba-git/` — `kajiba-git`, the repository writer, daemon and SSH helpers.
+  - `kajiba-runner/` — `kajiba-runner`, the Rust binary.
+  - `kajiba-cli/` — `kajiba-cli`, the Rust CLI (binary `kajiba`).
+  - `kajiba-ui/` — SvelteKit SPA, `kajiba-ui`, embedded into `kajiba-server` at
     build time from J5 on.
 - `nix/` — packages, NixOS/nix-darwin modules, tests.
 - `docs/adr/` — architecture decision records.
-- `pnpm-workspace.yaml` — workspace marker at the repo root for `apps/ui`
+- `pnpm-workspace.yaml` — workspace marker at kajiba's root for `kajiba-ui`
   (one member; mostly so that tools that detect a project by its manifest
-  file see Node from the repo root).
+  file see Node from kajiba's root).
 
 ## Building
 
+kajiba is a directory of the nagaya monorepo, whose root flake exports its
+outputs with a `kajiba-` prefix (`..` from this directory, where the devShell
+must be entered):
+
 ```sh
-nix develop            # devShell: Rust, pnpm, buf, protoc, sqlx-cli, mold
-nix flake check        # unit + integration checks
-nix build .#kajiba-server .#kajiba-git .#kajiba-runner .#kajiba-cli .#kajiba-ui
+nix develop ..#kajiba  # devShell: Rust, pnpm, buf, protoc, sqlx-cli, mold
+nix build ..#checks.x86_64-linux.kajiba-cargo-test   # one check at a time
+nix build ..#kajiba-server ..#kajiba-git ..#kajiba-runner ..#kajiba-cli ..#kajiba-ui
 ```
 
-`nix flake check` is only complete on Linux (`aarch64-linux`); the NixOS
+`nix eval ..#checks.x86_64-linux --apply builtins.attrNames` lists the checks
+(`kajiba-*`). They are only complete on Linux; the NixOS
 integration tests don't run on Darwin.
 
 The frozen NixOS option surface and unit contracts are documented in

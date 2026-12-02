@@ -15,5 +15,5 @@ result-*
 .claude/napkin.md
 .claude/settings.json
 
-# nix run .#e2e (failed test traces)
+# nix run .#kajiba-e2e (failed test traces)
 /e2e-results
