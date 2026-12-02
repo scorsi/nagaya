@@ -42,7 +42,8 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 
 ## Git
 
-- Commit messages: `<product>: <what>`, short, imperative, lowercase (`kajiba: stop the git
-  sockets in outage tests`). Several products: `kekkai, masu: ...`.
+- Commit messages follow Conventional Commits, the product as scope: `type(product): what`,
+  short, imperative, lowercase (`test(kajiba): stop the git sockets in outage tests`). Several
+  products: `refactor(kekkai,masu): ...`; repo-wide: no scope (`build: ...`).
 - No `Co-Authored-By` trailer.
 - No CI: verification is the per-product builds above.
