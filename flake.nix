@@ -152,6 +152,10 @@
         nisshi.follows = "nisshi";
       };
     };
+    dandori = {
+      url = "path:./dandori";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     kanna = {
       url = "path:./kanna";
       inputs.nixpkgs.follows = "nixpkgs";
