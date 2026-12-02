@@ -32,7 +32,8 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 - Dependencies limited to ADR 0015 (the register); any other crate is an ADR.
 - Binaries (ADR 0016): `nisshi-core` (library), `nisshi` (data CLI), `nisshi-store`
   (datastore). `nisshi-query` is reserved for the future query daemon.
-- Check with `nix develop -c cargo test`, `nix develop -c cargo clippy --all-targets -- -D warnings`.
-- Format with `nix fmt`.
+- Check, from this directory, with `nix develop ..#nisshi -c cargo test`,
+  `nix develop ..#nisshi -c cargo clippy --all-targets -- -D warnings`.
+- Formatting is treefmt, checked by `nisshi-treefmt`.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.
