@@ -17,7 +17,7 @@
     crane.url = "github:ipetkov/crane";
 
     # The stores: their protos are compiled here, their fixtures run against this agent's
-    # validators (ADR 0001, 0008). Locally: `--override-input masu path:../masu` (same for nisshi).
+    # validators (ADR 0001, 0008).
     masu = {
       url = "path:../masu";
       inputs.nixpkgs.follows = "nixpkgs";

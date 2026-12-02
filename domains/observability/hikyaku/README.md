@@ -39,8 +39,9 @@ Storing history (masu, nisshi), checking that nodes are alive, alerting, host me
 
 ## Testing
 
-`nix flake check` runs the unit tests and the stores' fixtures; the nixosTests are
-`checks.<linux>.<name>` (`nix/tests/default.nix`). The M2 tests run an agent VM and a store VM
+hikyaku's checks (`hikyaku-*` in the monorepo's root flake, one `nix build
+.#checks.<system>.<name>` at a time) run the unit tests and the stores' fixtures; the nixosTests are
+`checks.<linux>.hikyaku-<name>` (`nix/tests/default.nix`). The M2 tests run an agent VM and a store VM
 with masu and nisshi from the flake inputs. The real stores never refuse a record the agent
 builds (same rules), so `rejected` stages refusals with a test-only proxy in front of each
 store ([`nix/tests/fakestore.py`](nix/tests/fakestore.py)): it refuses records carrying the
