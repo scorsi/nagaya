@@ -64,14 +64,14 @@ Flake plumbing: supported systems, the `darwinConfigurations` option, `nix fmt`,
 
 ## Developing it
 
-From a consuming flake, without pushing:
+In the nagaya monorepo, sekkeizu consumes kiso as `path:../kiso`: from the monorepo's root,
 
 ```bash
-nix run .#switch -- --override-input scorsi-kiso path:$HOME/repositories/kiso
+nix run .#switch   # applies the working tree, nothing to push or bump
 ```
 
-Then push kiso, `nix flake update scorsi-kiso` in the consumer, switch, commit its `flake.lock`. Here:
-`nix fmt`, `nix flake check`.
+From another consuming flake: `--override-input scorsi-kiso path:…`. Checks, from the monorepo's root:
+`nix fmt`, `nix build .#checks.aarch64-darwin.kiso-darwin-example-mac`.
 
 ## Rules
 
