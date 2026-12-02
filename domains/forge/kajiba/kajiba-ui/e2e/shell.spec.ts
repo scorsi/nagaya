@@ -36,7 +36,7 @@ test("the shell toggles from the full header zone and marks the current entry", 
   const run = process.env.KAJIBA_E2E_PENDING_RUN;
   if (!run)
     throw new Error(
-      "KAJIBA_E2E_PENDING_RUN is unset: run through nix run .#e2e",
+      "KAJIBA_E2E_PENDING_RUN is unset: run through nix run .#kajiba-e2e",
     );
   for (const [path, label] of [
     ["/", "Activity"],

@@ -7,7 +7,7 @@ export function enrollLink(user = "alice"): string {
   const socket = process.env.KAJIBA_E2E_ADMIN_SOCKET;
   if (!socket)
     throw new Error(
-      "KAJIBA_E2E_ADMIN_SOCKET is unset: run through nix run .#e2e",
+      "KAJIBA_E2E_ADMIN_SOCKET is unset: run through nix run .#kajiba-e2e",
     );
   const out = execFileSync(
     "kajiba-server",

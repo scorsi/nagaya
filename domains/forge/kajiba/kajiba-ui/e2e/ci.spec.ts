@@ -15,7 +15,8 @@ import { authenticator, enroll, enrollLink } from "./support";
 
 const env = (name: string) => {
   const value = process.env[name];
-  if (!value) throw new Error(`${name} is unset: run through nix run .#e2e`);
+  if (!value)
+    throw new Error(`${name} is unset: run through nix run .#kajiba-e2e`);
   return value;
 };
 
