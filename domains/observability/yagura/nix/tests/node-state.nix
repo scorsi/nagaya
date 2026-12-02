@@ -110,7 +110,7 @@ pkgs.testers.runNixOSTest {
         machine.succeed("${browser} unreachable")
         machine.succeed("systemctl start nisshi.service")
         machine.wait_for_open_port(9473)
-        machine.succeed("${masu.packages.${pkgs.stdenv.hostPlatform.system}.masu}/bin/masu verify /var/lib/masu")
+        machine.succeed("${masu.packages.${pkgs.stdenv.hostPlatform.system}.masu}/bin/masu-store verify --root /var/lib/masu")
         machine.succeed("${nisshi.packages.${pkgs.stdenv.hostPlatform.system}.nisshi}/bin/nisshi verify /var/lib/nisshi")
   '';
 }
