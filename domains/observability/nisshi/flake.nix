@@ -35,6 +35,8 @@
           validateLogs = builtins.mapAttrs (_: p: "${p.nisshi}/bin/nisshi") self.packages;
           # fixtures/logs (ADR 0004) and fixtures/delivery (ADR 0012).
           fixtures = ./fixtures;
+          # The wire protos, for the repositories that compile them (hikyaku).
+          proto = ./proto;
         };
 
         nixosModules.default = import ./nix/module.nix self;
@@ -79,6 +81,8 @@
 
           treefmt = {
             projectRootFile = "flake.nix";
+            # nisshi alone, not `self`: the whole repository, so the check would follow every commit.
+            projectRoot = ./.;
             programs = {
               nixfmt.enable = true;
               rustfmt.enable = true;
