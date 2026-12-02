@@ -25,4 +25,7 @@ spreading, without breaking the root flake in between.
 ## Consequences
 
 - Until a product is migrated, its checks run as today.
+- `tools/checks-drv` (what a change rebuilds, by comparing drvPaths) is the reference during the
+  pilot: `dandori affected` must agree with it, which checks that BUILD files declare every
+  input. It is deleted with the root flake's last checks.
 - The measurements of steps 1 and 3 are recorded in this ADR's successor.
