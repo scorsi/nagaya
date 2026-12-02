@@ -38,6 +38,8 @@ in
           homeManager.pay-respects
           homeManager.tmux
           homeManager.kanna
+          # The laptop is where code is written: LSP servers and formatters, live config.
+          homeManager.kanna-dev
           homeManager.sway
           homeManager.desktop-apps
           homeManager.librewolf
