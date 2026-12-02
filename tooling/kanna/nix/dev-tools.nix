@@ -28,7 +28,9 @@ pkgs: with pkgs; [
   typescript
   rust-analyzer
   gopls
+  starpls # Starlark: dandori's BUILD and .star files
   # Formatters and linters
+  bazel-buildtools # buildifier, Starlark's formatter
   stylua
   nixfmt
   shfmt

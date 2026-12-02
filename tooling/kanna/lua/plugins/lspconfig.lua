@@ -21,6 +21,7 @@ local servers = {
     tailwindcss = "tailwindcss-language-server",
     rust_analyzer = "rust-analyzer",
     gopls = "gopls",
+    starpls = "starpls", -- Starlark
 }
 
 return {
@@ -97,6 +98,13 @@ return {
         -- Native Neovim API (0.11+): completion capabilities shared by all servers.
         vim.lsp.config("*", {
             capabilities = require("blink.cmp").get_lsp_capabilities(),
+        })
+
+        -- The default only knows Bazel roots and BUILD files; nagaya's BUILD and .star files have
+        -- no WORKSPACE, the repository is the root.
+        vim.lsp.config("starpls", {
+            filetypes = { "bzl", "starlark" },
+            root_markers = { "MODULE.bazel", "WORKSPACE", ".git" },
         })
 
         for name, bin in pairs(servers) do

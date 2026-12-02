@@ -23,6 +23,7 @@ return {
             "nix",
             "query",
             "rust",
+            "starlark",
             "svelte",
             "toml",
             "tsx",
@@ -33,6 +34,9 @@ return {
         }
 
         require("nvim-treesitter").install(languages)
+
+        -- BUILD files are filetype "bzl", .star files "starlark": one parser for both.
+        vim.treesitter.language.register("starlark", { "bzl", "starlark" })
 
         -- The main branch no longer handles highlight/indent automatically:
         -- these are native Neovim features, enabled per filetype.
@@ -53,6 +57,8 @@ return {
                 "nim",
                 "nix",
                 "rust",
+                "bzl",
+                "starlark",
                 "svelte",
                 "toml",
                 "typescript",

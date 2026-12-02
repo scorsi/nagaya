@@ -22,6 +22,8 @@ return {
                 nim = { "nimpretty" },
                 rust = { "rustfmt" },
                 go = { "gofmt" },
+                bzl = { "buildifier" },
+                starlark = { "buildifier" },
             },
             format_on_save = {
                 lsp_fallback = true,
