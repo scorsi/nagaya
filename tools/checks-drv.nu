@@ -8,36 +8,52 @@
 # Each product is evaluated on its own, by batches, memory-capped (all at once needs >10 GB). At a
 # rev, git-crypt files stay encrypted: sekkeizu does not evaluate there and is reported as such.
 
-# names = null lists the product's checks; a list gives their drvPaths (checks-drv.nix).
-def nix-eval [url: string, product: string, names: any] {
-  let r = with-env {
-    CHECKS_URL: $url, CHECKS_PRODUCT: $product
-    CHECKS_NAMES: (if $names == null { "" } else { $names | to json --raw })
-  } {
+# Runs one memory-capped `nix eval --impure --json` (arguments in the environment).
+def capped-eval [vars: record, ...args: string] {
+  let r = with-env $vars {
     (^timeout 1200 systemd-run --user --scope --quiet -p MemoryMax=8G -p MemorySwapMax=2G
-      nix eval --impure --json --file ($env.FILE_PWD | path join checks-drv.nix)) | complete
+      nix eval --impure --json ...$args) | complete
   }
   if $r.exit_code != 0 { error make { msg: ($r.stderr | lines | where $it =~ "error:" | prepend "" | last | str trim) } }
   $r.stdout | from json
 }
 
+# No `${…}`: systemd-run would expand it as a variable.
+const apply = "c: let n = builtins.getEnv \"CHECKS_NAMES\"; in if n == \"\" then builtins.attrNames c
+  else builtins.listToAttrs (map (x: { name = x; value = (builtins.getAttr x c).drvPath; }) (builtins.fromJSON n))"
+
+# names = null lists the checks; a list gives their drvPaths. At a rev: one product, through
+# checks-drv.nix. In the working tree: the root flake by its path, the only reference that reads
+# the working tree even when it is clean (`git+file://` reads the commit, git-crypt files
+# encrypted; `builtins.getFlake` of a bare path copies .git, git-crypt key included, to the store).
+def nix-eval [state: string, root: string, product: string, names: any] {
+  let json = if $names == null { "" } else { $names | to json --raw }
+  if $state == "." {
+    capped-eval {CHECKS_NAMES: $json} $"($root)#checks.x86_64-linux" "--apply" $apply
+  } else {
+    let url = $"git+file://($root)?rev=(^git rev-parse --verify $"($state)^{commit}" | str trim)"
+    capped-eval {CHECKS_URL: $url, CHECKS_PRODUCT: $product, CHECKS_NAMES: $json} "--file" ($env.FILE_PWD | path join checks-drv.nix)
+  }
+}
+
 def snapshot-of [state: string, batch: int, only: list<string>] {
   if ($state | str ends-with ".json") { return (open $state) }
   let root = ^git rev-parse --show-toplevel | str trim
-  let url = if $state == "." { $"git+file://($root)" } else {
-    $"git+file://($root)?rev=(^git rev-parse --verify $"($state)^{commit}" | str trim)"
-  }
   let products = glob $"($root)/*/flake.nix" | each { path dirname | path basename } | sort
-    | where { |p| ($only | is-empty) or $p in $only }
-  $products | reduce --fold {} { |product, acc|
-    let names = try { nix-eval $url $product null } catch { |e|
-      print --stderr $"($state) ($product): not evaluated: ($e.msg)"
-      []
+  # The root flake names a check `<product>` or `<product>-…`, sekkeizu's without a prefix.
+  let owner = { |n| $products | where { |p| $n == $p or ($n | str starts-with $"($p)-") } | append "sekkeizu" | first }
+  let all = if $state == "." { nix-eval $state $root "" null } else { [] }
+  $products | where { |p| ($only | is-empty) or $p in $only } | reduce --fold {} { |product, acc|
+    let names = if $state == "." { $all | where { |n| (do $owner $n) == $product } } else {
+      try { nix-eval $state $root $product null } catch { |e|
+        print --stderr $"($state) ($product): not evaluated: ($e.msg)"
+        null
+      }
     }
-    if ($names | is-empty) and ($product == "sekkeizu") { return ($acc | insert "sekkeizu/*" "not evaluated") }
+    if $names == null { return ($acc | insert $"($product)/*" "not evaluated") }
     $names | chunks $batch | reduce --fold $acc { |chunk, acc|
       print --stderr $"($state) ($product): ($chunk | length) checks"
-      let drvs = try { nix-eval $url $product $chunk } catch { |e|
+      let drvs = try { nix-eval $state $root $product $chunk } catch { |e|
         print --stderr $"($state) ($product): ($e.msg)"
         $chunk | each { |n| {$"($product)/($n)": "eval error"} } | into record
       }
