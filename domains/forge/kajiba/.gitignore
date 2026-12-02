@@ -7,11 +7,13 @@ result-*
 
 # pnpm workspace (pnpm-workspace.yaml at root)
 /node_modules
+/.svelte-kit
 
 # OS
 .DS_Store
 .claude/scheduled_tasks.lock
 .claude/napkin.md
+.claude/settings.json
 
 # nix run .#e2e (failed test traces)
 /e2e-results
