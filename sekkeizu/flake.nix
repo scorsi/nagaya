@@ -10,7 +10,7 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
 
-    # Auto-loads every .nix file under ./modules as a flake-parts module.
+    # Auto-loads every .nix file of the trees listed in outputs as a flake-parts module.
     import-tree.url = "github:vic/import-tree";
 
     nix-darwin = {
@@ -32,13 +32,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # One base16 palette applied to the whole Sway desktop (modules/desktop/stylix.nix).
+    # One base16 palette applied to the whole Sway desktop (features/stylix/stylix.nix).
     stylix = {
       url = "github:nix-community/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Encrypted secrets, decrypted at activation with the host's SSH key (see modules/base/secrets.nix).
+    # Encrypted secrets, decrypted at activation with the host's SSH key (see kiso's modules/base/secrets.nix).
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -47,63 +47,60 @@
     # Declarative state on an ephemeral root (systemd mounts/tmpfiles, no activation script).
     preservation.url = "github:nix-community/preservation";
 
-    # Partitions a cloud machine's disk when nixos-anywhere installs it (modules/nixos/vultr-guest.nix).
+    # Partitions a cloud machine's disk when nixos-anywhere installs it (hardware/vultr-guest.nix).
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The owner's own flakes, prefixed `scorsi-` to tell them apart from external inputs, come from
-    # Forgejo (ishizue): on the LAN, no dependence on GitHub. A fresh install or a recovery, when
-    # Forgejo is out of reach, takes them from their GitHub mirrors without touching this file or
-    # the lock: `nu scripts/via-github.nu <command>` (the bootstrap does it by itself).
+    # The owner's own flakes, prefixed `scorsi-` to tell them apart from external inputs, are
+    # sibling directories of the monorepo; the root flake makes their inputs follow its lock.
 
-    # Neovim and its config, a repo of its own (kiso's `kanna` feature). Pinned here so that
-    # `--override-input scorsi-kanna path:…` keeps working from this repo.
+    # Neovim and its config (kiso's `kanna` feature), declared here so that kiso's follows it.
     scorsi-kanna = {
       url = "path:../kanna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The DNS server of the homelab (modules/network/annai.nix). Not following our nixpkgs: annai
+    # The DNS server of the homelab (features/annai/annai.nix). Not following our nixpkgs: annai
     # pins its own nixpkgs and Zig toolchain (zig2nix) and is built and tested against them.
     scorsi-annai.url = "path:../annai";
 
-    # The observability stores (modules/observability/masu.nix, nisshi.nix). Not following our nixpkgs either:
+    # The observability stores (features/masu/masu.nix, features/nisshi/nisshi.nix). Not following our nixpkgs either:
     # each pins its own and is tested against it.
     scorsi-masu.url = "path:../masu";
     scorsi-nisshi.url = "path:../nisshi";
-    # The node agent (modules/observability/hikyaku.nix); its masu and nisshi inputs are test-only.
+    # The node agent (features/hikyaku/hikyaku.nix); its masu and nisshi inputs are test-only.
     scorsi-hikyaku.url = "path:../hikyaku";
 
-    # The observability UI (modules/observability/yagura.nix), tested against its own nixpkgs.
+    # The observability UI (features/yagura/yagura.nix), tested against its own nixpkgs.
     scorsi-yagura.url = "path:../yagura";
 
-    # The certificates (modules/network/hanko.nix). Not following our nixpkgs: tested against its
+    # The certificates (features/hanko/hanko.nix). Not following our nixpkgs: tested against its
     # own; its annai and nisshi inputs are test-only.
     scorsi-hanko.url = "path:../hanko";
 
-    # The object store and the nodes' backups (modules/backup/azukari.nix). Not following our
+    # The object store and the nodes' backups (features/azukari/azukari.nix). Not following our
     # nixpkgs: tested against its own; its masu and nisshi inputs are test-only.
     scorsi-azukari.url = "path:../azukari";
 
-    # The Nix binary cache (modules/cache/oroshi.nix). Not following our nixpkgs: tested against its
+    # The Nix binary cache (features/oroshi/oroshi.nix). Not following our nixpkgs: tested against its
     # own; its masu and nisshi inputs are test-only.
     scorsi-oroshi.url = "path:../oroshi";
 
-    # The overlay network (modules/network/kekkai.nix). Not following our nixpkgs: tested against
+    # The overlay network (features/kekkai/kekkai.nix). Not following our nixpkgs: tested against
     # its own; its masu and nisshi inputs are test-only.
     scorsi-kekkai.url = "path:../kekkai";
 
-    # The reverse proxy (modules/network/genkan.nix). Not following our nixpkgs: tested against its
+    # The reverse proxy (features/genkan.nix). Not following our nixpkgs: tested against its
     # own; its masu and nisshi inputs are test-only.
     scorsi-genkan.url = "path:../genkan";
 
-    # The forge (modules/nixos/kajiba.nix). Not following our nixpkgs: tested against its own; its
+    # The forge (features/kajiba/kajiba.nix). Not following our nixpkgs: tested against its own; its
     # masu and nisshi inputs are test-only.
     scorsi-kajiba.url = "path:../kajiba";
 
-    # The Claude Code status line (modules/home/claude-code.nix).
+    # The Claude Code status line (features/claude-code/claude-code.nix).
     scorsi-shiori = {
       url = "path:../shiori";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -127,7 +124,7 @@
     };
   };
 
-  # Everything else lives in ./modules: this file should barely ever change.
+  # Everything else lives in the trees below: this file should barely ever change.
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {

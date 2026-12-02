@@ -1,4 +1,4 @@
-# The USB disk azukari-server replicates its buckets to (`dir` replica `local`, modules/backup/azukari.nix):
+# The USB disk azukari-server replicates its buckets to (`dir` replica `local`, features/azukari/azukari.nix):
 # a salvaged Toshiba MQ01ABD050, one LUKS + ext4, apart from the DAS (not under /mnt/das, not in
 # mergerfs) so the copy never shares a disk or a key with the store it copies. Its own LUKS key
 # (secrets/replica/luks.yaml): moving the disk = import this feature on the new host and change the

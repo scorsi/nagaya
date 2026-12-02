@@ -1,4 +1,4 @@
-# Headless NixOS server: key-only SSH for the owner, the NixOS twin of modules/macos/server.nix.
+# Headless NixOS server: key-only SSH for the owner, the NixOS twin of features/server/darwin.nix.
 { config, lib, ... }:
 let
   inherit (config.kiso) owner;
@@ -13,7 +13,7 @@ in
         KbdInteractiveAuthentication = false;
         # Root only for deploys (one SSH session = one touch, no per-sudo touches), and only from
         # the Mac's NAT bridge or kekkai's overlay, with the FIDO2 keys below. The overlay entries
-        # admit any node: kekkai's per-peer allow_inbound (modules/network/kekkai.nix) is what limits
+        # admit any node: kekkai's per-peer allow_inbound (features/kekkai/kekkai.nix) is what limits
         # port 22 to jiban.
         PermitRootLogin = "prohibit-password";
         AuthenticationMethods = "publickey";

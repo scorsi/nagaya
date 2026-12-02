@@ -10,7 +10,7 @@ terraform {
   }
 }
 
-# From secrets/infra/tofu.yaml through the infra shell's `tofu` (modules/flake/infra.nix); ephemeral:
+# From infra/secrets/tofu.yaml through the infra shell's `tofu` (flake/infra.nix); ephemeral:
 # never written to the state or the plan.
 variable "porkbun_api_key" {
   type      = string

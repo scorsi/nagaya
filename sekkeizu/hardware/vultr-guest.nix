@@ -2,7 +2,7 @@
 # mounts the disk by label. Install, without kexec (its initrd alone does not fit in 1 GB):
 #   1. `tofu apply -var iso_url=<NixOS minimal ISO>` in the stack: the instance boots the installer.
 #   2. Vultr console: `passwd` for the `nixos` user, typed by hand (the console mangles pastes), with
-#      `install_password` from secrets/infra/tofu.yaml.
+#      `install_password` from infra/secrets/tofu.yaml.
 #   3. With that password, once: put a throwaway key in the `nixos` user's and root's authorized_keys.
 #      Without the kexec phase nixos-anywhere connects as root whatever user is given, and its
 #      ssh-copy-id retries trip sshd's PerSourcePenalties.

@@ -59,7 +59,7 @@ proc newer(a, b: seq[int]): bool =
 proc main() =
   var
     host = "jiban"
-    dir = getHomeDir() / "repositories/sekkeizu"
+    dir = getHomeDir() / "repositories/nagaya"
     repo = ""
     gitCryptKey = ""
   let params = commandLineParams()
@@ -125,22 +125,7 @@ proc main() =
   else:
     die "no flake in " & dir & ": pass --repo <url> or copy the repo over (e.g. scp -r from the laptop)"
 
-  # Live clones of the owner's other repos, next to where this one came from (GitHub, FIDO2 key):
-  # kanna is what ~/.config/nvim links to on a dev machine (`kanna-dev`, kiso.reposDir); kiso is
-  # where its changes are made. The flake inputs don't need them.
-  let reposDir = getHomeDir() / "repositories"
-  for name in ["kanna", "kiso"]:
-    if dirExists(reposDir / name / ".git"):
-      log name & ": present in " & reposDir / name
-    elif repo != "":
-      let url = repo.rsplit('/', 1)[0] & "/" & name & ".git"
-      log name & ": cloning " & url
-      createDir(reposDir)
-      sh withNixSsh("git", "clone", url, reposDir / name)
-    else:
-      warn name & " missing from " & reposDir & " (no --repo): clone it by hand"
-
-  # secrets/ and modules-private/ are git-crypt encrypted (.gitattributes): unlock before anything
+  # sekkeizu's secrets/ and private/ trees are git-crypt encrypted (.gitattributes): unlock before anything
   # evaluates the flake. The filters call git-crypt by name, not by this store path, so a GC can't
   # break them (the home profile has it after the switch); the hook refuses to commit them in clear.
   let gitCrypt = capture(nix("build", "--no-link", "--print-out-paths", "nixpkgs#git-crypt"))
@@ -152,7 +137,7 @@ proc main() =
     log "git-crypt: already unlocked"
   else:
     if gitCryptKey == "":
-      die "secrets/ and modules-private/ are encrypted: pass --git-crypt-key <file> (password manager, base64 -d)"
+      die "secrets/ and private/ are encrypted: pass --git-crypt-key <file> (password manager, base64 -d)"
     log "git-crypt: unlocking"
     sh(["git-crypt", "unlock", gitCryptKey], dir)
     for (key, value) in [("filter.git-crypt.smudge", "git-crypt smudge"),
@@ -160,7 +145,7 @@ proc main() =
                          ("filter.git-crypt.required", "true"),
                          ("diff.git-crypt.textconv", "git-crypt diff")]:
       sh ["git", "-C", dir, "config", key, value]
-  sh ["git", "-C", dir, "config", "core.hooksPath", "scripts/hooks"]
+  sh ["git", "-C", dir, "config", "core.hooksPath", "sekkeizu/scripts/hooks"]
 
   # Nix only sees files tracked by git: an unadded file = "doesn't exist".
   for line in capture(["git", "-C", dir, "status", "--porcelain"]).output.splitLines:
@@ -168,16 +153,10 @@ proc main() =
       warn "files untracked by git in " & dir & ": Nix will ignore them (git add?)"
       break
 
-  # The repo's own flakes (inputs scorsi-*) come from kajiba, which a fresh machine can't reach yet
-  # (no kekkai or annai yet): take them from their GitHub mirrors, at the revisions locked in
-  # flake.lock. Same rewrite as scripts/via-github.nu. Fetched now as the user, with the FIDO2 key; every
-  # evaluation below, root's included, then finds them in the store.
-  putEnv("GIT_CONFIG_COUNT", "2")
-  putEnv("GIT_CONFIG_KEY_0", "url.ssh://git@github.com/scorsi/.insteadOf")
-  putEnv("GIT_CONFIG_VALUE_0", "https://kajiba.uchi.scorsi.dev/scorsi/")
-  putEnv("GIT_CONFIG_KEY_1", "url.ssh://git@github.com/scorsi/.insteadOf")
-  putEnv("GIT_CONFIG_VALUE_1", "ssh://git@forgejo.uchi.scorsi.dev:2222/scorsi/")
-  log "inputs: fetching (GitHub mirrors)"
+  # The owner's flakes (inputs scorsi-*) are directories of the monorepo; fetch the external inputs
+  # now as the user, at the revisions locked in flake.lock: every evaluation below, root's included,
+  # then finds them in the store.
+  log "inputs: fetching"
   sh withNixSsh(nix("flake", "archive", dir))
 
   # ─── 3. Checks before switching ───────────────────────────────────────
@@ -189,7 +168,7 @@ proc main() =
     die "evaluation failed: no host '" & host & "' or a Nix error (see above)"
   let me = $getpwuid(geteuid()).pw_name
   if configured.output != me:
-    die "kiso.owner.name = '" & configured.output & "' but you are '" & me & "': fix modules/meta/owner.nix"
+    die "kiso.owner.name = '" & configured.output & "' but you are '" & me & "': fix sekkeizu/shared/owner.nix"
 
   # ─── 4. /etc files nix-darwin refuses to overwrite ───────────────────
   # nix-darwin aborts if it finds these files unmanaged by it: rename them once.

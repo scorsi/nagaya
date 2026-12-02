@@ -2,7 +2,7 @@
 # a black background: greetd + tuigreet to log in, waybar, foot, fuzzel, swaync, swayosd,
 # swaylock-effects. The system side brings the session (PAM for swaylock, polkit, portals), the
 # greeter and audio; the user side brings the config. Colors and fonts come from Stylix
-# (modules/desktop/stylix.nix), which both sides need: this file only adds shape and behaviour.
+# (features/stylix/stylix.nix), which both sides need: this file only adds shape and behaviour.
 {
   flake.modules.nixos.sway =
     { lib, pkgs, ... }:
@@ -280,7 +280,7 @@
           terminal = "foot";
           menu = "fuzzel";
           input = {
-            # The keyboard is the host's (modules/hosts/*.nix): layout and, where it sets one,
+            # The keyboard is the host's (hosts/*/default.nix): layout and, where it sets one,
             # variant. An empty variant has to stay absent, sway refuses `xkb_variant ""`.
             "type:keyboard" = {
               xkb_layout = xkb.layout;

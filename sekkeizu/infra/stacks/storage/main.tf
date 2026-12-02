@@ -2,7 +2,7 @@
 # `azukari/` over rsync/SSH through the `backup` subaccount, confined to its directory; jiban's
 # former key stays there to restore the last restic repository (`restic/`).
 # The box's weekly snapshots are read-only over SFTP (.zfs/) and managed through the API, whose
-# token never leaves secrets/infra/: a compromised host can delete files, not the last ten weeks.
+# token never leaves infra/secrets/: a compromised host can delete files, not the last ten weeks.
 terraform {
   required_providers {
     hcloud = {
@@ -16,7 +16,7 @@ terraform {
   }
 }
 
-# From secrets/infra/tofu.yaml through the infra shell's `tofu` (modules/flake/infra.nix); ephemeral:
+# From infra/secrets/tofu.yaml through the infra shell's `tofu` (flake/infra.nix); ephemeral:
 # never written to the state or the plan.
 variable "hcloud_token" {
   type      = string
@@ -86,17 +86,17 @@ resource "hcloud_storage_box_subaccount" "backup" {
 
 variable "backup_key" {
   type        = string
-  description = "jiban's former backup-pull public key; exported by the infra shell from modules-private."
+  description = "jiban's former backup-pull public key; exported by the infra shell from the private/ trees."
 }
 
 variable "azukari_offsite_key" {
   type        = string
-  description = "azukari-server's public key on hashira-01; exported by the infra shell from modules-private."
+  description = "azukari-server's public key on hashira-01; exported by the infra shell from the private/ trees."
 }
 
 variable "backup_host_key" {
   type        = string
-  description = "The box's SSH host key (`<type> <base64>`); exported by the infra shell from modules-private."
+  description = "The box's SSH host key (`<type> <base64>`); exported by the infra shell from the private/ trees."
 }
 
 # The API has no SSH keys for a subaccount: the box's own `install-ssh-key` command adds it to

@@ -3,7 +3,7 @@
 # tokens, one per store. The hashes are not secrets (masu ADR 0007, nisshi ADR 0008); the tokens
 # are in secrets/<host>/hikyaku.yaml and secrets/jiban/<store>-reader.yaml.
 #
-# Values in modules-private/meta/observability.nix, certificates in modules-private/observability/.
+# Values in shared/private/observability.nix, certificates in shared/private/ and features/*/private/.
 #
 # Certificates: ca.pem signed masu.pem and nisshi.pem, valid until 2036-10-18, and was then
 # destroyed. Replacing a leaf (lost or compromised key) needs no flag day, with an overlapping CA:
