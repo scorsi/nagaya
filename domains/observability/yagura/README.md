@@ -36,7 +36,7 @@ Nix flake, NixOS module, `nixosTest`. Docs in English.
 
 ## Develop
 
-Node 24 and pnpm 11.27 are provided by `nix develop`. Install the locked dependencies:
+Node 24 and pnpm 11.27 are provided by `nix develop ..#yagura`, from `yagura/`. Install the locked dependencies:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -91,7 +91,7 @@ HTTP origins are accepted only on localhost for development and browser tests. N
 TLS verification for a store.
 
 The Nix package contains `yagura` (the enrollment command) and `yagura-server` (production SSR)
-with its production dependencies. `nix build` builds and checks it; `nix flake check` also
+with its production dependencies. From the monorepo's root, `nix build .#yagura` builds and checks it; the `yagura-*` checks also
 evaluates the NixOS module. A minimal service configuration, importing the flake module:
 
 ```nix
