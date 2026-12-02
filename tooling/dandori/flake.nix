@@ -64,7 +64,7 @@
                 cp -r ${graphSrc}/. dandori/ && chmod -R u+w dandori
                 git init -q && git add -A
                 dandori fmt --check
-                [ "$(dandori query deps //dandori)" = //dandori/graph:graph ]
+                [ "$(dandori query deps //dandori | tr '\n' ' ')" = "//dandori/graph:graph //dandori/nixgen:nixgen //dandori:mod " ]
                 [ "$(dandori query owner dandori/graph/load.go)" = //dandori/graph:graph ]
                 touch $out
               '';

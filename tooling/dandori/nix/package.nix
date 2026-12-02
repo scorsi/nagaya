@@ -2,6 +2,8 @@
   lib,
   buildGoModule,
   git,
+  makeWrapper,
+  nix-eval-jobs,
   src,
 }:
 buildGoModule {
@@ -17,11 +19,18 @@ buildGoModule {
     "-w"
   ];
 
+  nativeBuildInputs = [ makeWrapper ];
+
   # The CLI tests drive git repositories of their own.
   nativeCheckInputs = [ git ];
 
   preCheck = ''
     go vet ./...
+  '';
+
+  # `dandori test` evaluates with nix-eval-jobs (ADR 0006); nix itself is the machine's.
+  postInstall = ''
+    wrapProgram $out/bin/dandori --prefix PATH : ${lib.makeBinPath [ nix-eval-jobs ]}
   '';
 
   meta = {
