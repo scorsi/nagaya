@@ -62,42 +62,36 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # The DNS server of the homelab (features/annai/annai.nix). Not following our nixpkgs: annai
-    # pins its own nixpkgs and Zig toolchain (zig2nix) and is built and tested against them.
+    # The DNS server of the homelab (features/annai/annai.nix). Like every product below, it uses
+    # the root's nixpkgs (and zig2nix), through the root flake.nix's `follows`.
     scorsi-annai.url = "path:../annai";
 
-    # The observability stores (features/masu/masu.nix, features/nisshi/nisshi.nix). Not following our nixpkgs either:
-    # each pins its own and is tested against it.
+    # The observability stores (features/masu/masu.nix, features/nisshi/nisshi.nix).
     scorsi-masu.url = "path:../masu";
     scorsi-nisshi.url = "path:../nisshi";
     # The node agent (features/hikyaku/hikyaku.nix); its masu and nisshi inputs are test-only.
     scorsi-hikyaku.url = "path:../hikyaku";
 
-    # The observability UI (features/yagura/yagura.nix), tested against its own nixpkgs.
+    # The observability UI (features/yagura/yagura.nix).
     scorsi-yagura.url = "path:../yagura";
 
-    # The certificates (features/hanko/hanko.nix). Not following our nixpkgs: tested against its
-    # own; its annai and nisshi inputs are test-only.
+    # The certificates (features/hanko/hanko.nix); its annai and nisshi inputs are test-only.
     scorsi-hanko.url = "path:../hanko";
 
-    # The object store and the nodes' backups (features/azukari/azukari.nix). Not following our
-    # nixpkgs: tested against its own; its masu and nisshi inputs are test-only.
+    # The object store and the nodes' backups (features/azukari/azukari.nix). Its masu and nisshi
+    # inputs are test-only.
     scorsi-azukari.url = "path:../azukari";
 
-    # The Nix binary cache (features/oroshi/oroshi.nix). Not following our nixpkgs: tested against its
-    # own; its masu and nisshi inputs are test-only.
+    # The Nix binary cache (features/oroshi/oroshi.nix); its masu and nisshi inputs are test-only.
     scorsi-oroshi.url = "path:../oroshi";
 
-    # The overlay network (features/kekkai/kekkai.nix). Not following our nixpkgs: tested against
-    # its own; its masu and nisshi inputs are test-only.
+    # The overlay network (features/kekkai/kekkai.nix); its masu and nisshi inputs are test-only.
     scorsi-kekkai.url = "path:../kekkai";
 
-    # The reverse proxy (features/genkan.nix). Not following our nixpkgs: tested against its
-    # own; its masu and nisshi inputs are test-only.
+    # The reverse proxy (features/genkan.nix); its masu and nisshi inputs are test-only.
     scorsi-genkan.url = "path:../genkan";
 
-    # The forge (features/kajiba/kajiba.nix). Not following our nixpkgs: tested against its own; its
-    # masu and nisshi inputs are test-only.
+    # The forge (features/kajiba/kajiba.nix); its masu and nisshi inputs are test-only.
     scorsi-kajiba.url = "path:../kajiba";
 
     # The Claude Code status line (features/claude-code/claude-code.nix).
