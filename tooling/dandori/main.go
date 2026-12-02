@@ -20,7 +20,8 @@ import (
 const usage = `usage: dandori affected [<base>]
        dandori query deps|rdeps <label>
        dandori query owner <file>
-       dandori fmt [--check] [<file>...]`
+       dandori fmt [--check] [<file>...]
+       dandori test [--all] [--timeout <d>] [--memory <size>] [//<dir>/... | <label>]...`
 
 func main() {
 	cwd, err := os.Getwd()
@@ -55,6 +56,8 @@ func run(args []string, cwd string, out io.Writer) error {
 	switch cmd, rest := args[0], args[1:]; {
 	case cmd == "fmt":
 		return format(root, here, files, rest, out)
+	case cmd == "test":
+		return test(root, here, files, rest, out)
 	case cmd == "affected" && len(rest) <= 1:
 		g, err := graph.Load(root, files)
 		if err != nil {

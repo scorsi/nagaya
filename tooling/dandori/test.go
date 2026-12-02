@@ -1,0 +1,197 @@
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"io"
+	"maps"
+	"os/exec"
+	"path/filepath"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/scorsi/dandori/graph"
+	"github.com/scorsi/dandori/nixgen"
+)
+
+// test builds test targets (ADR 0005, 0006): the affected ones, those under patterns
+// (//<dir>/... or labels), or --all. A test target's output is the proof it passed.
+func test(root, here string, files, args []string, out io.Writer) error {
+	fs := flag.NewFlagSet("test", flag.ContinueOnError)
+	fs.SetOutput(out)
+	all := fs.Bool("all", false, "every test target")
+	timeout := fs.Duration("timeout", 30*time.Minute, "per target build timeout")
+	memory := fs.String("memory", "8G", "memory cap of each build (systemd MemoryMax)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	// An unformatted BUILD file fails the run (ADR 0003).
+	if err := format(root, here, files, []string{"--check"}, out); err != nil {
+		return err
+	}
+	g, err := graph.Load(root, files)
+	if err != nil {
+		return err
+	}
+	var labels []string
+	switch {
+	case *all:
+		labels = slices.Collect(maps.Keys(g.Targets))
+	case fs.NArg() > 0:
+		if labels, err = match(g, here, fs.Args()); err != nil {
+			return err
+		}
+	default:
+		if labels, err = affected(root, g, nil); err != nil {
+			return err
+		}
+	}
+	labels = slices.DeleteFunc(labels, func(l string) bool { return !strings.HasSuffix(g.Targets[l].Kind, "_test") })
+	slices.Sort(labels)
+	if len(labels) == 0 {
+		fmt.Fprintln(out, "no test target to run")
+		return nil
+	}
+	file, err := nixgen.Write(root, g)
+	if err != nil {
+		return err
+	}
+	jobs, err := evaluate(nixgen.Expr(file, labels))
+	if err != nil {
+		return err
+	}
+	var failed int
+	for _, l := range labels {
+		status, log := "failed", ""
+		switch j, ok := jobs[l]; {
+		case !ok:
+			log = "not evaluated"
+		case j.Error != "":
+			log = j.Error
+		case j.cached():
+			status = "cached"
+		default:
+			status, log = realise(root, l, j.DrvPath, *timeout, *memory)
+		}
+		fmt.Fprintf(out, "%-8s %s\n", status, l)
+		if log != "" {
+			fmt.Fprintln(out, indent(log))
+		}
+		if status != "cached" && status != "built" {
+			failed++
+		}
+	}
+	if failed > 0 {
+		return fmt.Errorf("%d of %d test targets failed", failed, len(labels))
+	}
+	return nil
+}
+
+// match expands //<dir>/... and labels, possibly relative to here, into targets.
+func match(g *graph.Graph, here string, patterns []string) ([]string, error) {
+	var out []string
+	for _, p := range patterns {
+		if dir, ok := strings.CutSuffix(p, "/..."); ok {
+			dir = strings.TrimPrefix(dir, "//")
+			n := len(out)
+			for l, t := range g.Targets {
+				if dir == "" || t.Pkg == dir || strings.HasPrefix(t.Pkg, dir+"/") {
+					out = append(out, l)
+				}
+			}
+			if len(out) == n {
+				return nil, fmt.Errorf("no target under %s", p)
+			}
+			continue
+		}
+		l, err := graph.Resolve(p, here)
+		if err != nil {
+			return nil, err
+		}
+		if g.Targets[l] == nil {
+			return nil, fmt.Errorf("no target %s", l)
+		}
+		out = append(out, l)
+	}
+	return out, nil
+}
+
+// job is one line of nix-eval-jobs.
+type job struct {
+	Attr        string `json:"attr"`
+	DrvPath     string `json:"drvPath"`
+	Error       string `json:"error"`
+	CacheStatus string `json:"cacheStatus"`
+}
+
+// cached: built here or in a substituter, so not even substituted (ADR 0006).
+func (j job) cached() bool {
+	return j.CacheStatus == "local" || j.CacheStatus == "cached"
+}
+
+// evaluate runs nix-eval-jobs on expr: parallel workers with a memory cap each.
+func evaluate(expr string) (map[string]job, error) {
+	cmd := exec.Command("nix-eval-jobs", "--impure", "--check-cache-status", "--workers", "2",
+		"--max-memory-size", "2048", "--expr", expr)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	o, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("nix-eval-jobs: %w\n%s", err, tail(stderr.String(), 20))
+	}
+	jobs := map[string]job{}
+	sc := bufio.NewScanner(bytes.NewReader(o))
+	sc.Buffer(nil, 64<<20)
+	for sc.Scan() {
+		var j job
+		if err := json.Unmarshal(sc.Bytes(), &j); err != nil {
+			return nil, fmt.Errorf("nix-eval-jobs: %w: %s", err, sc.Text())
+		}
+		jobs[j.Attr] = j
+	}
+	return jobs, sc.Err()
+}
+
+// scoped runs builds in a memory-capped systemd scope where systemd is there.
+var scoped = func() bool {
+	_, err := exec.LookPath("systemd-run")
+	return err == nil
+}
+
+// realise builds drv under a GC root in dandori-out/roots, killed past timeout. It returns the
+// status and, on failure, the log's last lines.
+func realise(root, label, drv string, timeout time.Duration, memory string) (string, string) {
+	gcroot := filepath.Join(root, nixgen.Dir, "roots", strings.NewReplacer("//", "", "/", "-", ":", "-").Replace(label))
+	argv := []string{"nix", "build", "--print-build-logs", "-o", gcroot, drv + "^*"}
+	if scoped() {
+		argv = append([]string{"systemd-run", "--user", "--scope", "--quiet", "-p", "MemoryMax=" + memory, "-p", "MemorySwapMax=2G"}, argv...)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, argv[0], argv[1:]...)
+	var log bytes.Buffer
+	cmd.Stdout, cmd.Stderr = &log, &log
+	cmd.WaitDelay = 5 * time.Second // a child holding the log open must not outlive the kill
+	err := cmd.Run()
+	switch {
+	case ctx.Err() != nil:
+		return "timeout", fmt.Sprintf("killed after %s\n%s", timeout, tail(log.String(), 20))
+	case err != nil:
+		return "failed", tail(log.String(), 20)
+	}
+	return "built", ""
+}
+
+func tail(s string, n int) string {
+	lines := strings.Split(strings.TrimRight(s, "\n"), "\n")
+	return strings.Join(lines[max(0, len(lines)-n):], "\n")
+}
+
+func indent(s string) string {
+	return "    " + strings.ReplaceAll(s, "\n", "\n    ")
+}
