@@ -21,7 +21,7 @@
 //! with a failing allocation: a non-NOERROR answer must leave the overlay exactly as it was, and
 //! the overlay must keep the ADR 0006 policy and valid RRsets (review A3, A8, A17).
 //!
-//! By hand: `zig build fuzz -- <codec|respond|update|update-state|tcp|forward> <seconds> [seed]` (or `nix run .#fuzz`, in
+//! By hand: `zig build fuzz -- <codec|respond|update|update-state|tcp|forward> <seconds> [seed]` (or `nix run ..#annai-fuzz`, in
 //! ReleaseSafe); findings are `fuzz: ...` lines on stderr. Every finding becomes a line of
 //! src/corpus/fuzz.txt, which `zig build test` replays through every target.
 
