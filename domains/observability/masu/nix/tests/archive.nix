@@ -89,7 +89,7 @@ pkgs.testers.runNixOSTest {
 
     with subtest("open day: zstdcat | jq, recv_ts of the file's day, bytes as pushed"):
         print(machine.succeed(
-            "${common.pusher} scenario ${self}/fixtures/delivery/in-order.json ${common.pusherArgs} --dump /root/pushed.ndjson"
+            "${common.pusher} scenario ${self.lib.fixtures}/delivery/in-order.json ${common.pusherArgs} --dump /root/pushed.ndjson"
         ))
         assert zcat_jq("${day1}", "length", "-s") == "25"
         assert zcat_jq("${day1}", ".recv_ts[:10]").split() == ["2026-10-19"] * 25

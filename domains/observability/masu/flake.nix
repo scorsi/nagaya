@@ -50,6 +50,8 @@
             validateMetrics = lib.genAttrs config.systems (system: lib.getExe self.packages.${system}.masu);
             # The published rules (ADR 0009): records/records.ndjson, metrics/{valid,invalid}.
             fixtures = ./fixtures;
+            # The wire protos, for the repositories that compile them (hikyaku).
+            proto = ./proto;
           };
         };
 
@@ -276,6 +278,8 @@
 
             treefmt = {
               projectRootFile = "flake.nix";
+              # masu alone, not `self`: the whole repository, so the check would follow every commit.
+              projectRoot = ./.;
               programs = {
                 rustfmt.enable = true;
                 nixfmt.enable = true;

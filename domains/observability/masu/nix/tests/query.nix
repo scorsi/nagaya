@@ -128,7 +128,7 @@ pkgs.testers.runNixOSTest {
         client.fail("systemctl cat masu-query.service")
 
     clock("2026-10-19T23:50:00.000000000Z")
-    machine.succeed("${common.pusher} scenario ${self}/fixtures/delivery/in-order.json ${common.pusherArgs}")
+    machine.succeed("${common.pusher} scenario ${self.lib.fixtures}/delivery/in-order.json ${common.pusherArgs}")
     machine.succeed("printf '%s' '${common.tokens.reader}' > /run/masu-reader; chmod 600 /run/masu-reader")
     machine.succeed("systemctl start masu-query.service")
     machine.wait_for_unit("masu-query.service")

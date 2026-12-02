@@ -34,7 +34,7 @@ pkgs.testers.runNixOSTest {
         with subtest(scenario):
             reset()
             print(machine.succeed(
-                f"${common.pusher} scenario ${self}/fixtures/delivery/{scenario} ${common.pusherArgs}"
+                f"${common.pusher} scenario ${self.lib.fixtures}/delivery/{scenario} ${common.pusherArgs}"
             ))
             if scenario == "disk-full.json":
                 print(machine.succeed("${pkgs.masu}/bin/masu-store verify --root /var/lib/masu"))

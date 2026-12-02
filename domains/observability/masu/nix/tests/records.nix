@@ -12,7 +12,7 @@ pkgs.testers.runNixOSTest {
     machine.wait_for_unit("masu.service")
     machine.wait_for_open_port(9472)
     print(machine.succeed(
-        "${common.pusher} records ${self}/fixtures/records/records.ndjson ${common.pusherArgs}"
+        "${common.pusher} records ${self.lib.fixtures}/records/records.ndjson ${common.pusherArgs}"
     ))
   '';
 }
