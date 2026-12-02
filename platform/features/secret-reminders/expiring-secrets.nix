@@ -1,5 +1,5 @@
 # Secrets with an end date (tokens, certificates): declared next to the feature that uses them,
-# reminded on jiban as the date approaches (modules/macos/secret-reminders.nix).
+# reminded on jiban as the date approaches (features/secret-reminders/secret-reminders.nix).
 { lib, ... }:
 {
   options.sekkeizu.expiringSecrets = lib.mkOption {

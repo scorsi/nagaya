@@ -1,6 +1,6 @@
 # NixOS guest booted in EFI mode by vfkit (Virtualization.framework) on a Mac: a classic NixOS
 # machine with its own disk and /nix/store, deployed with nixos-rebuild like any other. The Mac side
-# (LaunchAgent, install and deploy apps) is modules/macos/vfkit-host.nix.
+# (LaunchAgent, install and deploy apps) is features/vfkit/host.nix.
 {
   flake.modules.nixos.vfkit-guest =
     {

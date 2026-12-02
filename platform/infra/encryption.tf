@@ -1,6 +1,6 @@
 # Shared by every stack (symlinked as stacks/*/encryption.tf): the state and plans are encrypted
 # before they touch the disk, so terraform.tfstate can be committed. The passphrase comes from sops
-# through `tofu-state-key` (infra devShell, modules/flake/infra.nix): run tofu from `nix develop .#infra`.
+# through `tofu-state-key` (infra devShell, flake/infra.nix): run tofu from `nix develop .#infra`.
 terraform {
   encryption {
     key_provider "external" "sops" {

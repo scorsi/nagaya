@@ -1,5 +1,5 @@
 # Flake apps, via `nix run .#<name>` (switch, check and fmt come from kiso):
-#   set-autologin-password [host] → encrypt the login password as a kcpassword secret (see modules/macos/autologin.nix)
+#   set-autologin-password [host] → encrypt the login password as a kcpassword secret (see features/autologin/autologin.nix)
 #   rekey-host <host> [--public-key file] → rotate the host's recipient, including shared secrets
 { lib, ... }:
 {
@@ -35,7 +35,7 @@
             pkgs.writers.writeNu "set-autologin-password" ''
               def main [host?: string] {
                 let host = $host | default (^/bin/hostname -s | str trim)
-                cd (^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim)
+                cd (^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim | path join sekkeizu)
                 mkdir $"hosts/($host)/secrets"
                 ^${setAutologinPassword}/bin/set-autologin-password ${pkgs.sops}/bin/sops $"hosts/($host)/secrets/kcpassword"
               }

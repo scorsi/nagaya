@@ -1,6 +1,6 @@
 # Runs NixOS VMs (nixosConfigurations built on the vfkit-guest feature) on the Mac with vfkit, one
 # LaunchAgent each in the owner's GUI session, which opens by itself at boot
-# (modules/macos/autologin.nix). Not a LaunchDaemon: tried, it starts before login fine, but at
+# (features/autologin/autologin.nix). Not a LaunchDaemon: tried, it starts before login fine, but at
 # macOS shutdown Virtualization.framework fails the stop request ("hypervisor virtualization
 # error") and the guest is cut off like in a power cut; the agent gets a clean poweroff at logout.
 #
@@ -168,7 +168,7 @@ in
                   die $"($state)/disk.raw already exists. --force overwrites it: all of the VM's data is lost"
                 }
                 if not ("/etc/nix/machines" | path exists) or not (open --raw /etc/nix/machines | str contains aarch64-linux) {
-                  die $"no aarch64-linux builder: uncomment darwin.linux-builder in modules/hosts/(^/bin/hostname -s | str trim).nix, switch, then retry"
+                  die $"no aarch64-linux builder: uncomment darwin.linux-builder in hosts/(^/bin/hostname -s | str trim)/default.nix, switch, then retry"
                 }
 
                 let img = ^nix build $"($repo)#nixosConfigurations.${name}.config.system.build.vfkitImage" --no-link --print-out-paths | str trim
@@ -216,7 +216,7 @@ in
                 # Over kekkai; DEPLOY_HOST=root@${name}.local (mDNS over the NAT bridge) is the fallback
                 # when kekkai or annai is broken. Built inside the VM, activated in a detached unit. Same
                 # root@ user for build and target so both share one ControlMaster connection
-                # (modules/home/ssh-hosts.nix): one FIDO2 touch.
+                # (features/ssh-hosts.nix): one FIDO2 touch.
                 let host = $env.DEPLOY_HOST? | default "root@${name}.kekkai.uchi.${config.sekkeizu.domain}"
                 deploy $host $"($repo)#${name}" ...$args
               }

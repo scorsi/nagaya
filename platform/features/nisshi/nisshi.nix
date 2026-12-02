@@ -92,7 +92,7 @@ in
 
   # The operator's reader token on jiban, for the manual silence check (/v1/status: last receive
   # time per agent, refreshed by a successful push only):
-  #   curl --cacert modules-private/observability/ca.pem \
+  #   curl --cacert shared/private/observability-ca.pem \
   #     --resolve nisshi.internal:9443:<a genkan host's kekkai address> \
   #     -H "Authorization: Bearer $(cat /run/secrets/nisshi-reader-token)" \
   #     https://nisshi.internal:9443/v1/status | jq

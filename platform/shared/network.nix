@@ -1,6 +1,6 @@
 # The lab's network addressing, beyond the services of services.nix: the domain the internal zone
 # hangs from, the public hosts' addresses, the VMs' addresses on vfkit's NAT bridge, and kekkai's
-# overlay allocation. Values in modules-private/meta/ (endpoints.nix, public.nix, kekkai.nix).
+# overlay allocation. Values in shared/private/ (endpoints.nix, public.nix) and features/kekkai/private/kekkai.nix.
 { lib, ... }:
 let
   inherit (lib) mkOption types;

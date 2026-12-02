@@ -23,7 +23,7 @@ in
           let key = if ($env.TOFU_STATE_KEY? | is-not-empty) { $env.TOFU_STATE_KEY } else {
             let repo = ^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim
             # into binary: the exact bytes sops prints, or the key changes.
-            ^${pkgs.sops}/bin/sops -d --extract '["state_passphrase"]' $"($repo)/${tofuSecrets}"
+            ^${pkgs.sops}/bin/sops -d --extract '["state_passphrase"]' $"($repo)/sekkeizu/${tofuSecrets}"
               | into binary | encode base64
           }
           if ($key | is-empty) {
@@ -38,7 +38,7 @@ in
         }
       '';
 
-      # `tofu` of the infra shell: decrypts secrets/infra/tofu.yaml once (one touch) and hands the run
+      # `tofu` of the infra shell: decrypts infra/secrets/tofu.yaml once (one touch) and hands the run
       # its values through the environment, instead of a decryption (and touches) per state access.
       # Trade-off: for the run, the values sit in the environment of tofu and its providers, which
       # already get the API keys and their resources in clear. Only the variables the stack declares
@@ -60,7 +60,7 @@ in
             | each {|f| open --raw $f | parse --regex 'variable\s+"(?<name>\w+)"' | get name }
             | flatten
           let repo = ^${pkgs.git}/bin/git -C $dir rev-parse --show-toplevel | str trim
-          let secrets = ^${pkgs.sops}/bin/sops -d --output-type json $"($repo)/${tofuSecrets}" | from json
+          let secrets = ^${pkgs.sops}/bin/sops -d --output-type json $"($repo)/sekkeizu/${tofuSecrets}" | from json
           # Same bytes as `sops --extract`, which prints the string as is.
           load-env { TOFU_STATE_KEY: ($secrets.state_passphrase | into binary | encode base64) }
           load-env ($secrets | transpose name value | where name in $declared
@@ -75,14 +75,14 @@ in
           tofu # wraps opentofu
           sops
           age
-          age-plugin-fido2-hmac # secrets/infra/ is encrypted to the FIDO2 keys: a touch per decryption
+          age-plugin-fido2-hmac # infra/secrets/ is encrypted to the FIDO2 keys: a touch per decryption
           tofuStateKey
           sshpass # stacks/storage installs the subaccount's keys on the Storage Box with its password
         ];
         # Same key file as kiso's shell: the FIDO2 identities live next to the admin key.
         shellHook = ''
           export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
-          # Values of modules-private/, which the public infra/ tree must not spell out.
+          # Values of the private/ trees, which the public infra/ tree must not spell out.
           export TF_VAR_backup_key=${lib.escapeShellArg config.sekkeizu.backupPullKey}
           export TF_VAR_azukari_offsite_key=${lib.escapeShellArg config.sekkeizu.azukariOffsiteKey}
           export TF_VAR_backup_host_key=${lib.escapeShellArg box.hostKey}
