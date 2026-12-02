@@ -38,8 +38,8 @@ nix run github:scorsi/shiori -- preview
 Or build locally:
 
 ```sh
-nix build
-./result/bin/shiori preview --config presets/nerd-font.toml
+nix build .#shiori   # from the monorepo's root
+./result/bin/shiori preview --config shiori/presets/nerd-font.toml
 ```
 
 Add the input to your existing home-manager flake:
@@ -223,20 +223,20 @@ are treated as one cell; a terminal with different font-width conventions can di
 ## Performance and development
 
 Benchmark on the author's Apple Silicon machine (`aarch64-darwin`, 2026-10-22):
-**1.438 ms median**, below the 5 ms budget. `nix run .#bench` measures the release binary with
-`plain`, `COLUMNS=80`, ten warmups and 100 runs, including startup and config loading, without
+**1.438 ms median**, below the 5 ms budget. `nix run ..#shiori-bench` (from `shiori/`) measures the
+release binary with `plain`, `COLUMNS=80`, ten warmups and 100 runs, including startup and config loading, without
 an intermediate shell. The `full` fixture's workspace paths are mapped to a temporary local
 repository with a `main` HEAD, as in the snapshots. This avoids macOS automounting the synthetic
 `/home/user` path and includes a real Git HEAD read. Temporary files are removed afterwards.
 The app exits nonzero if the median is at least 5 ms; timing is not a sandboxed flake check.
 
 ```sh
-nix develop                     # or direnv allow
+nix develop ..#shiori           # from shiori/ (the monorepo's root flake), or direnv allow
 nim r tests/tsegments.nim
 SHIORI_UPDATE_SNAPSHOTS=1 nim r tests/trender.nim
-nix fmt
-nix flake check
-nix run .#bench
+nix build ..#checks.x86_64-linux.shiori-formatting
+nix build ..#checks.x86_64-linux.shiori ..#checks.x86_64-linux.shiori-home-module
+nix run ..#shiori-bench
 ```
 
 Review snapshot diffs before committing. Tests fix time, home and width, and create temporary
@@ -246,7 +246,7 @@ above omits it. Shared segment keys and arbitrary palette names are documented o
 Only regenerate dependencies when they change, after approval of the dependency decision:
 
 ```sh
-nix run .#lock
+nix run ..#shiori-lock   # from shiori/
 ```
 
 This reuses the dev shell's `nim_lk` OpenSSL wrapper and replaces `lock.json` only after successful
