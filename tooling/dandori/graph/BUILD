@@ -6,6 +6,7 @@ go_library(
         ["*.go"],
         exclude = ["*_test.go"],
     ),
+    deps = ["//dandori:mod"],
 )
 
 go_test(
