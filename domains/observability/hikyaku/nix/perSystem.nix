@@ -104,8 +104,8 @@
           jq
         ];
         PROTOC = "${pkgs.protobuf}/bin/protoc";
-        MASU_PROTO_DIR = "${inputs.masu}/proto";
-        NISSHI_PROTO_DIR = "${inputs.nisshi}/proto";
+        MASU_PROTO_DIR = inputs.masu.lib.proto;
+        NISSHI_PROTO_DIR = inputs.nisshi.lib.proto;
         HIKYAKU_MASU_FIXTURES = inputs.masu.lib.fixtures;
         HIKYAKU_NISSHI_FIXTURES = inputs.nisshi.lib.fixtures;
       };
@@ -176,6 +176,8 @@
 
       treefmt = {
         projectRootFile = "flake.nix";
+        # hikyaku alone, not `self`: the whole repository, so the check would follow every commit.
+        projectRoot = ../.;
         programs = {
           rustfmt.enable = true;
           nixfmt.enable = true;

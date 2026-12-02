@@ -15,8 +15,8 @@ let
     strictDeps = true;
     nativeBuildInputs = [ protobuf ];
     PROTOC = "${protobuf}/bin/protoc";
-    MASU_PROTO_DIR = "${masu}/proto";
-    NISSHI_PROTO_DIR = "${nisshi}/proto";
+    MASU_PROTO_DIR = masu.lib.proto;
+    NISSHI_PROTO_DIR = nisshi.lib.proto;
     HIKYAKU_MASU_FIXTURES = masu.lib.fixtures;
     HIKYAKU_NISSHI_FIXTURES = nisshi.lib.fixtures;
     src = lib.fileset.toSource {
