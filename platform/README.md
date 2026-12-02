@@ -71,7 +71,7 @@ side by side (AirDrop, `scp`, USB stick).
    FileVault on, macOS ignores `/etc/kcpassword` and the headless boot stops at the unlock screen).
 3. **Bootstrap**, with the first FIDO2 key plugged in:
    ```bash
-   bash bootstrap.sh --repo <nagaya's SSH URL>
+   bash bootstrap.sh --repo git@github.com:scorsi/nagaya.git
    ```
    It installs Nix, then compiles and runs `bootstrap.nim` (Nim and clang from nixpkgs), which
    installs the Command Line Tools, pulls the key handle (`ssh-keygen -K`: PIN, then touch),
@@ -406,7 +406,7 @@ infra/
 ## Bootstrap
 
 ```bash
-./sekkeizu/scripts/bootstrap.sh --repo git@github.com:<you>/nagaya.git --git-crypt-key <file>   # see --help
+./sekkeizu/scripts/bootstrap.sh --repo git@github.com:scorsi/nagaya.git --git-crypt-key <file>   # see --help
 ```
 
 Idempotent: on an already configured machine it skips what is done and ends with a switch.
