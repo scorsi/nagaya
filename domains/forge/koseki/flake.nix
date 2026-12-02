@@ -35,7 +35,7 @@
               echo '{"magic":"OpenTofu-External-Key-Provider","version":1}'
               input=$(cat)
               repo=$(git rev-parse --show-toplevel)
-              key=$(sops -d --extract '["state_passphrase"]' "$repo/secrets/tofu.yaml" | base64 -w0)
+              key=$(sops -d --extract '["state_passphrase"]' "$repo/koseki/secrets/tofu.yaml" | base64 -w0)
               [ -n "$key" ] || { echo "passphrase de l'état introuvable dans secrets/tofu.yaml" >&2; exit 1; }
               if [ "$input" = null ]; then
                 printf '{"keys":{"encryption_key":"%s"},"meta":{"external_data":{}}}' "$key"

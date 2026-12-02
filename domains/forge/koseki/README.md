@@ -9,7 +9,7 @@ format is documented at the top of `infra/main.tf`, the OpenTofu code that appli
 ## Usage
 
 ```bash
-nix develop        # or direnv: tofu, sops, the FIDO2 plugin, tofu-state-key, GITHUB_TOKEN from gh
+nix develop ..#koseki   # from koseki/, or direnv: tofu, sops, the FIDO2 plugin, tofu-state-key, GITHUB_TOKEN from gh
 cd infra
 tofu init
 tofu plan
@@ -27,11 +27,10 @@ Each run decrypts `secrets/tofu.yaml` (state passphrase, tokens): a touch on a F
 ciphertext in the repository, plain in an unlocked clone. A locked clone can't run tofu (the state
 passphrase is in there).
 
-- **Unlock a clone**: `git-crypt unlock <key>` (the key is sekkeizu's, see its README, "Encrypted
-  trees"; from an unlocked sekkeizu: `git-crypt unlock ../sekkeizu/.git/git-crypt/keys/default`),
-  then `git config core.hooksPath scripts/hooks`.
-- `scripts/hooks/pre-commit` refuses a commit that would store `secrets/` in clear (a clone that was
-  never unlocked skips the filter without a word).
+- **Unlock a clone**: the monorepo's `git-crypt unlock` (one key, sekkeizu's README, "Encrypted
+  trees") covers `secrets/` too, with `git config core.hooksPath sekkeizu/scripts/hooks`.
+- That hook reads every `.gitattributes`, this one included: it refuses a commit that would store
+  `secrets/` in clear (a clone that was never unlocked skips the filter without a word).
 
 ## Secrets (`secrets/tofu.yaml`, sops)
 
