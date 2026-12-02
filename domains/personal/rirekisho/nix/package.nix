@@ -1,5 +1,5 @@
-# The built site (dist/), without the PDFs: printing needs a browser, which CI runs outside the
-# sandbox (`pnpm pdf`, see .forgejo/workflows/build.yml). RIREKISHO_PHONE is deliberately not read
+# The built site (dist/), without the PDFs: printing needs a browser, which `pnpm pdf` runs outside the
+# sandbox. RIREKISHO_PHONE is deliberately not read
 # here: a store path is world-readable.
 {
   lib,
