@@ -5,7 +5,7 @@ is the plan: its acceptance criteria are the definition of done for a milestone.
 
 ## Contracts consumed, not owned
 
-hikyaku is a client of masu (`~/repositories/masu`) and nisshi (`~/repositories/nisshi`), both
+hikyaku is a client of masu (`../masu`) and nisshi (`../nisshi`), both
 flake inputs:
 
 - their protos (`proto/masu/v1/`, `proto/nisshi/v1/`), compiled here by `prost-build`;
@@ -13,12 +13,12 @@ flake inputs:
   builders must give the same verdict and the same `reason` on every line (ADR 0003, 0008).
 
 A disagreement with a store is fixed in the store's fixtures first, then here; never by
-loosening hikyaku alone. Bump the inputs (`nix flake update masu nisshi`) when a store's
-contract changes.
+loosening hikyaku alone. The inputs are `path:../masu` and `path:../nisshi`: a store's
+contract change reaches hikyaku in the same commit, nothing to bump.
 
 ## Conventions
 
 - Crates limited to ADR 0002; any other crate is an ADR. No async runtime.
-- Format with `nix fmt`.
+- Formatting is treefmt, checked by `hikyaku-treefmt`.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.
