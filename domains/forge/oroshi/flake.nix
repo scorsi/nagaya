@@ -132,6 +132,8 @@
 
           treefmt = {
             projectRootFile = "flake.nix";
+            # oroshi alone, not `self`: the whole repository, so the check would follow every commit.
+            projectRoot = ./.;
             programs = {
               rustfmt.enable = true;
               nixfmt.enable = true;

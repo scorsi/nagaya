@@ -440,9 +440,13 @@
             ];
           };
 
-          treefmt.programs = {
-            nixfmt.enable = true;
-            gofmt.enable = true;
+          treefmt = {
+            # azukari alone, not `self`: the whole repository, so the check would follow every commit.
+            projectRoot = ./.;
+            programs = {
+              nixfmt.enable = true;
+              gofmt.enable = true;
+            };
           };
         };
     };

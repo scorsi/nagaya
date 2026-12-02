@@ -318,6 +318,8 @@
 
       treefmt = {
         projectRootFile = "flake.nix";
+        # kajiba alone, not `self`: the whole repository, so the check would follow every commit.
+        projectRoot = ../.;
         programs = {
           rustfmt.enable = true;
           prettier.enable = true;

@@ -503,6 +503,8 @@
 
       treefmt = {
         projectRootFile = "flake.nix";
+        # kekkai alone, not `self`: the whole repository, so the check would follow every commit.
+        projectRoot = ../.;
         programs = {
           rustfmt.enable = true;
           nixfmt.enable = true;
