@@ -12,7 +12,8 @@ share one hue and chroma; every accent shares one lightness and one chroma, only
 | `generate.nim` | the generator: parameters in, base24 YAML out, WCAG contrasts on stderr |
 | `yukiyo.yaml` | the generated scheme ([Tinted Theming](https://github.com/tinted-theming/home) base24), committed |
 
-Change a parameter, then regenerate with `nix run` and commit both files. `nix flake check` fails if
+Change a parameter, then regenerate with `nix run ..#nuri` (from `nuri/`) and commit both files. The
+`nuri-yukiyo` check of the monorepo's root flake fails if
 `yukiyo.yaml` no longer matches `yukiyo.json`.
 
 The flake exposes the scheme as `schemes.yukiyo`, for Stylix (`stylix.base16Scheme`) or any base16/base24
