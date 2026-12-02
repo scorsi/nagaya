@@ -7,10 +7,10 @@ Guidance for Claude Code when working in this repo. See [README.md](README.md) f
 - **Comments: English, why not what.** Only comment non-obvious reasoning (a constraint, an
   upstream quirk, why something is left out) — never restate what the code already says. Content
   (`src/data/*.toml`) and UI strings (`src/i18n/ui.ts`) are the résumé itself: French first.
-- **pnpm only**, supplied by the Nix dev shell (`nix develop`, or direnv's `use flake`). No npm, and
+- **pnpm only**, supplied by the Nix dev shell (`nix develop ..#rirekisho` from here, or direnv). No npm, and
   no `packageManager` field in `package.json`: Nix pins pnpm, corepack must not fight it.
 - Formatting: `pnpm format` (prettier with the astro and svelte plugins); `pnpm lint` also runs
-  `astro check`. Nix: `nix fmt`.
+  `astro check`. Nix: `nix fmt` from the monorepo's root.
 - **TypeScript 6, not 7**: `@astrojs/check` and the Astro language server don't support 7 yet.
 - **No sharp.** Its native binaries break the Nix build, so images go through
   `passthroughImageService` and are pre-sized by hand: `src/assets/photo.webp` is a 320 px wide,
@@ -33,8 +33,8 @@ Guidance for Claude Code when working in this repo. See [README.md](README.md) f
 1. **No personal contact data in the repo.** The email address and the phone number are read at
    build time from `RIREKISHO_EMAIL` and `RIREKISHO_PHONE` (`src/lib/contact.ts`); without a
    variable its line is simply left out. Never commit them, never put them in a Nix derivation (the
-   store is world-readable): `nix/package.nix` deliberately doesn't read them, CI reads them from
-   a sops file on ishizue (sekkeizu-private, `modules/rirekisho.nix`; locally:
+   store is world-readable): `nix/package.nix` deliberately doesn't read them; the former CI read them from
+   a sops file on the host (sekkeizu, `features/rirekisho/`; locally:
    `sops exec-env`). The history was rewritten to remove both; keep it that way.
 2. **Where the site lives is decided at build time**: `RIREKISHO_BASE` (base path, default `/`)
    and `RIREKISHO_SITE` (public URL, `astro.config.mjs`). The PDF's "online version" QR code is
@@ -119,12 +119,12 @@ vermilion (朱) accent. Refine it; don't reinvent it.
 
 ## Dependencies and Nix
 
-- `nix/package.nix` builds `dist/` without the PDFs (printing needs a browser; CI runs `pnpm pdf`
-  outside the sandbox, `.forgejo/workflows/build.yml`).
-- Deployment: that workflow then copies `dist/` into `/var/lib/rirekisho` on ishizue, served by Caddy
-  on the tailnet (sekkeizu, `modules/nixos/rirekisho.nix`). A public front (own domain, VPS) comes
+- `nix/package.nix` builds `dist/` without the PDFs (printing needs a browser: `pnpm pdf` runs
+  outside the sandbox).
+- Deployment: the Forgejo workflow that copied `dist/` into `/var/lib/rirekisho` is gone; nothing
+  publishes there until kajiba's CI does (sekkeizu, `features/rirekisho/rirekisho.nix`). A public front (own domain, VPS) comes
   later; `RIREKISHO_SITE`, hence the QR code, waits for it.
-- After any change to `pnpm-lock.yaml`, refresh `pnpmDeps.hash`: set it to `""`, `nix build`, copy
+- After any change to `pnpm-lock.yaml`, refresh `pnpmDeps.hash`: set it to `""`, `nix build .#rirekisho` (from the monorepo's root), copy
   the hash from the error.
 - pnpm 11 refuses packages published less than 24 h ago (`minimumReleaseAge`), and checks the whole
   lockfile before resolving anything. Don't relax the policy: wait, or pick the previous version.
@@ -135,10 +135,9 @@ vermilion (朱) accent. Refine it; don't reinvent it.
 
 `pnpm lint`, `pnpm build && pnpm pdf` and a look at both PDFs (two pages, nothing cut between
 pages); `pnpm dev` for the screen layout at desktop, 900 px and 600 px, in both themes. Nix changes:
-`nix build`, `nix flake check`, `nix fmt`.
+`nix build .#rirekisho` and `nix fmt`, from the monorepo's root.
 
 ## Git
 
 Commits are SSH-signed via a plugged-in FIDO2 key; signing just needs a touch on the hardware key.
-Creating commits (including signing) in this repo on behalf of the user is fine. Forgejo is the
-source, GitHub a push mirror.
+Creating commits (including signing) in this repo on behalf of the user is fine.
