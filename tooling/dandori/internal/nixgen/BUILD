@@ -8,7 +8,7 @@ go_library(
     ),
     deps = [
         "//dandori:mod",
-        "//dandori/graph",
+        "//dandori/internal/graph",
     ],
 )
 

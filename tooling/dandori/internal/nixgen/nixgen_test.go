@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/scorsi/dandori/graph"
+	"github.com/scorsi/dandori/internal/graph"
 )
 
 func TestGenerate(t *testing.T) {

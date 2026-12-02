@@ -57,4 +57,6 @@ Go: a `go_module` per `go.mod` (`modules_hash` is the hash of its third-party mo
 cd dandori && go test ./...    # in `nix develop .#dandori`, from the root
 ```
 
-Its own BUILD files describe it: `dandori query deps //dandori`.
+Code: `cmd/dandori` (the CLI), `internal/graph` (BUILD files, graph, affected targets),
+`internal/nixgen` (generated Nix), `rules/` (Starlark rules and their Nix builders). Its own
+BUILD files describe it: `dandori query deps //dandori/cmd/dandori`.

@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/scorsi/dandori/graph"
-	"github.com/scorsi/dandori/nixgen"
+	"github.com/scorsi/dandori/internal/graph"
+	"github.com/scorsi/dandori/internal/nixgen"
 )
 
 // test builds test targets (ADR 0005, 0006): the affected ones, those under patterns
