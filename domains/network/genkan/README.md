@@ -24,12 +24,13 @@ the plan in [`docs/milestones.md`](docs/milestones.md), the config reference in 
 
 ## Building
 
-Nix flake: package, `nixosModules.default`, devShell, checks. `nix flake
-check` runs `go vet` and the unit tests, and on Linux builds the validated
-config of [`nix/example.nix`](nix/example.nix), checks that a typo in it
-fails the build, and runs the NixOS VM tests of
+Nix flake: package, `nixosModules.default`, devShell, checks (`genkan-*` in
+the monorepo's root flake, one `nix build .#checks.<system>.<name>` at a time) run
+`go vet` and the unit tests, and on Linux build the validated
+config of [`nix/example.nix`](nix/example.nix), check that a typo in it
+fails the build, and run the NixOS VM tests of
 [`nix/vm-test.nix`](nix/vm-test.nix) and [`nix/vm-test-edge.nix`](nix/vm-test-edge.nix)
-(Linux builder only: Forgejo CI); `nix develop` gives `go` and `gopls`; `nix fmt` formats the
+(Linux builder only); `nix develop .#genkan` gives `go` and `gopls`; `nix fmt` formats the
 Nix files.
 
 ## NixOS module

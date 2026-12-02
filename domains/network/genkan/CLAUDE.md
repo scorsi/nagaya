@@ -26,8 +26,8 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 - Secrets in config are sops file paths, never values.
 - Dependencies: only those listed in ADR 0005; anything else needs an ADR.
 - Nix flake is mandatory: package (`buildGoModule`), NixOS module, devShell,
-  checks. Unit tests run under `nix flake check`; the NixOS VM test runs on
-  Forgejo CI (Linux only).
+  checks (`genkan-*` in the monorepo's root flake, built one at a time from the root). Unit
+  tests run on every system; the NixOS VM test needs a Linux builder.
 
 ## Vocabulary
 

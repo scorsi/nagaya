@@ -51,7 +51,7 @@
 
       # The package's check phase runs `go vet` and `go test` (nix/package.nix). On Linux, the
       # module builds the validated TOML of nix/example.nix, a typo in it fails the build, and the
-      # VM tests of nix/vm-test.nix and nix/vm-test-edge.nix run (need a Linux builder: Forgejo CI).
+      # VM tests of nix/vm-test.nix and nix/vm-test-edge.nix run (need a Linux builder).
       checks = forAllSystems (
         system:
         let
