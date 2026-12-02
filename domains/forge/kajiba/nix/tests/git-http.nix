@@ -123,7 +123,8 @@ pkgs.testers.runNixOSTest {
         assert refs(forge, "/root/again.git") == source
 
     with subtest("git-side outage preserves reads, refuses imports and makes readiness fail"):
-        forge.succeed("systemctl stop kajiba-git.service")
+        # The sockets would otherwise reactivate the service on the server's next Hello (0157).
+        forge.succeed("systemctl stop kajiba-git.service kajiba-git.socket kajiba-git-ssh.socket")
         forge.wait_until_succeeds(f"test $(curl -s -o /dev/null -w '%{{http_code}}' {base}/readyz) = 503")
         forge.succeed(f"systemctl is-active {unit}")
         assert http("/healthz")[0] == 200
