@@ -25,9 +25,12 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 - Only the exit status of `nix build --keep-going` proves success. A failed build can leave a
   stray output directory: check with `nix-store --check-validity <path>` or `nix path-info <path>`,
   never `test -e`.
-- In a sub-flake, `self` is a subdirectory of the whole repository's source: anything that
-  interpolates `${self}` (treefmt checks, some VM tests, hikyaku's builds) rebuilds on every commit
-  anywhere in the repo. New code takes its sources through `lib.fileset`.
+- In a sub-flake, `self` (and another product's input, `"${masu}/…"`) is a subdirectory of the
+  whole repository's source: anything interpolating it rebuilds on every commit anywhere in the
+  repo. Take sources through `lib.fileset` or a path literal (`./fixtures`, copied alone), and
+  another product's files through its `lib` (`masu.lib.proto`); treefmt checks set `projectRoot`.
+- `nu tools/checks-drv.nu <rev|snapshot.json> [<rev>|.]` lists the checks whose drvPath differs
+  between two states (per product, memory-capped): what a change makes rebuild.
 
 ## Workspaces
 
