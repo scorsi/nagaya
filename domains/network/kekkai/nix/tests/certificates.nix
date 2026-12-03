@@ -10,7 +10,7 @@
 # text exists only then, so each node's /etc/kekkai/node.toml is written by the test script:
 # the module's file plus a `[pki]` section; a change of it is a reload as in the deployment.
 # A node never sends a certificate that does not bind its own key (spec §4.2), so that message
-# 1 is forged by forge-init.py. Node keys are the public test vectors of
+# 1 is forged by forge-init (kekkai-testkit, ADR 0035). Node keys are the public test vectors of
 # docs/spec/vectors/keygen.json.
 {
   pkgs,
@@ -129,11 +129,7 @@ let
     systemd.services.kekkai-node.wantedBy = lib.mkForce [ ];
   };
 
-  forge = pkgs.writers.writePython3 "forge-init" {
-    libraries = [ pkgs.python3Packages.noiseprotocol ];
-    # The script's comment lines are long; the rest is checked.
-    flakeIgnore = [ "E501" ];
-  } (builtins.readFile ../../system-tests/certificates/forge-init.py);
+  forge = lib.getExe' pkgs.kekkai-testkit "forge-init";
 in
 pkgs.testers.nixosTest {
   name = "kekkai-certificates";

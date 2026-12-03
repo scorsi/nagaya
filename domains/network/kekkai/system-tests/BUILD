@@ -42,6 +42,7 @@ system_test(
     deps = [
         "//kekkai/kekkai-cli",
         "//kekkai/kekkai-node",
+        "//kekkai/kekkai-testkit",
         "//kekkai/nix/modules",
     ],
 )

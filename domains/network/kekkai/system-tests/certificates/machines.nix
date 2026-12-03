@@ -9,7 +9,7 @@
 # (kekkai-test-pki): a certificate made at build time would age in the store and expire under a
 # later run. So each node's /etc/kekkai/node.toml is written by the script: the module's file
 # (data.nix) plus a `[pki]` section. A node never sends a certificate that does not bind its own
-# key (spec §4.2), so that message 1 is forged by forge-init.py.
+# key (spec §4.2), so that message 1 is forged by forge-init (kekkai-testkit, ADR 0035).
 { pkgs, lib }:
 let
   keys = builtins.fromJSON (builtins.readFile ../keys.json);
@@ -75,12 +75,6 @@ let
     '';
   };
 
-  forge = pkgs.writers.writePython3Bin "forge-init" {
-    libraries = [ pkgs.python3Packages.noiseprotocol ];
-    # The script's comment lines are long; the rest is checked.
-    flakeIgnore = [ "E501" ];
-  } (builtins.readFile ./forge-init.py);
-
   node = name: peers: {
     imports = [ ../../nix/modules/node.nix ];
     # Only the address the test gives, IPv4 only.
@@ -98,7 +92,7 @@ let
       pkgs.curl
       pkgs.tcpdump
       makePki
-      forge
+      pkgs.kekkai-testkit # forge-init
     ];
     # Stands in for the sops-nix secret (0017).
     environment.etc."kekkai/key" = {
