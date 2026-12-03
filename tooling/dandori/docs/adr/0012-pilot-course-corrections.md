@@ -30,3 +30,22 @@ With kekkai's crates built one derivation each (ADR 0011, interim), three points
 - During the migration, a product is verified twice (its checks and its targets); agents use
   `dandori test`.
 - ADR 0011's step 3 compares once kekkai's checks are covered by targets, not wrapped.
+
+## Amendment — 2026-12-03: nixpkgs' protoc plugins, code beside the protos
+
+As built for kekkai (`//kekkai/proto`):
+
+- The Rust code comes from nixpkgs' `protoc-gen-prost` and `protoc-gen-tonic`, run on the
+  library's descriptor set (`protoc --descriptor_set_in`), not from a generator in the Cargo
+  workspace: no generator code at all in the products. The price is that a workspace's prost
+  and tonic follow the plugins of the root flake.lock's nixpkgs (kekkai moved to prost 0.14 and
+  tonic 0.14, its ADR 0029 amendment 2026-12-03).
+- The code lives at `<dir>/dandori-out/<name>/`, beside the protos, not under the root's
+  `dandori-out/`: a crate is built from its Cargo workspace's directory only, so the code must
+  sit inside it. A consumer includes it by a relative path; `dandori test` and `dandori gen`
+  link it there in the working tree (a directory ignoring itself, held by a GC root), so cargo
+  and editors find it too.
+- The root flake's packages, until they come from dandori, make it the same way before cargo
+  builds (kekkai's `nix/packages/rust-bin.nix`).
+- Go is not done: `proto_library` refuses `languages = ["go"]` until a Go consumer of protos is
+  a dandori target.

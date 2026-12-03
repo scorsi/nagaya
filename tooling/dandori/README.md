@@ -13,6 +13,7 @@ dandori query deps|rdeps <label>   # transitive dependencies or dependents
 dandori query owner <file>         # targets listing the file in their srcs
 dandori fmt [--check] [<file>...]  # format BUILD files and every -fmt target's files (all by default)
 dandori test [--all] [//<dir>/... | <label>]...  # build test targets: the affected ones by default
+dandori gen [//<dir>/... | <label>]...             # build generated code and link it into the tree
 ```
 
 ## BUILD files
@@ -58,6 +59,11 @@ generates `dandori-out/cargo/<ws>/Cargo.nix` with crate2nix when a `Cargo.toml` 
 `Cargo.lock` changes: one `buildRustCrate` derivation per crate, features resolved per root
 crate as cargo does. A crate is built from its declared files only; what it reads outside its
 directory (protos, test vectors, a `#[path]` module) comes from `files` targets in its deps.
+
+Protobuf: a `proto_library` is its descriptor set (protoc run once) and a `<name>-rust` target,
+the code of nixpkgs' `protoc-gen-prost` and `protoc-gen-tonic`, laid out at
+`<dir>/dandori-out/<name>/`: a crate depending on it finds it there in its build, and
+`dandori test` and `dandori gen` link it there in the working tree (ignored by git) for cargo.
 
 Nix: a `nix_test` is a file `{ pkgs, lib }: <derivation>` of assertions (module evaluations,
 the crate graph of its Rust deps), its `pkgs` holding the deps' crates under their names.

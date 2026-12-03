@@ -18,6 +18,9 @@ let
   crate = if attrs.crate or null != null then attrs.crate else baseNameOf pkg;
   tools = map (t: pkgs.${t}) (attrs.tools or [ ]);
   files = lib.filter (d: d.dandoriFiles or false) deps;
+  # Generated code (proto.nix), laid out as the repository like `files`; kept apart from them,
+  # whose contents are read at evaluation (clippy.toml) when these are not built yet.
+  generated = lib.filter (d: d ? dandoriGenerated) deps;
   # A clippy lint checks the crate as its target `of` builds it: a test lint, its tests.
   clippy = kind == "rust_clippy_lint";
   tested = kind == "rust_test" || (clippy && attrs.of == "rust_test");
@@ -37,15 +40,22 @@ let
   inherited = lib.foldl' (acc: d: acc // (d.dandoriCrates or { })) { } deps;
   own =
     inherited.${crate} or {
+      sources = [ ];
       trees = [ ];
       tools = [ ];
     };
   crates = inherited // {
-    ${crate} = {
-      member = lib.removePrefix "${cargo.dir}/" pkg;
-      trees = lib.unique (own.trees ++ lib.optional (srcs != null) srcs ++ map (f: f.outPath) files);
-      tools = lib.unique (own.tools ++ tools);
-    };
+    ${crate} =
+      let
+        # Declared files, read at evaluation (Cargo.toml); trees adds the generated code.
+        sources = lib.unique (own.sources ++ lib.optional (srcs != null) srcs ++ map (f: f.outPath) files);
+      in
+      {
+        member = lib.removePrefix "${cargo.dir}/" pkg;
+        inherit sources;
+        trees = lib.unique (own.trees ++ sources ++ map (g: g.outPath) generated);
+        tools = lib.unique (own.tools ++ tools);
+      };
   };
 
   tree =
@@ -95,7 +105,7 @@ let
   untested =
     let
       manifests = lib.filter builtins.pathExists (
-        map (t: "${t}/${pkg}/Cargo.toml") crates.${crate}.trees
+        map (t: "${t}/${pkg}/Cargo.toml") crates.${crate}.sources
       );
       bins =
         if manifests == [ ] then

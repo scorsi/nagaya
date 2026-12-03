@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	graph "github.com/scorsi/dandori/dandori-graph"
 )
 
 // fakeNix puts nix-eval-jobs and nix scripts first in PATH: the evaluation reports one target
@@ -115,5 +117,34 @@ func TestTestSelection(t *testing.T) {
 	write(t, root, map[string]string{"p/BUILD": `target(name="x_test",kind="go_test")`})
 	if out, err := dandori(t, root, "test", "--all"); err == nil || out != "p/BUILD\n" {
 		t.Fatalf("test with an unformatted BUILD file = %q, %v", out, err)
+	}
+}
+
+func TestLink(t *testing.T) {
+	root, store := t.TempDir(), t.TempDir()
+	// A built _gen output, laid out as the repository, behind its GC root.
+	code := filepath.Join(store, "p", "dandori-out", "g")
+	if err := os.MkdirAll(code, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	write(t, code, map[string]string{"x.rs": "// x"})
+	roots := filepath.Join(root, "dandori-out", "roots")
+	if err := os.MkdirAll(roots, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(store, filepath.Join(roots, "p-g")); err != nil {
+		t.Fatal(err)
+	}
+	target := &graph.Target{Label: "//p:g", Pkg: "p"}
+	for range 2 { // relinking replaces the link
+		if err := link(root, target); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if b, err := os.ReadFile(filepath.Join(root, "p/dandori-out/g/x.rs")); err != nil || string(b) != "// x" {
+		t.Fatalf("linked code: %q, %v", b, err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(root, "p/dandori-out/.gitignore")); string(b) != "*\n" {
+		t.Fatalf(".gitignore: %q", b)
 	}
 }

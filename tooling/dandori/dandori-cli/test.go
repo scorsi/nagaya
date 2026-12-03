@@ -23,8 +23,10 @@ import (
 )
 
 // test builds test and lint targets (ADR 0005, 0006): the affected ones, those under patterns
-// (//<dir>/... or labels), or --all. A test target's output is the proof it passed.
-func test(root, here string, files, args []string, out io.Writer) error {
+// (//<dir>/... or labels), or --all. A test target's output is the proof it passed. Generated
+// code (`_gen` targets) is built with them and linked into the working tree; with gen, only it,
+// every such target by default (dandori gen).
+func test(root, here string, files, args []string, out io.Writer, gen bool) error {
 	fs := flag.NewFlagSet("test", flag.ContinueOnError)
 	fs.SetOutput(out)
 	all := fs.Bool("all", false, "every test target")
@@ -43,7 +45,7 @@ func test(root, here string, files, args []string, out io.Writer) error {
 	}
 	var labels []string
 	switch {
-	case *all:
+	case *all || gen && fs.NArg() == 0:
 		labels = slices.Collect(maps.Keys(g.Targets))
 	case fs.NArg() > 0:
 		if labels, err = match(g, here, fs.Args()); err != nil {
@@ -54,7 +56,10 @@ func test(root, here string, files, args []string, out io.Writer) error {
 			return err
 		}
 	}
-	labels = slices.DeleteFunc(labels, func(l string) bool { return !checked(g.Targets[l].Kind) })
+	labels = slices.DeleteFunc(labels, func(l string) bool {
+		k := g.Targets[l].Kind
+		return !checked(k) || gen && !generated(k)
+	})
 	slices.Sort(labels)
 	if len(labels) == 0 {
 		fmt.Fprintln(out, "no test target to run")
@@ -83,6 +88,16 @@ func test(root, here string, files, args []string, out io.Writer) error {
 			log = "not evaluated"
 		case j.Error != "":
 			log = j.Error
+		case generated(g.Targets[l].Kind):
+			// Always realised: its GC root keeps the linked code, substituted if need be.
+			if status, log = realise(root, l, j.DrvPath, *timeout, *memory); status == "built" {
+				if j.cached() {
+					status = "cached"
+				}
+				if err := link(root, g.Targets[l]); err != nil {
+					status, log = "failed", err.Error()
+				}
+			}
 		case j.cached():
 			status = "cached"
 		default:
@@ -103,9 +118,37 @@ func test(root, here string, files, args []string, out io.Writer) error {
 }
 
 // checked tells the kinds `dandori test` builds: tests and lints, whose output is the proof
-// they passed.
+// they passed, and generated code, linked into the working tree.
 func checked(kind string) bool {
-	return strings.HasSuffix(kind, "_test") || strings.HasSuffix(kind, "_lint")
+	return strings.HasSuffix(kind, "_test") || strings.HasSuffix(kind, "_lint") || generated(kind)
+}
+
+// generated tells the kinds of generated code (rules/proto.bzl): their output is laid out as
+// the repository at <pkg>/dandori-out/<name>.
+func generated(kind string) bool {
+	return strings.HasSuffix(kind, "_gen")
+}
+
+// link points <pkg>/dandori-out/<name> in the working tree at t's built code, under its GC
+// root; the directory ignores itself, as the root's dandori-out does.
+func link(root string, t *graph.Target) error {
+	name := t.Label[strings.LastIndex(t.Label, ":")+1:]
+	out, err := filepath.EvalSymlinks(filepath.Join(root, nixgen.Dir, "roots", rootName(t.Label)))
+	if err != nil {
+		return err
+	}
+	dir := filepath.Join(root, t.Pkg, nixgen.Dir)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, ".gitignore"), []byte("*\n"), 0o644); err != nil {
+		return err
+	}
+	dst := filepath.Join(dir, name)
+	if err := os.RemoveAll(dst); err != nil {
+		return err
+	}
+	return os.Symlink(filepath.Join(out, t.Pkg, nixgen.Dir, name), dst)
 }
 
 // match expands //<dir>/... and labels, possibly relative to here, into targets.
