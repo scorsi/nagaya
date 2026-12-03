@@ -1,6 +1,6 @@
 # ADR 0011 — Pilot measurements
 
-Status: In progress — step 1 measured 2026-12-03, step 3 to come
+Status: In progress — step 1 measured 2026-12-03, step 3 partly (crate tests only)
 
 ## Context
 
@@ -56,4 +56,22 @@ Reading:
 
 ## Step 3: after the pilot
 
-To be measured with the same scenarios, through `dandori test`.
+To be measured with the same scenarios, through `dandori test`, once kekkai's system tests and
+other checks are dandori targets.
+
+### Interim, 2026-12-03: crate tests only
+
+kekkai's crates are `rust_*` targets (`b1a465cb`), their tests the only test targets: not yet
+comparable with step 1, whose 16 checks include NixOS VM tests, clippy and treefmt. Same
+laptop, outputs in the store, `dandori test` without arguments (affected against `main`), each
+edit uncommitted:
+
+| Edit | dandori | Step 1 (16 checks) |
+|---|---|---|
+| none | 34 ms, nothing to run | 2.4 s, or 92 s on a new commit |
+| a line in `kekkai/README.md` | 36 ms, nothing affected | 94 s |
+| a comment in `kekkai-lighthouse/src/main.rs` | 12 s, `kekkai-lighthouse_test` alone | 913 s |
+
+The crate graph is crate2nix's, features resolved per root crate: `kekkai-relay` and
+`kekkai-lighthouse` share one `kekkai-io` derivation without `tun`, `kekkai-node` has its own with
+it, as `relay-has-no-tunnel` requires.
