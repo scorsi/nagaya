@@ -4,6 +4,10 @@ local json = require("dandori.json")
 
 local M = {}
 
+-- The lighthouse's and the relay's control sockets.
+M.LIGHTHOUSE_SOCKET = "/run/kekkai-lighthouse/control.sock"
+M.RELAY_SOCKET = "/run/kekkai-relay/control.sock"
+
 ---@class Key
 ---@field private string
 ---@field public string
@@ -62,6 +66,28 @@ function M.peers_with_key(status, key)
     end
   end
   return found
+end
+
+---The one peer of a machine's status with this key; fails the test unless there is exactly one.
+---@param m Machine
+---@param key string
+---@return table peer
+---@return string text the whole status, for failure messages
+function M.peer(m, key)
+  local status, text = M.status(m)
+  local found = M.peers_with_key(status, key)
+  if #found ~= 1 then
+    error(string.format("%s lists %d peers with key %s:\n%s", m:name(), #found, key, text), 2)
+  end
+  return found[1], text
+end
+
+---A shell check on the node's status of peer `key`, for wait_until_succeeds: jq -e over it.
+---@param key string
+---@param condition string a jq expression on the peer
+---@return string
+function M.jq_peer(key, condition)
+  return string.format([[kekkai status --json | jq -e '.peers[] | select(.public_key == "%s") | %s']], key, condition)
 end
 
 return M

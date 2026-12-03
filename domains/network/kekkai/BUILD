@@ -21,5 +21,5 @@ sh_test(
 files(
     name = "version",
     srcs = ["VERSION"],
-    visibility = ["//kekkai/system-tests"],
+    visibility = ["//kekkai/system-tests/..."],
 )
