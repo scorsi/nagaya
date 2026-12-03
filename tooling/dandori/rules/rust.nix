@@ -55,11 +55,34 @@ let
       name: _: _:
       throw "${name}: a workspace member without a dandori target (add its BUILD file)"
     ) graph.workspaceMembers
-    // lib.mapAttrs (name: c: old: {
-      src = "${tree name c}/${cargo.dir}";
-      workspace_member = c.member;
-      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ c.tools;
-    }) crates;
+    // lib.mapAttrs (
+      name: c: old:
+      {
+        src = "${tree name c}/${cargo.dir}";
+        workspace_member = c.member;
+        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ c.tools;
+      }
+      # cargo never runs a `test = false` binary as a test (fuzz targets would fuzz forever);
+      # crate2nix does not know the flag.
+      // lib.optionalAttrs (kind == "rust_test" && name == crate) {
+        crateBin = lib.filter (b: !lib.elem b.name untested) (old.crateBin or [ ]);
+      }
+    ) crates;
+
+  # The tested crate's binaries declared `test = false`, read from its Cargo.toml among its
+  # declared files (already in the store: no import from derivation).
+  untested =
+    let
+      manifests = lib.filter builtins.pathExists (
+        map (t: "${t}/${pkg}/Cargo.toml") crates.${crate}.trees
+      );
+      bins =
+        if manifests == [ ] then
+          [ ]
+        else
+          (builtins.fromTOML (builtins.readFile (lib.head manifests))).bin or [ ];
+    in
+    map (b: b.name) (lib.filter (b: !(b.test or true)) bins);
 
   build = graph.workspaceMembers.${crate}.build;
 in
