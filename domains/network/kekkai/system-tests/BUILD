@@ -13,3 +13,16 @@ system_test(
         "//kekkai/nix/modules",
     ],
 )
+
+system_test(
+    name = "node-version",
+    srcs = glob(["node-version/*"]),
+    machines = "node-version/machines.nix",
+    script = "node-version/test.lua",
+    deps = [
+        "//kekkai:version",
+        "//kekkai/kekkai-cli",
+        "//kekkai/kekkai-node",
+        "//kekkai/nix/modules",
+    ],
+)
