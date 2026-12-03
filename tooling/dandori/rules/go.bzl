@@ -4,9 +4,11 @@ Every Go target depends on its module's go_module, which brings go.mod, go.sum a
 third-party modules.
 """
 
+load("//dandori/rules:fmt.bzl", "fmt")
 load("//dandori/rules:primitive.bzl", "glob", "target")
 
 def _go(kind, name, srcs, deps, visibility, attrs = {}):
+    fmt(name, srcs, deps, visibility)
     target(
         name = name,
         kind = kind,

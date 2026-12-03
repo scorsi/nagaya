@@ -7,11 +7,15 @@ module>; }`; its pkgs has the deps' Rust binaries under their crate names, as th
 modules expect them (`mkPackageOption pkgs "kekkai-node"`).
 """
 
+load("//dandori/rules:fmt.bzl", "fmt")
 load("//dandori/rules:lua.bzl", "lua_lint")
 load("//dandori/rules:primitive.bzl", "target")
 
 def system_test(name, srcs, script, machines, deps = [], visibility = None):
-    """Also makes `<name>-lint`, LuaLS over its Lua files: a typo fails before any machine boots."""
+    """Also makes `<name>-lint`, LuaLS over its Lua files: a typo fails before any machine boots;
+    and `<name>-fmt` (fmt.bzl).
+    """
+    fmt(name, srcs, deps, visibility)
     lua_lint(
         name = name + "-lint",
         srcs = [s for s in srcs if s.endswith(".lua")],
