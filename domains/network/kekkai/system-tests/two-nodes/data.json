@@ -1,0 +1,18 @@
+{
+  "comment": "Keys: docs/spec/vectors/keygen.json (rfc7748 alice, rfc7748 bob, kekkai 1). number: each machine's place on the test network (192.168.1.N, machines sorted by name) and in the overlay.",
+  "keys": {
+    "a": {
+      "private": "dwdtCnMYpX08FsFyUbJmRd9ML4frwJkqsXf7pR25LCo=",
+      "public": "hSDwCYkwp1R0i33ctD73Wg2/Og0mOBr066SpjqqbTmo="
+    },
+    "b": {
+      "private": "XasIfmJKikt54X+Lg4AO5m87sSkmGLb9HC+LJ/+I4Os=",
+      "public": "3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08="
+    },
+    "stranger": {
+      "private": "GNU2HJn9qnZ6rF4bfEuou+wunl8+u9RnTOa+9d/S1Vs=",
+      "public": "ta5DN5JdcLfn//qzn1vkBX+LgBEF698PsB10l9cpxxo="
+    }
+  },
+  "number": { "a": 1, "b": 2, "stranger": 3 }
+}
