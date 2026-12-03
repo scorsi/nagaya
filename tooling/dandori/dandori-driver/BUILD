@@ -1,4 +1,6 @@
+load("//dandori/rules:files.bzl", "files")
 load("//dandori/rules:go.bzl", "go_binary", "go_test")
+load("//dandori/rules:lua.bzl", "lua_lint")
 
 # The system test driver (ADR 0007): Go primitives (dandori.core, described for LuaLS by
 # lua/dandori/core.lua) and the dandori Lua module over them.
@@ -17,4 +19,16 @@ go_test(
     name = "dandori-driver_test",
     srcs = glob(["*.go"]) + ["lua/dandori.lua"],
     deps = ["//dandori:mod"],
+)
+
+# The dandori Lua module and the description of its Go primitives, for every Lua lint.
+files(
+    name = "lua",
+    srcs = glob(["lua/**/*.lua"]),
+    visibility = ["public"],
+)
+
+lua_lint(
+    name = "lua_lint",
+    srcs = [],
 )

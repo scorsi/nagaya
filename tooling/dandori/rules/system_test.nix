@@ -35,6 +35,9 @@ let
     );
   testPkgs = pkgs.extend overlay;
 
+  # Its lint, built first: a typo fails before any machine boots.
+  lints = lib.filter (d: lib.hasSuffix "-lint" (d.name or "")) deps;
+
   dir = "${srcs}/${pkg}";
   test = testPkgs.testers.runNixOSTest {
     name = drvName;
@@ -57,6 +60,7 @@ in
 pkgs.runCommand drvName
   {
     requiredSystemFeatures = [ "uid-range" ];
+    inherit lints;
     nativeBuildInputs = [
       driver
       pkgs.systemd

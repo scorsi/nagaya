@@ -22,7 +22,7 @@ import (
 	rust "github.com/scorsi/dandori/dandori-rust"
 )
 
-// test builds test targets (ADR 0005, 0006): the affected ones, those under patterns
+// test builds test and lint targets (ADR 0005, 0006): the affected ones, those under patterns
 // (//<dir>/... or labels), or --all. A test target's output is the proof it passed.
 func test(root, here string, files, args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("test", flag.ContinueOnError)
@@ -54,7 +54,7 @@ func test(root, here string, files, args []string, out io.Writer) error {
 			return err
 		}
 	}
-	labels = slices.DeleteFunc(labels, func(l string) bool { return !strings.HasSuffix(g.Targets[l].Kind, "_test") })
+	labels = slices.DeleteFunc(labels, func(l string) bool { return !checked(g.Targets[l].Kind) })
 	slices.Sort(labels)
 	if len(labels) == 0 {
 		fmt.Fprintln(out, "no test target to run")
@@ -100,6 +100,12 @@ func test(root, here string, files, args []string, out io.Writer) error {
 		return fmt.Errorf("%d of %d test targets failed", failed, len(labels))
 	}
 	return nil
+}
+
+// checked tells the kinds `dandori test` builds: tests and lints, whose output is the proof
+// they passed.
+func checked(kind string) bool {
+	return strings.HasSuffix(kind, "_test") || strings.HasSuffix(kind, "_lint")
 }
 
 // match expands //<dir>/... and labels, possibly relative to here, into targets.

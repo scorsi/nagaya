@@ -20,6 +20,7 @@ func fakeNix(t *testing.T) string {
 {"attr":"//p:bad_test","error":"error: boom"}
 {"attr":"//p:fail_test","drvPath":"/nix/store/fail.drv","cacheStatus":"notBuilt"}
 {"attr":"//p:slow_test","drvPath":"/nix/store/slow.drv","cacheStatus":"notBuilt"}
+{"attr":"//p:style","drvPath":"/nix/store/style.drv","cacheStatus":"notBuilt"}
 EOF`,
 		"nix": `echo "$@" >> "$(dirname "$0")/nix.log"
 case "$*" in
@@ -45,6 +46,7 @@ func testRepo(t *testing.T) string {
 	for _, name := range []string{"ok", "cached", "bad", "fail", "slow"} {
 		build.WriteString("target(\n    name = \"" + name + "_test\",\n    kind = \"go_test\",\n)\n\n")
 	}
+	build.WriteString("target(\n    name = \"style\",\n    kind = \"lua_lint\",\n)\n\n")
 	files["p/BUILD"] += "\n" + strings.TrimSuffix(build.String(), "\n")
 	return gitRepo(t, files)
 }
@@ -62,7 +64,7 @@ func TestTest(t *testing.T) {
 	}
 	write(t, roots, map[string]string{"notes": ""})
 	out, err := dandori(t, root, "test", "--timeout", "1s", "//p/...")
-	if err == nil || err.Error() != "3 of 5 test targets failed" {
+	if err == nil || err.Error() != "3 of 6 test targets failed" {
 		t.Fatalf("err = %v", err)
 	}
 	for _, want := range []string{
@@ -71,6 +73,7 @@ func TestTest(t *testing.T) {
 		"failed   //p:fail_test\n    building fail\n    error: tests failed\n",
 		"built    //p:ok_test\n",
 		"timeout  //p:slow_test\n    killed after 1s\n",
+		"built    //p:style\n", // lints run too
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("report lacks %q:\n%s", want, out)
