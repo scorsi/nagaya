@@ -7,6 +7,8 @@ go_binary(
         ["*.go"],
         exclude = ["*_test.go"],
     ) + ["driver.lua"],
+    # Every system_test depends on it.
+    visibility = ["public"],
     deps = ["//dandori:mod"],
 )
 

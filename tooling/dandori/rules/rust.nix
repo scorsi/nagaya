@@ -97,4 +97,5 @@ in
 .${kind} or (throw "rules/rust.nix: unknown kind ${kind}")
 // {
   dandoriCrates = crates;
+  dandoriCrate = crate;
 }

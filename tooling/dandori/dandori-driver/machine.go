@@ -36,6 +36,12 @@ type nspawn struct {
 // nspawnHost sets up what systemd-nspawn needs in the build sandbox, where the driver is root
 // in a user namespace (the uid-range system feature), as nixpkgs' driver does.
 func nspawnHost() error {
+	// The sandbox may lack the mount points themselves.
+	for _, d := range []string{"/run", "/sys/fs/cgroup"} {
+		if err := os.MkdirAll(d, 0o755); err != nil {
+			return err
+		}
+	}
 	steps := [][]string{}
 	if syscall.Access("/run", 2) != nil {
 		steps = append(steps, []string{"mount", "-t", "tmpfs", "none", "/run"})
