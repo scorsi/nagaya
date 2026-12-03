@@ -10,7 +10,7 @@ kekkai-control = { path = "../kekkai-control" }
 kekkai-core = { path = "../kekkai-core" }
 hyper-util = { version = "0.1", features = ["tokio"] }
 prost.workspace = true
-prost-reflect = { version = "0.14", features = ["serde"] }
+prost-reflect = { version = "0.16", features = ["serde"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt", "net", "time"] }
 tonic.workspace = true

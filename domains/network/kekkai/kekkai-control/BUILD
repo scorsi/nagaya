@@ -1,12 +1,8 @@
 load("//dandori/rules:rust.bzl", "rust_library")
 
-# build.rs compiles ../proto with protoc.
+# The control API's generated code (0015), from //kekkai/proto's proto library.
 rust_library(
     name = "kekkai-control",
-    srcs = [
-        "Cargo.toml",
-        "build.rs",
-    ] + glob(["src/**/*.rs"]),
-    tools = ["protobuf"],
-    deps = ["//kekkai/proto"],
+    srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
+    deps = ["//kekkai/proto:proto-rust"],
 )

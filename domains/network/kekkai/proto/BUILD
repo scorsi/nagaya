@@ -1,15 +1,8 @@
-load("//dandori/rules:files.bzl", "files")
-load("//dandori/rules:sh.bzl", "sh_test")
+load("//dandori/rules:proto.bzl", "proto_library")
 
-files(
+# The control API (0015), linted by buf (:proto-lint); kekkai-control includes :proto-rust,
+# never committed (0023).
+proto_library(
     name = "proto",
     srcs = glob(["**/*.proto"]),
-)
-
-sh_test(
-    name = "buf-lint",
-    srcs = ["buf.yaml"],
-    command = "cd kekkai/proto && buf lint",
-    tools = ["buf"],
-    deps = [":proto"],
 )

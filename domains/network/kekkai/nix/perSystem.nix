@@ -60,7 +60,6 @@
           protobuf
           nushell
         ];
-        PROTOC = "${pkgs.protobuf}/bin/protoc";
       };
 
       # Checked by dandori's -fmt targets, not by a flake check.
