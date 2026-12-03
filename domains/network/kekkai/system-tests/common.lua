@@ -90,4 +90,15 @@ function M.jq_peer(key, condition)
   return string.format([[kekkai status --json | jq -e '.peers[] | select(.public_key == "%s") | %s']], key, condition)
 end
 
+---A unit's journal passes nisshi's log schema v1 and its exposition masu's convention (ADR 0019).
+---The machine has both validators (the test's deps //nisshi/nisshi and //masu/masu). An empty
+---journal passes: the caller first checks the events it expects are there.
+---@param m Machine
+---@param unit string the systemd unit, such as "kekkai-node"
+---@param metrics string the exposition's URL
+function M.validate(m, unit, metrics)
+  m:succeed("journalctl _SYSTEMD_UNIT=" .. unit .. ".service -o cat | nisshi validate --logs")
+  m:succeed("masu validate --metrics " .. metrics)
+end
+
 return M

@@ -130,12 +130,13 @@ local stranger_status
 stranger_status, text = common.status(routera)
 check(stranger_status.relays[1].state ~= "SESSION_STATE_CONNECTED", "the stranger has no relay session", text)
 
-dandori.log("events and metrics of the relayed path; the relay's journal holds no address")
+dandori.log("events and metrics of the relayed path pass the validators; the relay's journal holds no address")
 for _, case in ipairs({ { a, "b" }, { b, "a" } }) do
   local m, other = case[1], case[2]
   m:succeed(JOURNAL:format("kekkai-node")
     .. string.format([[ | grep -F '"event":"path-change","peer":"%s"' | grep -F '"to":"relayed"']], other))
   m:succeed(JOURNAL:format("kekkai-node") .. " | grep -F relay-session-change")
+  common.validate(m, "kekkai-node", "http://127.0.0.1:9480/metrics")
   text = m:succeed("curl -sf http://127.0.0.1:9480/metrics")
   check(text:find(string.format('kekkai_peer_path{peer="%s",via="relayed"} 1', other), 1, true),
     "relayed path metric", text)
@@ -143,6 +144,7 @@ end
 lighthouse:succeed(JOURNAL:format("kekkai-relay") .. [[ | grep -F '"event":"ready"']])
 -- Aggregate counters only (ADR 0014, 0031): no address in its journal.
 lighthouse:fail(JOURNAL:format("kekkai-relay") .. [[ | grep -E '10\.[12]\.0|192\.0\.2\.[12]:']])
+common.validate(lighthouse, "kekkai-relay", "http://127.0.0.1:9482/metrics")
 text = lighthouse:succeed("curl -sf http://127.0.0.1:9482/metrics")
 check(text:find("kekkai_relay_sessions 2", 1, true), "two relay sessions", text)
 check(not text:find("peer=", 1, true), "no peer label", text)

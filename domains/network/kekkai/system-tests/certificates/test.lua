@@ -195,3 +195,8 @@ c:fail("ping -c 3 -W 1 " .. overlay4.a)
 c:succeed("timeout 60 ping -i 1 " .. overlay4.a .. " >/dev/null 2>&1 &")
 wait_drop("revoked", revoked_before)
 check(pid(a) == pid_before, "a reloaded, not restarted")
+
+dandori.log("logs pass nisshi's schema v1, metrics pass masu's convention")
+for _, m in ipairs({ a, c }) do
+  common.validate(m, "kekkai-node", METRICS)
+end

@@ -70,7 +70,7 @@ check(trim(replies) == "", "no reply to the stranger", replies)
 status, text = common.status(routera)
 check(status.lighthouses[1].state ~= "SESSION_STATE_CONNECTED", "the stranger has no lighthouse session", text)
 
-dandori.log("events, and the lighthouse's journal and exposition hold no node")
+dandori.log("events; logs and metrics pass the validators; the lighthouse's hold no node")
 for _, case in ipairs({ { a, "b" }, { b, "a" } }) do
   case[1]:wait_until_succeeds(JOURNAL:format("kekkai-node")
     .. string.format([[ | grep -F '"event":"handshake-completed","peer":"%s"']], case[2]))
@@ -78,6 +78,10 @@ end
 lighthouse:succeed(JOURNAL:format("kekkai-lighthouse") .. [[ | grep -F '"event":"ready"']])
 -- Aggregate counters only (ADR 0012): no node name, no address in its journal.
 lighthouse:fail(JOURNAL:format("kekkai-lighthouse") .. [[ | grep -E '10\.[12]\.0|192\.0\.2\.[12]:']])
+for _, m in ipairs({ a, b }) do
+  common.validate(m, "kekkai-node", "http://127.0.0.1:9480/metrics")
+end
+common.validate(lighthouse, "kekkai-lighthouse", "http://127.0.0.1:9481/metrics")
 text = lighthouse:succeed("curl -sf http://127.0.0.1:9481/metrics")
 check(text:find("kekkai_lighthouse_registrations 2", 1, true), "two registrations", text)
 check(not text:find("peer=", 1, true), "no peer label", text)

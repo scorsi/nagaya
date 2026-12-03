@@ -1,7 +1,7 @@
 load("//dandori/rules:files.bzl", "files")
 
 # kekkai's NixOS tests on dandori (dandori ADR 0007), one directory each with its BUILD file;
-# here, what they share. The tests not ported yet are still root flake checks (nix/tests/).
+# here, what they share.
 files(
     name = "common",
     srcs = [

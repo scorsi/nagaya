@@ -103,6 +103,15 @@ rec {
     };
   };
 
+  # The log and metric validators (0019), for the tests checking journals and expositions; they
+  # depend on //nisshi/nisshi and //masu/masu.
+  validators = {
+    environment.systemPackages = [
+      pkgs.nisshi
+      pkgs.masu
+    ];
+  };
+
   # The relay service, beside the lighthouse on its public machine (0005: roles, not hosts).
   relay = {
     imports = [ ../nix/modules/relay.nix ];

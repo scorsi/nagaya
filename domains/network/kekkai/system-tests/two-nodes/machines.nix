@@ -1,7 +1,7 @@
 # v0.2 acceptance (docs/milestones.md), as a dandori system test (dandori ADR 0007): two nodes on
 # one network ping each other over the overlay, a third with an unlisted key gets only silence.
-# Ported from nix/tests/two-nodes.nix, whose log and metric validation (nisshi, masu) stays there
-# until their validators are dandori targets. The keys (../keys.json) and the addresses
+# Ported from nix/tests/two-nodes.nix, logs and metrics included
+# (nisshi's and masu's validators, 0019). The keys (../keys.json) and the addresses
 # (data.json) are read by the script too.
 { pkgs, lib }:
 let
@@ -25,6 +25,9 @@ let
     environment.systemPackages = [
       pkgs.tcpdump
       pkgs.curl
+      # The log and metric validators (0019).
+      pkgs.nisshi
+      pkgs.masu
     ];
     # Stands in for the sops-nix secret: owned by the service user, mode 0400 (0017).
     environment.etc."kekkai/key" = {

@@ -17,5 +17,7 @@ system_test(
         "//kekkai/kekkai-testkit",
         "//kekkai/nix/modules",
         "//kekkai/system-tests:common",
+        "//masu/masu",
+        "//nisshi/nisshi",
     ],
 )

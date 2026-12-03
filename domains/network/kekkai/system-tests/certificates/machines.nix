@@ -2,8 +2,8 @@
 # nix/tests/certificates.nix: C, listed in no configuration, initiates to A and pings it on the
 # strength of its certificate; an expired certificate, one from another CA, one binding another
 # key and a revoked one are refused without a reply; adding C to A's deny list and reloading
-# cuts C at once. The log and metric validation (nisshi, masu) stays in the VM test until their
-# validators are dandori targets.
+# cuts C at once. Logs and metrics pass nisshi's and masu's
+# validators (0019).
 #
 # The CA and the certificates are made when the test runs, on a, by the kekkai CLI
 # (kekkai-test-pki): a certificate made at build time would age in the store and expire under a
@@ -93,6 +93,9 @@ let
       pkgs.tcpdump
       makePki
       pkgs.kekkai-testkit # forge-init
+      # The log and metric validators (0019).
+      pkgs.nisshi
+      pkgs.masu
     ];
     # Stands in for the sops-nix secret (0017).
     environment.etc."kekkai/key" = {

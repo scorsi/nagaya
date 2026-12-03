@@ -84,3 +84,25 @@ check(replies:match("^%s*$"), "no reply", replies)
 status, out = common.status(stranger)
 local peer = status.peers[1]
 check(peer.path == "PATH_NONE" and peer.last_handshake == nil, "stranger has no path", out)
+
+dandori.log("logs pass nisshi's schema v1, metrics pass masu's convention")
+local metrics = "http://127.0.0.1:9480/metrics"
+for _, case in ipairs({ { a, "b" }, { b, "a" } }) do
+  -- Empty input passes the validator: the expected event must exist.
+  case[1]:wait_until_succeeds(string.format(
+    [[journalctl _SYSTEMD_UNIT=kekkai-node.service -o cat | grep -F '"event":"handshake-completed","peer":"%s"']],
+    case[2]))
+end
+for _, m in ipairs({ a, b, stranger }) do
+  common.validate(m, "kekkai-node", metrics)
+end
+for _, case in ipairs({ { a, "b" }, { b, "a" } }) do
+  local text = case[1]:succeed("curl -sf " .. metrics)
+  local ok = text:match('kekkai_handshakes_total{peer="' .. case[2] .. '",result="ok"} (%d+)')
+  check(ok and tonumber(ok) >= 1, "handshakes ok with " .. case[2], text)
+  check(text:find(string.format('kekkai_peer_path{peer="%s",via="direct"} 1', case[2]), 1, true),
+    "direct path metric", text)
+end
+-- b dropped the stranger's message 1.
+out = b:succeed("curl -sf " .. metrics)
+check(out:find("kekkai_dropped_packets_total{", 1, true), "b's dropped packets", out)
