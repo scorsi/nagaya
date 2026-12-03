@@ -6,8 +6,24 @@ crates come from Cargo.lock, never from BUILD files. Data a crate reads outside 
 """
 
 load("//dandori/rules:primitive.bzl", "target")
+load("//dandori/rules:sh.bzl", "sh_test")
+
+# rustfmt's style edition: treefmt-nix's default, which the products' treefmt used.
+_FMT_EDITION = "2024"
 
 def _rust(kind, name, srcs, deps, visibility, tools, crate):
+    """Also makes `<name>-fmt`, rustfmt --check over the target's Rust files."""
+    rs = [s for s in srcs if s.endswith(".rs")]
+    if rs:
+        sh_test(
+            name = name + "-fmt",
+            srcs = rs,
+            # Only `files` deps reach the tree: a #[path] module outside the crate resolves.
+            deps = deps,
+            command = "find . -name '*.rs' -print0 | xargs -0 rustfmt --check --edition " + _FMT_EDITION,
+            tools = ["rustfmt"],
+            visibility = visibility,
+        )
     target(
         name = name,
         kind = kind,
