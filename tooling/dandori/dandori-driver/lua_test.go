@@ -56,9 +56,10 @@ func TestScript(t *testing.T) {
 	dir := t.TempDir()
 	a, b := &fake{units: []string{"activating", "activating", "active"}}, &fake{units: []string{"active"}}
 	log, err := script(t, `
-local a, b = machine("a"), machine("b")
-start_all()
-log(a:succeed("echo hello"))
+local dandori = require("dandori")
+local a, b = dandori.machine("a"), dandori.machine("b")
+dandori.start_all()
+dandori.log(a:succeed("echo hello"))
 a:fail("exit 3")
 local status, out = a:execute("echo oops; exit 2")
 assert(status == 2 and out == "oops\n", "execute: " .. status .. " " .. out)
@@ -80,7 +81,7 @@ func TestRequire(t *testing.T) {
 	pause = func(time.Duration) {}
 	dir := t.TempDir()
 	os.WriteFile(filepath.Join(dir, "common.lua"), []byte("return { greet = function(m) return m:succeed('echo hi from ' .. m:name()) end }"), 0o644)
-	os.WriteFile(filepath.Join(dir, "test.lua"), []byte("log(require('common').greet(machine('a')))"), 0o644)
+	os.WriteFile(filepath.Join(dir, "test.lua"), []byte("local dandori = require('dandori')\ndandori.log(require('common').greet(dandori.machine('a')))"), 0o644)
 	var log bytes.Buffer
 	if err := run(filepath.Join(dir, "test.lua"), map[string]Machine{"a": &fake{}}, &log); err != nil || log.String() != "hi from a\n\n" {
 		t.Fatalf("log %q, %v", log.String(), err)
@@ -93,16 +94,16 @@ func TestScriptErrors(t *testing.T) {
 		units     []string
 		want      []string
 	}{
-		{"succeed fails", "\nmachine('a'):succeed('echo boom; exit 4')", nil, []string{"test.lua:2:", "a: echo boom; exit 4 failed (status 4):", "boom"}},
-		{"fail succeeds", "machine('a'):fail('true')", nil, []string{"succeeded, expected a failure"}},
-		{"timeout", "machine('a'):wait_until_succeeds('false', { timeout = 0.01 })", nil, []string{"did not succeed within 0.01s"}},
-		{"unit failed", "machine('a'):wait_for_unit('kekkai-node')", []string{"activating", "failed"}, []string{"unit kekkai-node failed", "Result: exit-code"}},
-		{"unit never active", "machine('a'):wait_for_unit('x', { timeout = 0.01 })", []string{"inactive"}, []string{`unit x not active within 0.01s (state "inactive")`}},
-		{"unknown machine", "machine('c')", nil, []string{`no machine "c" (machines: a, b)`}},
-		{"lua error", "local x = nil + 1", nil, []string{"test.lua:1:", "cannot perform add operation"}},
+		{"succeed fails", "\ndandori.machine('a'):succeed('echo boom; exit 4')", nil, []string{"test.lua:3:", "a: echo boom; exit 4 failed (status 4):", "boom"}},
+		{"fail succeeds", "dandori.machine('a'):fail('true')", nil, []string{"succeeded, expected a failure"}},
+		{"timeout", "dandori.machine('a'):wait_until_succeeds('false', { timeout = 0.01 })", nil, []string{"did not succeed within 0.01s"}},
+		{"unit failed", "dandori.machine('a'):wait_for_unit('kekkai-node')", []string{"activating", "failed"}, []string{"unit kekkai-node failed", "Result: exit-code"}},
+		{"unit never active", "dandori.machine('a'):wait_for_unit('x', { timeout = 0.01 })", []string{"inactive"}, []string{`unit x not active within 0.01s (state "inactive")`}},
+		{"unknown machine", "dandori.machine('c')", nil, []string{`no machine "c" (machines: a, b)`}},
+		{"lua error", "local x = nil + 1", nil, []string{"test.lua:2:", "cannot perform add operation"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, err := script(t, tc.src, &fake{units: append(tc.units, "inactive")}, &fake{})
+			_, err := script(t, "local dandori = require('dandori')\n"+tc.src, &fake{units: append(tc.units, "inactive")}, &fake{})
 			for _, w := range tc.want {
 				if err == nil || !strings.Contains(err.Error(), w) {
 					t.Errorf("error %v, want it to contain %q", err, w)

@@ -21,7 +21,7 @@
         fileset = lib.fileset.unions [
           ./go.mod
           ./go.sum
-          ./dandori-driver/driver.lua # embedded in dandori-driver
+          ./dandori-driver/lua/dandori.lua # embedded in dandori-driver
           (lib.fileset.fileFilter (f: f.hasExt "go") ./.)
         ];
       };
@@ -34,7 +34,7 @@
           ./go.mod
           ./go.sum
           ./rules
-          ./dandori-driver/driver.lua
+          ./dandori-driver/lua
           (lib.fileset.fileFilter (f: f.name == "BUILD" || f.hasExt "go") ./.)
         ];
       };

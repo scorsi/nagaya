@@ -1,0 +1,51 @@
+---@meta dandori.core
+-- The Go primitives of dandori-driver, for LuaLS: never loaded, the driver provides the module.
+-- Scripts require `dandori`, which builds on these.
+
+---A test machine, a NixOS system booted as a systemd-nspawn container.
+---@class Machine
+local Machine = {}
+
+---The machine's name, as the machines file declares it.
+---@return string
+function Machine:name() end
+
+---Boots the machine; starting it again does nothing.
+function Machine:start() end
+
+---Stops the machine.
+function Machine:stop() end
+
+---Runs a shell command in the machine, as root.
+---@param command string
+---@return integer status the command's exit status
+---@return string output its stdout and stderr
+function Machine:execute(command) end
+
+---@class dandori.core
+local core = {}
+
+---The methods of every machine, which `dandori` extends.
+core.Machine = Machine
+
+---The machine of this name; an error if the test has none.
+---@param name string
+---@return Machine
+function core.machine(name) end
+
+---The test's machine names, sorted.
+---@return string[]
+function core.machines() end
+
+---Writes a line to the test's log.
+---@param message string
+function core.log(message) end
+
+---@param seconds number
+function core.sleep(seconds) end
+
+---Seconds since the test started.
+---@return number
+function core.now() end
+
+return core

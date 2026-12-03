@@ -1,18 +1,37 @@
--- dandori's system test library (ADR 0007): what a test calls, written over the driver's
--- primitives (machine, machines, log, sleep, now, and Machine:name, start, stop, execute).
--- Errors are raised at level 2: they point at the test script's line.
+-- dandori's system test library (ADR 0007), what a test script requires:
+--
+--   local dandori = require("dandori")
+--   local a = dandori.machine("a")
+--
+-- Written over the driver's Go primitives (dandori.core). Errors are raised at level 2: they
+-- point at the test script's line.
 
----@class Machine
----@field name fun(self: Machine): string The machine's name.
----@field start fun(self: Machine) Boots the machine; starting it again does nothing.
----@field stop fun(self: Machine) Stops the machine.
----@field execute fun(self: Machine, command: string): integer, string Runs a shell command as root: exit status, output.
-Machine = Machine
+local core = require("dandori.core")
+
+---@class dandori
+local M = {}
 
 ---@class WaitOptions
 ---@field timeout? number Seconds before giving up (default 300).
 
 local default_timeout = 300
+
+M.machine = core.machine
+M.machines = core.machines
+M.log = core.log
+M.sleep = core.sleep
+M.now = core.now
+
+---Boots every machine.
+function M.start_all()
+  for _, name in ipairs(core.machines()) do
+    core.machine(name):start()
+  end
+end
+
+-- The methods below extend the class core.lua declares.
+---@class Machine
+local Machine = core.Machine
 
 ---@param opts WaitOptions?
 ---@return number
@@ -20,25 +39,31 @@ local function timeout_of(opts)
   return opts and opts.timeout or default_timeout
 end
 
----Retries command until done(status) or the timeout. Returns the last output, or nil and it.
+---Retries command until done(status) or the timeout.
 ---@param m Machine
 ---@param command string
 ---@param timeout number
 ---@param done fun(status: integer): boolean
----@return string? output
----@return string last
+---@return string? output nil on timeout
+---@return string last the last output
 local function retry(m, command, timeout, done)
-  local deadline = now() + timeout
+  local deadline = core.now() + timeout
   while true do
     local status, out = m:execute(command)
     if done(status) then
       return out, out
     end
-    if now() > deadline then
+    if core.now() > deadline then
       return nil, out
     end
-    sleep(1)
+    core.sleep(1)
   end
+end
+
+---@param s string
+---@return string
+local function quote(s)
+  return "'" .. s:gsub("'", "'\\''") .. "'"
 end
 
 ---Runs command and fails the test unless it succeeds.
@@ -89,18 +114,12 @@ function Machine:wait_until_fails(command, opts)
   return out
 end
 
----@param s string
----@return string
-local function quote(s)
-  return "'" .. s:gsub("'", "'\\''") .. "'"
-end
-
 ---Waits until a systemd unit is active; fails at once if it failed.
 ---@param unit string
 ---@param opts WaitOptions?
 function Machine:wait_for_unit(unit, opts)
   local timeout = timeout_of(opts)
-  local deadline = now() + timeout
+  local deadline = core.now() + timeout
   while true do
     local _, out = self:execute("systemctl show --property=ActiveState --value " .. quote(unit))
     local state = out:match("^%s*(.-)%s*$")
@@ -111,16 +130,11 @@ function Machine:wait_for_unit(unit, opts)
       local _, details = self:execute("systemctl status --no-pager " .. quote(unit))
       error(string.format("%s: unit %s failed:\n%s", self:name(), unit, details), 2)
     end
-    if now() > deadline then
+    if core.now() > deadline then
       error(string.format("%s: unit %s not active within %gs (state %q)", self:name(), unit, timeout, state), 2)
     end
-    sleep(1)
+    core.sleep(1)
   end
 end
 
----Boots every machine.
-function start_all()
-  for _, name in ipairs(machines()) do
-    machine(name):start()
-  end
-end
+return M
