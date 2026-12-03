@@ -54,16 +54,6 @@
             default = nisshi;
           };
 
-          checks = import ./nix/checks.nix {
-            inherit
-              self
-              pkgs
-              lib
-              nisshi
-              craneLib
-              ;
-          };
-
           devShells.default = pkgs.mkShellNoCC {
             packages = with pkgs; [
               cargo
@@ -79,7 +69,9 @@
             PROTOC = "${pkgs.protobuf}/bin/protoc";
           };
 
+          # Checked by dandori's -fmt targets, not by a flake check.
           treefmt = {
+            flakeCheck = false;
             projectRootFile = "flake.nix";
             # nisshi alone, not `self`: the whole repository, so the check would follow every commit.
             projectRoot = ./.;

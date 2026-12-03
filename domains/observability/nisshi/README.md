@@ -61,10 +61,10 @@ domains or addresses of any deployment.
 
 ## Testing
 
-nisshi's checks (`nisshi-*` in the monorepo's root flake, built one at a time) run the Rust
-tests, clippy, the fixtures and the module evaluation everywhere; the
-nixosTests (`checks.<linux-system>.nisshi-vm-delivery`, `-vm-fixtures`, `-vm-seal`) need a Linux
-builder. They drive `nisshi.service` with `nisshi-testpush` (`nisshi-testpush/`, test-only,
+nisshi's checks are dandori targets (`dandori test //nisshi/...` from the monorepo's root): the
+Rust tests, clippy, rustfmt and nixfmt, buf, the fixtures, the schema and the module
+evaluation; the system tests (`system-tests/`: delivery, fixtures, seal) boot NixOS VMs
+and need KVM. They drive `nisshi.service` with `nisshi-testpush` (`nisshi-testpush/`, test-only,
 not shipped) over `fixtures/delivery/` and `fixtures/logs/records.ndjson`. The environment
 variable `NISSHI_FAKE_NOW` (RFC 3339) freezes the store's clock, for the seal and retention
 tests only: `recv_ts`, the receive day, `sealed_at` and the retention cut-off all follow it.

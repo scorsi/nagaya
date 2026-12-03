@@ -1,6 +1,6 @@
 # The nisshi workspace built by crane (ADR 0015): the data CLI `nisshi` and the datastore
 # `nisshi-store` (ADR 0016) in one package. build.rs compiles proto/ with prost-build, which
-# needs protoc. `passthru.testpush` is the test pusher of ADR 0011, for the nixosTests only.
+# needs protoc.
 {
   lib,
   protobuf,
@@ -31,24 +31,11 @@ craneLib.buildPackage (
   // {
     inherit cargoArtifacts;
     cargoExtraArgs = "--locked -p nisshi -p nisshi-store";
-    doCheck = false; # the tests run in checks.cargo-test
+    doCheck = false; # the tests are dandori targets (BUILD files)
     meta = {
       description = "Log store of the observability stack";
       homepage = "https://github.com/scorsi/nisshi";
       mainProgram = "nisshi";
-    };
-    passthru = {
-      inherit common cargoArtifacts;
-      testpush = craneLib.buildPackage (
-        common
-        // {
-          inherit cargoArtifacts;
-          pname = "nisshi-testpush";
-          cargoExtraArgs = "--locked -p nisshi-testpush";
-          doCheck = false;
-          meta.mainProgram = "nisshi-testpush";
-        }
-      );
     };
   }
 )

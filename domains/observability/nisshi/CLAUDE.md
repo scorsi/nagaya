@@ -32,8 +32,10 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 - Dependencies limited to ADR 0015 (the register); any other crate is an ADR.
 - Binaries (ADR 0016): `nisshi-core` (library), `nisshi` (data CLI), `nisshi-store`
   (datastore). `nisshi-query` is reserved for the future query daemon.
-- Check, from this directory, with `nix develop ..#nisshi -c cargo test`,
-  `nix develop ..#nisshi -c cargo clippy --all-targets -- -D warnings`.
-- Format with `nix run ..#nisshi-fmt` from this directory (treefmt), checked by `nisshi-treefmt`.
+- Check with `dandori test //nisshi/...` from the monorepo's root (crate tests, clippy, fmt,
+  buf, fixtures, schema, module, system tests); `nix develop ..#nisshi -c cargo test` still
+  works from this directory for the edit loop.
+- Format with `nix run ..#nisshi-fmt` from this directory (treefmt), checked by dandori's `-fmt`
+  targets.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.
