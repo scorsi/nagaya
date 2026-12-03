@@ -32,8 +32,9 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 - Crates limited to ADR 0002; any other crate is an ADR.
 - Binaries (ADR 0012): `masu-core` (library), `masu` (data CLI), `masu-store` (datastore),
   `masu-pusher` (tests only). `masu-query` is reserved for the future query daemon.
-- Check, from this directory, with `nix develop ..#masu -c cargo test --workspace`,
-  `nix develop ..#masu -c cargo clippy --workspace --all-targets -- -D warnings`.
-- Format with `nix run ..#masu-fmt` from this directory (treefmt), checked by `masu-treefmt`.
+- Check from the monorepo's root with `dandori test //masu/...`: crate tests, clippy (`-lint`),
+  rustfmt, nixfmt and buf (`-fmt`), nix tests and the system tests (`system-tests/`). Before
+  `cargo`, `dandori gen` generates the protos' Rust into `proto/dandori-out/` (never committed).
+- Format with `dandori fmt` from the root, or `nix run ..#masu-fmt` from this directory (treefmt).
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

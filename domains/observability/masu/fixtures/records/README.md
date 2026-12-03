@@ -3,8 +3,8 @@
 `records.ndjson` is the executable form of the record rules of
 [storage-format.md](../../docs/storage-format.md) and ADR 0003: one pushed record per line, the
 verdict masu gives it, and the exact `PushRejected.reason` when it refuses it. masu's tests
-(`checks.<system>.records-fixtures`) and hikyaku's scrape-record builder both run every line
-(ADR 0009). A rule change is a fixture change first.
+(`masu-core/tests/records.rs`, the `//masu/masu-core:masu-core_test` target) and hikyaku's
+scrape-record builder both run every line (ADR 0009). A rule change is a fixture change first.
 
 ## Line format
 
