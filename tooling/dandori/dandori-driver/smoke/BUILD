@@ -7,6 +7,7 @@ system_test(
         "*.nix",
         "*.lua",
     ]),
+    data = "data.nix",
     machines = "machines.nix",
     script = "smoke.lua",
 )

@@ -52,6 +52,18 @@ let
     };
     testScript = "";
   };
+  # What the script reads with dandori.data(): the machines' store paths become its inputs.
+  data = lib.optionalAttrs (attrs.data or null != null) {
+    DANDORI_DATA = pkgs.writeText "${drvName}-data.json" (
+      builtins.toJSON (
+        import "${dir}/${attrs.data}" {
+          pkgs = testPkgs;
+          inherit lib;
+          nodes = test.config.containers;
+        }
+      )
+    );
+  };
   config = pkgs.writeText "${drvName}.json" (
     builtins.toJSON {
       script = "${dir}/${attrs.script}";
@@ -63,19 +75,22 @@ let
 in
 # The output is the proof the test passed.
 pkgs.runCommand drvName
-  {
-    requiredSystemFeatures = [ "uid-range" ];
-    inherit lints;
-    # The test package's Lua modules, such as a product's common.lua, for every script under it.
-    LUA_PATH = "${dir}/?.lua";
-    nativeBuildInputs = [
-      driver
-      pkgs.systemd
-      pkgs.util-linux
-      pkgs.iproute2
-      pkgs.bash
-    ];
-  }
+  (
+    {
+      requiredSystemFeatures = [ "uid-range" ];
+      inherit lints;
+      # The test package's Lua modules, such as a product's common.lua, for every script under it.
+      LUA_PATH = "${dir}/?.lua";
+      nativeBuildInputs = [
+        driver
+        pkgs.systemd
+        pkgs.util-linux
+        pkgs.iproute2
+        pkgs.bash
+      ];
+    }
+    // data
+  )
   ''
     dandori-driver ${config}
     touch $out

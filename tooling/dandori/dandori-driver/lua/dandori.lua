@@ -46,6 +46,24 @@ function M.check(ok, message, details)
   end
 end
 
+local data
+
+---The test's data: what its `data` file (system_test) computed from the machines'
+---configurations, such as their systems' store paths. Decoded once.
+---@return table
+function M.data()
+  if data == nil then
+    local path = os.getenv("DANDORI_DATA")
+    if not path then
+      error("this test has no data file (system_test's data)", 2)
+    end
+    local f = assert(io.open(path, "r"))
+    data = require("dandori.json").decode(f:read("*a"))
+    f:close()
+  end
+  return data
+end
+
 ---Boots every machine.
 function M.start_all()
   for _, name in ipairs(core.machines()) do

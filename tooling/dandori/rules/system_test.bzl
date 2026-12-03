@@ -11,9 +11,12 @@ load("//dandori/rules:fmt.bzl", "fmt")
 load("//dandori/rules:lua.bzl", "lua_lint")
 load("//dandori/rules:primitive.bzl", "target")
 
-def system_test(name, srcs, script, machines, deps = [], visibility = None):
+def system_test(name, srcs, script, machines, data = None, deps = [], visibility = None):
     """Also makes `<name>-lint`, LuaLS over its Lua files: a typo fails before any machine boots;
     and `<name>-fmt` (fmt.bzl).
+
+    data: an optional file `{ pkgs, lib, nodes }: { ... }`, evaluated with the machines'
+    configurations, whose JSON the script reads with dandori.data().
     """
     fmt(name, srcs, deps, visibility)
     lua_lint(
@@ -29,5 +32,5 @@ def system_test(name, srcs, script, machines, deps = [], visibility = None):
         visibility = visibility,
         inputs = ["nixpkgs"],
         builder = "//dandori/rules:system_test.nix",
-        attrs = {"machines": machines, "script": script},
+        attrs = {"data": data, "machines": machines, "script": script},
     )
