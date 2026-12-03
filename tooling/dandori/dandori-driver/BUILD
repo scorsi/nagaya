@@ -9,7 +9,7 @@ go_binary(
     srcs = glob(
         ["*.go"],
         exclude = ["*_test.go"],
-    ) + ["lua/dandori.lua"],
+    ) + glob(["lua/**/*.lua"]),
     # Every system_test depends on it.
     visibility = ["public"],
     deps = ["//dandori:mod"],
@@ -17,7 +17,7 @@ go_binary(
 
 go_test(
     name = "dandori-driver_test",
-    srcs = glob(["*.go"]) + ["lua/dandori.lua"],
+    srcs = glob(["*.go"]) + glob(["lua/**/*.lua"]),
     deps = ["//dandori:mod"],
 )
 

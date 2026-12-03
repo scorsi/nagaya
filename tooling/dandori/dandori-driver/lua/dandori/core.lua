@@ -48,4 +48,8 @@ function core.sleep(seconds) end
 ---@return number
 function core.now() end
 
+---The directory of the test script, where its data files are.
+---@return string
+function core.script_dir() end
+
 return core

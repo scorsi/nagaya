@@ -100,6 +100,7 @@ func TestScriptErrors(t *testing.T) {
 		{"unit failed", "dandori.machine('a'):wait_for_unit('kekkai-node')", []string{"activating", "failed"}, []string{"unit kekkai-node failed", "Result: exit-code"}},
 		{"unit never active", "dandori.machine('a'):wait_for_unit('x', { timeout = 0.01 })", []string{"inactive"}, []string{`unit x not active within 0.01s (state "inactive")`}},
 		{"unknown machine", "dandori.machine('c')", nil, []string{`no machine "c" (machines: a, b)`}},
+		{"check fails", "dandori.check(1 == 2, 'sums', 'got 2')", nil, []string{"test.lua:2:", "sums:\ngot 2"}},
 		{"lua error", "local x = nil + 1", nil, []string{"test.lua:2:", "cannot perform add operation"}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -110,5 +111,30 @@ func TestScriptErrors(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestJSONAndRead(t *testing.T) {
+	pause = func(time.Duration) {}
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "data.json"), []byte(`{"keys": {"a": "k1"}, "n": [1, 2.5, -3e2]}`), 0o644)
+	os.WriteFile(filepath.Join(dir, "test.lua"), []byte(`
+local dandori = require("dandori")
+local json = require("dandori.json")
+local d = json.decode(dandori.read("data.json"))
+assert(d.keys.a == "k1" and #d.n == 3 and d.n[2] == 2.5 and d.n[3] == -300, "data.json")
+local v = json.decode([[ {"s": "a\"b\\c\ndé😀", "t": true, "f": false, "z": null, "e": [], "o": {}} ]])
+assert(v.s == "a\"b\\c\nd\195\169\240\159\152\128", "escapes: " .. v.s)
+assert(v.t == true and v.f == false and v.z == nil and #v.e == 0 and next(v.o) == nil, "literals")
+local ok, err = pcall(json.decode, '{"a": 1,}')
+assert(not ok and err:find("expected a key at offset"), tostring(err))
+ok, err = pcall(json.decode, '[1] x')
+assert(not ok and err:find("trailing text"), tostring(err))
+ok, err = pcall(dandori.read, "missing.json")
+assert(not ok and err:find("read missing.json"), tostring(err))
+`), 0o644)
+	var log bytes.Buffer
+	if err := run(filepath.Join(dir, "test.lua"), map[string]Machine{"a": &fake{}}, &log); err != nil {
+		t.Fatal(err)
 	}
 }

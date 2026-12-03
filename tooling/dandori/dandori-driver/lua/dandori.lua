@@ -22,6 +22,30 @@ M.log = core.log
 M.sleep = core.sleep
 M.now = core.now
 
+---Reads a file next to the test script, such as its data.
+---@param name string
+---@return string
+function M.read(name)
+  local path = core.script_dir() .. "/" .. name
+  local f, err = io.open(path, "r")
+  if not f then
+    error(string.format("read %s: %s", name, err), 2)
+  end
+  local text = f:read("*a")
+  f:close()
+  return text
+end
+
+---Fails the test with message unless ok, with details (a command's output) after it.
+---@param ok any
+---@param message string
+---@param details string?
+function M.check(ok, message, details)
+  if not ok then
+    error(message .. (details and (":\n" .. details) or ""), 2)
+  end
+end
+
 ---Boots every machine.
 function M.start_all()
   for _, name in ipairs(core.machines()) do

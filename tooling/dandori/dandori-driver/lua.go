@@ -2,9 +2,10 @@ package main
 
 import (
 	"context"
-	_ "embed"
+	"embed"
 	"fmt"
 	"io"
+	"io/fs"
 	"maps"
 	"path/filepath"
 	"slices"
@@ -14,12 +15,12 @@ import (
 	lua "github.com/yuin/gopher-lua"
 )
 
-// dandoriLua is the `dandori` module scripts require: everything a test calls that can be
-// written in Lua, over the Go primitives of `dandori.core` (described for LuaLS by
-// lua/dandori/core.lua).
+// libs holds the Lua modules scripts require: `dandori` (lua/dandori.lua), everything a test
+// calls that can be written in Lua over the Go primitives of `dandori.core`, and its helpers
+// (lua/dandori/*.lua). lua/dandori/core.lua only describes the primitives for LuaLS.
 //
-//go:embed lua/dandori.lua
-var dandoriLua string
+//go:embed lua
+var libs embed.FS
 
 // run executes a test script against machines; a failed assertion or a Lua error makes it
 // return an error, with the script's line.
@@ -62,6 +63,10 @@ func run(script string, machines map[string]Machine, log io.Writer) error {
 		pause(time.Duration(float64(L.CheckNumber(1)) * float64(time.Second)))
 		return 0
 	}))
+	L.SetField(core, "script_dir", L.NewFunction(func(L *lua.LState) int {
+		L.Push(lua.LString(filepath.Dir(script)))
+		return 1
+	}))
 	start := time.Now()
 	L.SetField(core, "now", L.NewFunction(func(L *lua.LState) int {
 		L.Push(lua.LNumber(time.Since(start).Seconds()))
@@ -71,15 +76,9 @@ func run(script string, machines map[string]Machine, log io.Writer) error {
 		L.Push(core)
 		return 1
 	})
-	L.PreloadModule("dandori", func(L *lua.LState) int {
-		fn, err := L.LoadString(dandoriLua)
-		if err != nil {
-			L.RaiseError("dandori.lua: %v", err)
-		}
-		L.Push(fn)
-		L.Call(0, 1)
-		return 1
-	})
+	if err := preload(L); err != nil {
+		return err
+	}
 	// A script requires the modules next to it, such as its product's shared helpers.
 	pkg := L.GetGlobal("package").(*lua.LTable)
 	L.SetField(pkg, "path", lua.LString(filepath.Join(filepath.Dir(script), "?.lua")+";"+lua.LVAsString(L.GetField(pkg, "path"))))
@@ -88,6 +87,31 @@ func run(script string, machines map[string]Machine, log io.Writer) error {
 
 // pause is sleep's implementation; tests replace it.
 var pause = time.Sleep
+
+// preload makes every embedded module requirable by its path: lua/dandori/json.lua is
+// `dandori.json`. core.lua is skipped: Go provides `dandori.core`.
+func preload(L *lua.LState) error {
+	return fs.WalkDir(libs, "lua", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || p == "lua/dandori/core.lua" {
+			return err
+		}
+		src, err := libs.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		name := strings.ReplaceAll(strings.TrimSuffix(strings.TrimPrefix(p, "lua/"), ".lua"), "/", ".")
+		L.PreloadModule(name, func(L *lua.LState) int {
+			fn, err := L.LoadString(string(src))
+			if err != nil {
+				L.RaiseError("%s: %v", p, err)
+			}
+			L.Push(fn)
+			L.Call(0, 1)
+			return 1
+		})
+		return nil
+	})
+}
 
 type handleT struct {
 	name string
