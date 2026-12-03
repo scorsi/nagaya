@@ -64,6 +64,28 @@ function M.data()
   return data
 end
 
+---s without its leading and trailing whitespace.
+---@param s string
+---@return string
+function M.trim(s)
+  return (s:match("^%s*(.-)%s*$"))
+end
+
+---Calls f, every second, until it returns true; fails the test past the timeout.
+---@param f fun(): boolean
+---@param what string what f waits for, for the failure message
+---@param opts? WaitOptions
+function M.retry(f, what, opts)
+  local timeout = opts and opts.timeout or default_timeout
+  local deadline = core.now() + timeout
+  while not f() do
+    if core.now() > deadline then
+      error(string.format("%s: not within %gs", what, timeout), 2)
+    end
+    core.sleep(1)
+  end
+end
+
 ---Boots every machine.
 function M.start_all()
   for _, name in ipairs(core.machines()) do
@@ -110,9 +132,10 @@ end
 
 ---Runs command and fails the test unless it succeeds.
 ---@param command string
+---@param opts? { timeout?: number } kills the command and fails the test past timeout seconds
 ---@return string output
-function Machine:succeed(command)
-  local status, out = self:execute(command)
+function Machine:succeed(command, opts)
+  local status, out = self:execute(command, opts)
   if status ~= 0 then
     error(string.format("%s: %s failed (status %d):\n%s", self:name(), command, status, out), 2)
   end
@@ -121,9 +144,10 @@ end
 
 ---Runs command and fails the test unless it fails.
 ---@param command string
+---@param opts? { timeout?: number } kills the command and fails the test past timeout seconds
 ---@return string output
-function Machine:fail(command)
-  local status, out = self:execute(command)
+function Machine:fail(command, opts)
+  local status, out = self:execute(command, opts)
   if status == 0 then
     error(string.format("%s: %s succeeded, expected a failure:\n%s", self:name(), command, out), 2)
   end

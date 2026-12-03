@@ -16,11 +16,13 @@ function Machine:start() end
 ---Stops the machine.
 function Machine:stop() end
 
----Runs a shell command in the machine, as root.
+---Runs a shell command in the machine, as root; past opts.timeout seconds it is killed and the
+---test fails.
 ---@param command string
+---@param opts? { timeout?: number }
 ---@return integer status the command's exit status
 ---@return string output its stdout and stderr
-function Machine:execute(command) end
+function Machine:execute(command, opts) end
 
 ---@class dandori.core
 local core = {}

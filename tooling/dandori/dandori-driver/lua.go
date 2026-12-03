@@ -147,9 +147,21 @@ func primitives() map[string]lua.LGFunction {
 			return 0
 		},
 		// execute(cmd) returns the command's exit status and output.
+		// execute(cmd [, {timeout = seconds}]): a command past its timeout is killed, an error.
 		"execute": func(L *lua.LState) int {
 			h, cmd := check(L), L.CheckString(2)
-			status, out, err := h.m.Execute(context.Background(), cmd)
+			ctx := context.Background()
+			if opts := L.OptTable(3, nil); opts != nil {
+				if t, ok := opts.RawGetString("timeout").(lua.LNumber); ok {
+					var cancel context.CancelFunc
+					ctx, cancel = context.WithTimeout(ctx, time.Duration(float64(t)*float64(time.Second)))
+					defer cancel()
+				}
+			}
+			status, out, err := h.m.Execute(ctx, cmd)
+			if ctx.Err() != nil {
+				L.RaiseError("%s: %s: timed out:\n%s", h.name, cmd, out)
+			}
 			if err != nil {
 				L.RaiseError("%s: %s: %v", h.name, cmd, err)
 			}

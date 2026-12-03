@@ -60,6 +60,9 @@ local dandori = require("dandori")
 local a, b = dandori.machine("a"), dandori.machine("b")
 dandori.start_all()
 dandori.log(a:succeed("echo hello"))
+local n = 0
+dandori.retry(function() n = n + 1; return n == 3 end, "the third call")
+assert(n == 3, "retry called " .. n .. " times")
 a:fail("exit 3")
 local status, out = a:execute("echo oops; exit 2")
 assert(status == 2 and out == "oops\n", "execute: " .. status .. " " .. out)
@@ -100,6 +103,8 @@ func TestScriptErrors(t *testing.T) {
 		{"unit failed", "dandori.machine('a'):wait_for_unit('kekkai-node')", []string{"activating", "failed"}, []string{"unit kekkai-node failed", "Result: exit-code"}},
 		{"unit never active", "dandori.machine('a'):wait_for_unit('x', { timeout = 0.01 })", []string{"inactive"}, []string{`unit x not active within 0.01s (state "inactive")`}},
 		{"unknown machine", "dandori.machine('c')", nil, []string{`no machine "c" (machines: a, b)`}},
+		{"command timeout", "dandori.machine('a'):succeed('sleep 5', { timeout = 0.2 })", nil, []string{"a: sleep 5: timed out"}},
+		{"retry timeout", "dandori.retry(function() return false end, 'the moon', { timeout = 0.01 })", nil, []string{"test.lua:2:", "the moon: not within 0.01s"}},
 		{"check fails", "dandori.check(1 == 2, 'sums', 'got 2')", nil, []string{"test.lua:2:", "sums:\ngot 2"}},
 		{"lua error", "local x = nil + 1", nil, []string{"test.lua:2:", "cannot perform add operation"}},
 	} {
