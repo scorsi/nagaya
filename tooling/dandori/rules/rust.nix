@@ -18,6 +18,19 @@ let
   crate = if attrs.crate or null != null then attrs.crate else baseNameOf pkg;
   tools = map (t: pkgs.${t}) (attrs.tools or [ ]);
   files = lib.filter (d: d.dandoriFiles or false) deps;
+  # A clippy lint checks the crate as its target `of` builds it: a test lint, its tests.
+  clippy = kind == "rust_clippy_lint";
+  tested = kind == "rust_test" || (clippy && attrs.of == "rust_test");
+
+  # The checked crate's compiler: clippy-driver, rustc with clippy's lints, warnings denied as
+  # `cargo clippy -- --deny warnings` does; the repository's clippy.toml (//:lint-config) applies.
+  clippyConfig = lib.findFirst (t: builtins.pathExists "${t}/clippy.toml") null (
+    map (f: f.outPath) files
+  );
+  clippyRustc = pkgs.writeShellScriptBin "rustc" ''
+    ${lib.optionalString (clippyConfig != null) "export CLIPPY_CONF_DIR=${clippyConfig}"}
+    exec ${pkgs.clippy}/bin/clippy-driver "$@"
+  '';
 
   # Every crate reachable through deps, with the trees it is built from; for a test, its own
   # crate's entry comes from its library and gains the test's files.
@@ -64,8 +77,16 @@ let
       }
       # cargo never runs a `test = false` binary as a test (fuzz targets would fuzz forever);
       # crate2nix does not know the flag.
-      // lib.optionalAttrs (kind == "rust_test" && name == crate && untested != [ ]) {
+      // lib.optionalAttrs (tested && name == crate && untested != [ ]) {
         crateBin = lib.filter (b: !lib.elem b.name untested) (old.crateBin or [ ]);
+      }
+      // lib.optionalAttrs (clippy && name == crate) {
+        # Without a `[lints]` table buildRustCrate caps every lint at allow, clippy's included.
+        capLints = "forbid";
+        extraRustcOpts = (old.extraRustcOpts or [ ]) ++ [
+          "--deny"
+          "warnings"
+        ];
       }
     ) crates;
 
@@ -85,6 +106,33 @@ let
     map (b: b.name) (lib.filter (b: !(b.test or true)) bins);
 
   build = graph.workspaceMembers.${crate}.build;
+
+  # A clippy lint's build: the crate compiled by clippy-driver. buildRustCrate reads `rust` from the
+  # crate's configuration before overrides apply, so it goes into crate2nix's configuration of
+  # the crate; a test's lint builds the crate as its tests, with its dev-dependencies, as
+  # crate2nix's runTests does but without running them.
+  clippyBuild =
+    let
+      configs = graph.internal.crates // {
+        ${crate} = graph.internal.crates.${crate} // {
+          rust = clippyRustc;
+        };
+      };
+      built =
+        (graph.internal.builtRustCratesWithFeatures {
+          packageId = crate;
+          features = [ "default" ];
+          crateConfigs = configs;
+          buildRustCrateForPkgsFunc = p: (p.buildRustCrate.override { defaultCrateOverrides = overrides; });
+          runTests = tested;
+        }).crates.${crate};
+    in
+    if tested then
+      built.override (_: {
+        buildTests = true;
+      })
+    else
+      built;
 in
 {
   rust_library = build;
@@ -93,6 +141,7 @@ in
     runTests = true;
     testInputs = tools;
   };
+  rust_clippy_lint = clippyBuild;
 }
 .${kind} or (throw "rules/rust.nix: unknown kind ${kind}")
 // {

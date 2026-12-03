@@ -26,7 +26,8 @@ def fmt(name, srcs, deps = [], visibility = None):
         sh_test(
             name = name + "-fmt",
             srcs = [s for s in srcs if [e for e in _FORMATTERS if s.endswith(e)]],
-            deps = deps,
+            # The repository's settings (rustfmt.toml), found by walking up from each file.
+            deps = deps + ["//:lint-config"],
             command = "\n".join(commands),
             tools = tools,
             visibility = visibility,

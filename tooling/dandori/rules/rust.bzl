@@ -9,7 +9,7 @@ load("//dandori/rules:fmt.bzl", "fmt")
 load("//dandori/rules:primitive.bzl", "target")
 
 def _rust(kind, name, srcs, deps, visibility, tools, crate):
-    """Also makes `<name>-fmt` (fmt.bzl)."""
+    """Also makes `<name>-fmt` (fmt.bzl) and `<name>-clippy`."""
     fmt(name, srcs, deps, visibility)
     target(
         name = name,
@@ -20,6 +20,18 @@ def _rust(kind, name, srcs, deps, visibility, tools, crate):
         inputs = ["nixpkgs"],
         builder = "//dandori/rules:rust.nix",
         attrs = {"crate": crate, "tools": tools},
+    )
+    # clippy over the same crate, with --deny warnings (its tests too, as --all-targets); the
+    # repository's clippy.toml applies.
+    target(
+        name = name + "-clippy",
+        kind = "rust_clippy_lint",
+        srcs = srcs,
+        deps = deps + ["//:lint-config"],
+        visibility = visibility,
+        inputs = ["nixpkgs"],
+        builder = "//dandori/rules:rust.nix",
+        attrs = {"crate": crate, "of": kind, "tools": tools},
     )
 
 def rust_library(name, srcs, deps = [], tools = [], crate = None, visibility = None):

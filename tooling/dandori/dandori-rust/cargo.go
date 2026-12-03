@@ -119,7 +119,8 @@ func CheckDeps(root, ws string, m *Metadata, g *graph.Graph) error {
 		crate := path.Dir(rel(p.ManifestPath))
 		for _, label := range slices.Sorted(maps.Keys(g.Targets)) {
 			t := g.Targets[label]
-			if !isRust(t) || t.Pkg != crate {
+			// A lint (clippy) carries its target's deps: the target is the one checked.
+			if !isRust(t) || t.Pkg != crate || strings.HasSuffix(t.Kind, "_lint") {
 				continue
 			}
 			want := map[string]bool{}

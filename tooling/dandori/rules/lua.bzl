@@ -11,7 +11,8 @@ def lua_lint(name, srcs, deps = [], visibility = None):
         name = name,
         kind = "lua_lint",
         srcs = srcs,
-        deps = deps + ["//dandori/dandori-driver:lua"],
+        # dandori's library, and the repository's .luarc.json, the editors' settings.
+        deps = deps + ["//:lint-config", "//dandori/dandori-driver:lua"],
         visibility = visibility,
         inputs = ["nixpkgs"],
         builder = "//dandori/rules:lua.nix",
