@@ -1,4 +1,4 @@
-load("//dandori/rules:rust.bzl", "rust_library")
+load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
 
 # build.rs compiles ../proto with protoc.
 rust_library(
@@ -9,4 +9,14 @@ rust_library(
     ] + glob(["src/**/*.rs"]),
     tools = ["protobuf"],
     deps = ["//masu/proto"],
+)
+
+rust_test(
+    name = "masu-core_test",
+    srcs = glob(["tests/**"]),
+    deps = [
+        ":masu-core",
+        "//masu:convention",
+        "//masu:fixtures",
+    ],
 )
