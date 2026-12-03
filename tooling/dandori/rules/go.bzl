@@ -21,6 +21,9 @@ def go_fmt(name, srcs, deps = [], visibility = None):
         builder = "//dandori/rules:sh.nix",
         attrs = {
             "command": "out=$(find . -name '*.go' -print0 | xargs -0 gofmt -l); [ -z \"$out\" ] || { echo \"not gofmt-ed: $out\"; exit 1; }",
+            # dandori fmt, on the listed files ("$@").
+            "check": "out=$(gofmt -l \"$@\"); [ -z \"$out\" ] || { echo \"not gofmt-ed: $out\"; exit 1; }",
+            "fix": "gofmt -w \"$@\"",
             "tools": ["go"],
         },
     )

@@ -154,28 +154,12 @@ func listFiles(root string) ([]string, error) {
 	return slices.Compact(files), nil
 }
 
-// format rewrites BUILD files in the canonical style, or with --check lists those that are not.
-func format(root, here string, files, args []string, out io.Writer) error {
-	check := len(args) > 0 && args[0] == "--check"
-	if check {
-		args = args[1:]
-	}
-	targets := args
-	if len(args) == 0 {
-		for _, f := range files {
-			if path.Base(f) == "BUILD" {
-				targets = append(targets, filepath.Join(root, f))
-			}
-		}
-	} else {
-		for i, a := range args {
-			if !filepath.IsAbs(a) {
-				targets[i] = filepath.Join(root, here, a)
-			}
-		}
-	}
+// formatBuild rewrites BUILD files (repository-relative) in the canonical style, or with check
+// lists those that are not.
+func formatBuild(root string, builds []string, check bool, out io.Writer) error {
 	var unformatted int
-	for _, f := range targets {
+	for _, rel := range builds {
+		f := filepath.Join(root, rel)
 		data, err := os.ReadFile(f)
 		if err != nil {
 			return err
@@ -189,7 +173,6 @@ func format(root, here string, files, args []string, out io.Writer) error {
 			continue
 		}
 		if check {
-			rel, _ := filepath.Rel(root, f)
 			fmt.Fprintln(out, rel)
 			unformatted++
 		} else if err := os.WriteFile(f, formatted, 0o644); err != nil {
@@ -200,6 +183,17 @@ func format(root, here string, files, args []string, out io.Writer) error {
 		return fmt.Errorf("%d BUILD file(s) not formatted, run dandori fmt", unformatted)
 	}
 	return nil
+}
+
+// buildFiles lists the BUILD files among files.
+func buildFiles(files []string) []string {
+	var builds []string
+	for _, f := range files {
+		if path.Base(f) == "BUILD" {
+			builds = append(builds, f)
+		}
+	}
+	return builds
 }
 
 func git(dir string, args ...string) (string, error) {

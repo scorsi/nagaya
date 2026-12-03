@@ -11,7 +11,7 @@ targets, one generated derivation per target and their builds; Go rules only.
 dandori affected [<base>]          # targets a change reaches (default base: merge base with main)
 dandori query deps|rdeps <label>   # transitive dependencies or dependents
 dandori query owner <file>         # targets listing the file in their srcs
-dandori fmt [--check] [<file>...]  # format BUILD files (all of them by default)
+dandori fmt [--check] [<file>...]  # format BUILD files and every -fmt target's files (all by default)
 dandori test [--all] [//<dir>/... | <label>]...  # build test targets: the affected ones by default
 ```
 

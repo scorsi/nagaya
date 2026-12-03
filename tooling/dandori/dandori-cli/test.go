@@ -34,7 +34,7 @@ func test(root, here string, files, args []string, out io.Writer) error {
 		return err
 	}
 	// An unformatted BUILD file fails the run (ADR 0003).
-	if err := format(root, here, files, []string{"--check"}, out); err != nil {
+	if err := formatBuild(root, buildFiles(files), true, out); err != nil {
 		return err
 	}
 	g, err := graph.Load(root, files)

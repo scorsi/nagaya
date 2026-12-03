@@ -22,6 +22,9 @@ def nix_fmt(name, srcs, deps = [], visibility = None):
         builder = "//dandori/rules:sh.nix",
         attrs = {
             "command": "find . -name '*.nix' -print0 | xargs -0 nixfmt --check",
+            # dandori fmt, on the listed files ("$@").
+            "check": "nixfmt --check \"$@\"",
+            "fix": "nixfmt \"$@\"",
             "tools": ["nixfmt"],
         },
     )

@@ -174,3 +174,33 @@ func TestFmt(t *testing.T) {
 		t.Fatalf("formatted:\n%s\nwant:\n%s", b, want)
 	}
 }
+
+func TestFmtLanguages(t *testing.T) {
+	files := sample()
+	// A formatter upper-casing .txt files, with no tool to build.
+	files["rules/r.bzl"] += `
+def txt(name, srcs):
+    target(name = name, kind = "fmt_lint", srcs = srcs, attrs = {
+        "check": "for f; do [ \"$(tr a-z A-Z < $f)\" = \"$(cat $f)\" ] || { echo $f; exit 1; }; done",
+        "fix": "for f; do tr a-z A-Z < $f > $f.new; mv $f.new $f; done",
+        "tools": [],
+    })
+`
+	files["t/BUILD"] = "load(\"//rules:r.bzl\", \"txt\")\n\ntxt(\n    name = \"t-fmt\",\n    srcs = [\n        \"a.txt\",\n        \"b.txt\",\n    ],\n)\n"
+	files["t/a.txt"] = "a"
+	files["t/b.txt"] = "b"
+	root := gitRepo(t, files)
+	read := func(f string) string { b, _ := os.ReadFile(filepath.Join(root, f)); return string(b) }
+	if out, err := dandori(t, root, "fmt", "--check"); err == nil || out != "t/a.txt\n" {
+		t.Fatalf("fmt --check = %q, %v", out, err)
+	}
+	if _, err := dandori(t, filepath.Join(root, "t"), "fmt", "b.txt"); err != nil || read("t/a.txt") != "a" || read("t/b.txt") != "B" {
+		t.Fatalf("fmt b.txt: %v, a.txt %q, b.txt %q", err, read("t/a.txt"), read("t/b.txt"))
+	}
+	if _, err := dandori(t, root, "fmt"); err != nil || read("t/a.txt") != "A" {
+		t.Fatalf("fmt: %v, a.txt %q", err, read("t/a.txt"))
+	}
+	if out, err := dandori(t, root, "fmt", "--check"); err != nil || out != "" {
+		t.Fatalf("fmt --check after fmt = %q, %v", out, err)
+	}
+}

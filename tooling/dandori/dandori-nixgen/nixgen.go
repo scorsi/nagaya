@@ -162,3 +162,21 @@ func list(items []string) string {
 	}
 	return "[ " + strings.Join(items, " ") + " ]"
 }
+
+// Tools is a derivation joining nixpkgs packages (attribute paths, such as "nodePackages.prettier")
+// from the root flake.lock's nixpkgs, the targets' own, for tools run outside a build (dandori
+// fmt). root is the repository's absolute path; evaluating it needs --impure (currentSystem).
+func Tools(root string, tools []string) string {
+	return fmt.Sprintf(`let
+  lock = builtins.fromJSON (builtins.readFile (/. + %s));
+  pkgs = import (builtins.fetchTree lock.nodes.${lock.nodes.root.inputs.nixpkgs}.locked) {
+    system = builtins.currentSystem;
+    config = { };
+    overlays = [ ];
+  };
+in
+pkgs.symlinkJoin {
+  name = "dandori-tools";
+  paths = map (t: pkgs.lib.getAttrFromPath (pkgs.lib.splitString "." t) pkgs) %s;
+}`, str(root+"/flake.lock"), strs(tools))
+}

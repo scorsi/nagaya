@@ -27,6 +27,9 @@ def rust_fmt(name, srcs, deps = [], visibility = None):
         attrs = {
             # rustfmt's style edition is treefmt-nix's default, which the products' treefmt used.
             "command": "find . -name '*.rs' -print0 | xargs -0 rustfmt --check --edition 2024",
+            # dandori fmt, on the listed files ("$@").
+            "check": "rustfmt --check --edition 2024 \"$@\"",
+            "fix": "rustfmt --edition 2024 \"$@\"",
             "tools": ["rustfmt"],
         },
     )
