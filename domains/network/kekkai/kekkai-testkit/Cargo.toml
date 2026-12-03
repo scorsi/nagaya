@@ -1,0 +1,16 @@
+[package]
+name = "kekkai-testkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+# The tools the system tests run inside their machines (ADR 0035); never deployed.
+# Dependency policy: ADR 0035.
+[[bin]]
+name = "forge-init"
+path = "src/bin/forge-init.rs"
+
+[dependencies]
+kekkai-core = { path = "../kekkai-core" }
+base64 = "0.22"

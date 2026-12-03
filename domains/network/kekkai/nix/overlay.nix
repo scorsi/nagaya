@@ -12,5 +12,7 @@
       kekkai-lighthouse = rust "kekkai-lighthouse";
       kekkai-relay = rust "kekkai-relay";
       kekkai = rust "kekkai";
+      # The system tests' tools (ADR 0035), for the tests only.
+      kekkai-testkit = rust "kekkai-testkit";
     };
 }

@@ -38,6 +38,7 @@
             (craneLib.fileset.commonCargoSources ../kekkai-lighthouse)
             (craneLib.fileset.commonCargoSources ../kekkai-relay)
             (craneLib.fileset.commonCargoSources ../kekkai-cli)
+            (craneLib.fileset.commonCargoSources ../kekkai-testkit)
             (craneLib.fileset.commonCargoSources ../fuzz)
             ../Cargo.toml
             ../Cargo.lock

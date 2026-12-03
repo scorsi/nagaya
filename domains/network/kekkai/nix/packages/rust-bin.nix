@@ -23,6 +23,7 @@ let
         (craneLib.fileset.commonCargoSources ../../kekkai-lighthouse)
         (craneLib.fileset.commonCargoSources ../../kekkai-relay)
         (craneLib.fileset.commonCargoSources ../../kekkai-cli)
+        (craneLib.fileset.commonCargoSources ../../kekkai-testkit)
         # A workspace member must be present for cargo to load the manifest.
         (craneLib.fileset.commonCargoSources ../../fuzz)
         ../../Cargo.toml

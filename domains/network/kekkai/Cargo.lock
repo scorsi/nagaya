@@ -850,6 +850,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "kekkai-testkit"
+version = "0.0.0"
+dependencies = [
+ "base64",
+ "kekkai-core",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
