@@ -13,8 +13,22 @@ files(
     srcs = ["docs/metric-convention.md"],
 )
 
+# The NixOS modules (services.masu, its query daemon, programs.masu), for nix/modules-eval and
+# the system tests.
+files(
+    name = "modules",
+    srcs = [
+        "nix/client.nix",
+        "nix/module.nix",
+        "nix/query.nix",
+    ],
+)
+
 # The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).
 nix_fmt(
     name = "flake",
-    srcs = ["flake.nix"] + glob(["nix/*.nix"]),
+    srcs = [
+        "flake.nix",
+        "nix/package.nix",
+    ],
 )
