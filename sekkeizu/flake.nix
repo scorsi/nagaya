@@ -57,52 +57,52 @@
     # sibling directories of the monorepo; the root flake makes their inputs follow its lock.
 
     # Neovim and its config (kiso's `kanna` feature), declared here so that kiso's follows it.
-    scorsi-kanna = {
+    kanna = {
       url = "path:../kanna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # The DNS server of the homelab (features/annai/annai.nix). Like every product below, it uses
     # the root's nixpkgs (and zig2nix), through the root flake.nix's `follows`.
-    scorsi-annai.url = "path:../annai";
+    annai.url = "path:../annai";
 
     # The observability stores (features/masu/masu.nix, features/nisshi/nisshi.nix).
-    scorsi-masu.url = "path:../masu";
-    scorsi-nisshi.url = "path:../nisshi";
+    masu.url = "path:../masu";
+    nisshi.url = "path:../nisshi";
     # The node agent (features/hikyaku/hikyaku.nix); its masu and nisshi inputs are test-only.
-    scorsi-hikyaku.url = "path:../hikyaku";
+    hikyaku.url = "path:../hikyaku";
 
     # The observability UI (features/yagura/yagura.nix).
-    scorsi-yagura.url = "path:../yagura";
+    yagura.url = "path:../yagura";
 
     # The certificates (features/hanko/hanko.nix); its annai and nisshi inputs are test-only.
-    scorsi-hanko.url = "path:../hanko";
+    hanko.url = "path:../hanko";
 
     # The object store and the nodes' backups (features/azukari/azukari.nix). Its masu and nisshi
     # inputs are test-only.
-    scorsi-azukari.url = "path:../azukari";
+    azukari.url = "path:../azukari";
 
     # The Nix binary cache (features/oroshi/oroshi.nix); its masu and nisshi inputs are test-only.
-    scorsi-oroshi.url = "path:../oroshi";
+    oroshi.url = "path:../oroshi";
 
     # The overlay network (features/kekkai/kekkai.nix); its masu and nisshi inputs are test-only.
-    scorsi-kekkai.url = "path:../kekkai";
+    kekkai.url = "path:../kekkai";
 
     # The reverse proxy (features/genkan.nix); its masu and nisshi inputs are test-only.
-    scorsi-genkan.url = "path:../genkan";
+    genkan.url = "path:../genkan";
 
     # The forge (features/kajiba/kajiba.nix); its masu and nisshi inputs are test-only.
-    scorsi-kajiba.url = "path:../kajiba";
+    kajiba.url = "path:../kajiba";
 
     # The Claude Code status line (features/claude-code/claude-code.nix).
-    scorsi-shiori = {
+    shiori = {
       url = "path:../shiori";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # The common base (options `kiso.*`, generic features), a flake-parts module. Every input it
     # shares with this repo follows ours: one version of each.
-    scorsi-kiso = {
+    kiso = {
       url = "path:../kiso";
       inputs = {
         nixpkgs.follows = "nixpkgs";
@@ -113,7 +113,7 @@
         nix-homebrew.follows = "nix-homebrew";
         catppuccin.follows = "catppuccin";
         sops-nix.follows = "sops-nix";
-        scorsi-kanna.follows = "scorsi-kanna";
+        kanna.follows = "kanna";
       };
     };
   };
@@ -123,7 +123,7 @@
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        inputs.scorsi-kiso.flakeModules.default
+        inputs.kiso.flakeModules.default
         # private/ and secrets/ directories are git-crypt encrypted (.gitattributes).
         (inputs.import-tree [
           ./features

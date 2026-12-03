@@ -41,7 +41,7 @@ in
       port = observability.stores.nisshi.port;
     in
     {
-      imports = [ inputs.scorsi-nisshi.nixosModules.default ];
+      imports = [ inputs.nisshi.nixosModules.default ];
 
       sops.secrets.nisshi-tls-key = {
         sopsFile = ../../shared/secrets/${config.networking.hostName}/observability.yaml;

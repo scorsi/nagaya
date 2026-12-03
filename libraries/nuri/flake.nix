@@ -22,7 +22,7 @@
         '';
     in
     {
-      # What consumers read: a base24 scheme, e.g. `stylix.base16Scheme = inputs.scorsi-nuri.schemes.yukiyo;`.
+      # What consumers read: a base24 scheme, e.g. `stylix.base16Scheme = inputs.nuri.schemes.yukiyo;`.
       schemes.yukiyo = ./yukiyo.yaml;
 
       packages = forAllSystems (pkgs: {

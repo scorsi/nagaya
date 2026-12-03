@@ -16,7 +16,7 @@ flakes, to tell them apart from external ones).
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    scorsi-kiso = {
+    kiso = {
       url = "github:scorsi/kiso";
       inputs.nixpkgs.follows = "nixpkgs"; # and any other input you share with it
     };
@@ -26,7 +26,7 @@ flakes, to tell them apart from external ones).
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
-        inputs.scorsi-kiso.flakeModules.default
+        inputs.kiso.flakeModules.default
         ./modules # your own features, values and hosts
       ];
     };
@@ -71,7 +71,7 @@ In the nagaya monorepo, sekkeizu consumes kiso as `path:../kiso`: from the monor
 nix run .#switch   # applies the working tree, nothing to push or bump
 ```
 
-From another consuming flake: `--override-input scorsi-kiso path:…`. Checks, from the monorepo's root:
+From another consuming flake: `--override-input kiso path:…`. Checks, from the monorepo's root:
 `nix fmt`, `nix build .#checks.aarch64-darwin.kiso-darwin-example-mac`.
 
 ## Rules

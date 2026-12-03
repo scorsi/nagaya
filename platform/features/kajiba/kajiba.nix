@@ -1,4 +1,4 @@
-# kajiba, the owner's own forge (its own repo, consumed as `scorsi-kajiba`), on hashira-01 next to
+# kajiba, the owner's own forge (a directory of the monorepo, consumed as `kajiba`), on hashira-01 next to
 # Forgejo until the switch, with a runner (feature `kajiba-runner`) on each host of `runnerHosts`.
 #
 # Three ways in, all through genkan on both hashira (kekkai.nix opens the backend ports to
@@ -138,11 +138,11 @@ in
   flake.modules.nixos.kajiba =
     { config, pkgs, ... }:
     let
-      packages = inputs.scorsi-kajiba.packages.${pkgs.stdenv.hostPlatform.system};
+      packages = inputs.kajiba.packages.${pkgs.stdenv.hostPlatform.system};
       server = config.services.kajiba-server;
     in
     {
-      imports = [ inputs.scorsi-kajiba.nixosModules.server ];
+      imports = [ inputs.kajiba.nixosModules.server ];
 
       # The module generates a host key when none is there; on the tmpfs root that would be a new one
       # at every boot. Read by sshd as root.
@@ -246,11 +246,11 @@ in
       self = runnerHosts.${host};
     in
     {
-      imports = [ inputs.scorsi-kajiba.nixosModules.runner ];
+      imports = [ inputs.kajiba.nixosModules.runner ];
 
       services.kajiba-runner = {
         enable = true;
-        package = inputs.scorsi-kajiba.packages.${pkgs.stdenv.hostPlatform.system}.kajiba-runner;
+        package = inputs.kajiba.packages.${pkgs.stdenv.hostPlatform.system}.kajiba-runner;
         name = host;
         url = services.kajiba-runners.url;
         inherit (self) tags maxJobs;

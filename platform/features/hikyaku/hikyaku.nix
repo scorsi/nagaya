@@ -56,7 +56,7 @@ let
       );
     in
     {
-      imports = [ inputs.scorsi-hikyaku.${platform}.default ];
+      imports = [ inputs.hikyaku.${platform}.default ];
 
       sops.secrets.hikyaku-token.sopsFile = ./secrets/${host}/hikyaku.yaml;
 

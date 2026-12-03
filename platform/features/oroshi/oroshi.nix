@@ -1,4 +1,4 @@
-# oroshi, the lab's Nix binary cache (its own repo, consumed as `scorsi-oroshi`; its docs/usage.md):
+# oroshi, the lab's Nix binary cache (its own repo, consumed as `oroshi`; its docs/usage.md):
 # the server on hashira-01, the readers, jiban as the only uploader.
 #
 # The unit only accepts loopback peers (oroshi ADR 0010, 0014): both genkan hosts terminate TLS;
@@ -65,7 +65,7 @@ in
       lib.mkDefault "http://${bridge}";
 
     nixos.oroshi = {
-      imports = [ inputs.scorsi-oroshi.nixosModules.default ];
+      imports = [ inputs.oroshi.nixosModules.default ];
 
       services.oroshi = {
         enable = true;

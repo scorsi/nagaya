@@ -145,10 +145,10 @@ let
     let
       host = config.networking.hostName;
       self = kekkai.nodes.${host};
-      packages = inputs.scorsi-kekkai.packages.${pkgs.stdenv.hostPlatform.system};
+      packages = inputs.kekkai.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
-      imports = [ inputs.scorsi-kekkai.${platform}.node ];
+      imports = [ inputs.kekkai.${platform}.node ];
 
       sops.secrets.kekkai-key.sopsFile = ./secrets/${host}/kekkai.yaml;
 
@@ -241,7 +241,7 @@ in
   flake.modules.nixos.kekkai-gate =
     { config, pkgs, ... }:
     let
-      packages = inputs.scorsi-kekkai.packages.${pkgs.stdenv.hostPlatform.system};
+      packages = inputs.kekkai.packages.${pkgs.stdenv.hostPlatform.system};
       secret = name: {
         sopsFile = ./secrets/${config.networking.hostName}/kekkai.yaml;
         owner = name;
@@ -249,7 +249,7 @@ in
       };
     in
     {
-      imports = with inputs.scorsi-kekkai.nixosModules; [
+      imports = with inputs.kekkai.nixosModules; [
         lighthouse
         relay
       ];

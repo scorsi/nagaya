@@ -16,8 +16,8 @@ in
       # hanko-internal (hanko-ca.nix) imports it too on the hosts that run both.
       imports = [
         {
-          key = "scorsi-hanko/node";
-          imports = [ inputs.scorsi-hanko.nixosModules.default ];
+          key = "hanko/node";
+          imports = [ inputs.hanko.nixosModules.default ];
         }
       ];
 

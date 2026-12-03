@@ -521,6 +521,9 @@
         "import-tree": [
           "import-tree"
         ],
+        "kanna": [
+          "kanna"
+        ],
         "nix-darwin": [
           "nix-darwin"
         ],
@@ -529,9 +532,6 @@
         ],
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "scorsi-kanna": [
-          "kanna"
         ],
         "sops-nix": [
           "sops-nix"
@@ -810,6 +810,12 @@
     },
     "sekkeizu": {
       "inputs": {
+        "annai": [
+          "annai"
+        ],
+        "azukari": [
+          "azukari"
+        ],
         "catppuccin": [
           "catppuccin"
         ],
@@ -819,11 +825,38 @@
         "flake-parts": [
           "flake-parts"
         ],
+        "genkan": [
+          "genkan"
+        ],
+        "hanko": [
+          "hanko"
+        ],
+        "hikyaku": [
+          "hikyaku"
+        ],
         "home-manager": [
           "home-manager"
         ],
         "import-tree": [
           "import-tree"
+        ],
+        "kajiba": [
+          "kajiba"
+        ],
+        "kanna": [
+          "kanna"
+        ],
+        "kekkai": [
+          "kekkai"
+        ],
+        "kiso": [
+          "kiso"
+        ],
+        "masu": [
+          "masu"
+        ],
+        "nisshi": [
+          "nisshi"
         ],
         "nix-darwin": [
           "nix-darwin"
@@ -834,56 +867,23 @@
         "nixpkgs": [
           "nixpkgs"
         ],
+        "oroshi": [
+          "oroshi"
+        ],
         "preservation": [
           "preservation"
         ],
-        "scorsi-annai": [
-          "annai"
-        ],
-        "scorsi-azukari": [
-          "azukari"
-        ],
-        "scorsi-genkan": [
-          "genkan"
-        ],
-        "scorsi-hanko": [
-          "hanko"
-        ],
-        "scorsi-hikyaku": [
-          "hikyaku"
-        ],
-        "scorsi-kajiba": [
-          "kajiba"
-        ],
-        "scorsi-kanna": [
-          "kanna"
-        ],
-        "scorsi-kekkai": [
-          "kekkai"
-        ],
-        "scorsi-kiso": [
-          "kiso"
-        ],
-        "scorsi-masu": [
-          "masu"
-        ],
-        "scorsi-nisshi": [
-          "nisshi"
-        ],
-        "scorsi-oroshi": [
-          "oroshi"
-        ],
-        "scorsi-shiori": [
+        "shiori": [
           "shiori"
-        ],
-        "scorsi-yagura": [
-          "yagura"
         ],
         "sops-nix": [
           "sops-nix"
         ],
         "stylix": [
           "stylix"
+        ],
+        "yagura": [
+          "yagura"
         ]
       },
       "locked": {

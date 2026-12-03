@@ -45,7 +45,7 @@ nix build .#shiori   # from the monorepo's root
 Add the input to your existing home-manager flake:
 
 ```nix
-inputs.scorsi-shiori = {
+inputs.shiori = {
   url = "github:scorsi/shiori";
   inputs.nixpkgs.follows = "nixpkgs";
 };
@@ -54,7 +54,7 @@ inputs.scorsi-shiori = {
 Then import its module in your home configuration:
 
 ```nix
-imports = [ inputs.scorsi-shiori.homeModules.shiori ];
+imports = [ inputs.shiori.homeModules.shiori ];
 programs.shiori = {
   enable = true;
   preset = "nerd-font"; # "plain" by default
@@ -81,7 +81,7 @@ as a store symlink. This works with or without `programs.claude-code`.
 | `claudeCode.settingsFile` | `${programs.claude-code.configDir}/settings.json` when enabled, otherwise `~/.claude/settings.json` | Mutable file to patch. |
 
 In sekkeizu, keep its existing input and import, select `preset = "nerd-font"` and set
-`settings.palette = "catppuccin-mocha"`. Update the pinned `scorsi-shiori` input after publishing
+`settings.palette = "catppuccin-mocha"`. Update the pinned `shiori` input after publishing
 the reviewed commit. No application code belongs in sekkeizu.
 
 ## Commands

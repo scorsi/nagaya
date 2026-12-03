@@ -424,7 +424,7 @@ update. kiso is public: nothing about these machines goes there.
 ## Neovim: kanna
 
 The Neovim config is its own directory and flake, [kanna](../kanna), consumed as
-the input `scorsi-kanna` (`path:../kanna`). Feature `kanna`: the config from the store, frozen with
+the input `kanna` (`path:../kanna`). Feature `kanna`: the config from the store, frozen with
 the commit. Feature `kanna-dev` (jiban): `~/.config/nvim` links to the directory in
 `~/repositories/nagaya/kanna` (`kiso.reposDir`), so Lua edits apply without a rebuild. Nix changes
 in kanna apply at the next switch.

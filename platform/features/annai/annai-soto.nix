@@ -76,7 +76,7 @@ in
       };
     in
     {
-      imports = [ inputs.scorsi-annai.nixosModules.default ];
+      imports = [ inputs.annai.nixosModules.default ];
 
       sops.secrets.hanko-tsig = {
         sopsFile = ../hanko/secrets/tsig.yaml;

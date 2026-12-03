@@ -1,4 +1,4 @@
-# azukari, the lab's object store and its only backup (its own repo, consumed as `scorsi-azukari`):
+# azukari, the lab's object store and its only backup (its own repo, consumed as `azukari`):
 # the store on hashira-01 (`azukari-server`), one `backup` bucket on a single DAS disk, and on each
 # node one `azukari-backup-<export>` unit and timer per export (azukari ADR 0030: daily, the stores'
 # days just after their 00:10 UTC seal), each sending one service's export under /persist/backups/<export> (ADR 0020, 0021). Both sides authenticate with hanko-ca's
@@ -84,7 +84,7 @@ in
       '';
     in
     {
-      imports = [ inputs.scorsi-azukari.nixosModules.azukari-server ];
+      imports = [ inputs.azukari.nixosModules.azukari-server ];
 
       users.users.${owner.name}.extraGroups = [ "azukari-admin" ];
 
@@ -186,7 +186,7 @@ in
       );
     in
     {
-      imports = [ inputs.scorsi-azukari.nixosModules.azukari-backup ];
+      imports = [ inputs.azukari.nixosModules.azukari-backup ];
 
       sops.secrets.azukari-data-key = {
         sopsFile = ./secrets/${host}/azukari.yaml;

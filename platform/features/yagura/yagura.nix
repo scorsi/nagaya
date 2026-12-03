@@ -36,7 +36,7 @@ in
       cfg = config.services.yagura;
     in
     {
-      imports = [ inputs.scorsi-yagura.nixosModules.default ];
+      imports = [ inputs.yagura.nixosModules.default ];
 
       sops.secrets = lib.genAttrs [ "yagura-masu-reader-token" "yagura-nisshi-reader-token" ] (_: {
         sopsFile = ./secrets/hashira-01/yagura.yaml;
