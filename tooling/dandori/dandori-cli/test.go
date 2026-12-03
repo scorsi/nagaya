@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	cargo "github.com/scorsi/dandori/dandori-cargo"
 	graph "github.com/scorsi/dandori/dandori-graph"
 	nixgen "github.com/scorsi/dandori/dandori-nixgen"
 )
@@ -59,7 +60,11 @@ func test(root, here string, files, args []string, out io.Writer) error {
 		fmt.Fprintln(out, "no test target to run")
 		return nil
 	}
-	file, err := nixgen.Write(root, g)
+	workspaces, err := cargo.Prepare(root, g)
+	if err != nil {
+		return err
+	}
+	file, err := nixgen.Write(root, g, workspaces)
 	if err != nil {
 		return err
 	}

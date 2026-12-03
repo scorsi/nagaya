@@ -57,8 +57,9 @@ in
 lib.fix (self: {
 `
 
-// Write generates dandori-out/default.nix under root and returns its path.
-func Write(root string, g *graph.Graph) (string, error) {
+// Write generates dandori-out/default.nix under root and returns its path. cargo maps each Cargo
+// workspace to its generated Cargo.nix (dandori-cargo), both repository-relative.
+func Write(root string, g *graph.Graph, cargo map[string]string) (string, error) {
 	dir := filepath.Join(root, Dir)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
@@ -68,11 +69,12 @@ func Write(root string, g *graph.Graph) (string, error) {
 		return "", err
 	}
 	file := filepath.Join(dir, "default.nix")
-	return file, os.WriteFile(file, Generate(g), 0o644)
+	return file, os.WriteFile(file, Generate(g, cargo), 0o644)
 }
 
-// Generate returns the Nix expression of every target of g.
-func Generate(g *graph.Graph) []byte {
+// Generate returns the Nix expression of every target of g. A target inside a Cargo workspace
+// gets `cargo`: its Cargo.nix and directory; the others get null.
+func Generate(g *graph.Graph, cargo map[string]string) []byte {
 	var b bytes.Buffer
 	b.WriteString(header)
 	for _, label := range slices.Sorted(maps.Keys(g.Targets)) {
@@ -93,6 +95,7 @@ func Generate(g *graph.Graph) []byte {
 		fmt.Fprintf(&b, "  %s = target %s {\n", str(label), str(t.Builder))
 		fmt.Fprintf(&b, "    label = %s;\n    name = %s;\n    drvName = %s;\n    kind = %s;\n    pkg = %s;\n", str(label), str(name), str(drvName(t.Pkg, name)), str(t.Kind), str(t.Pkg))
 		fmt.Fprintf(&b, "    srcs = %s;\n    deps = %s;\n    inputs = %s;\n", strs(t.Srcs), list(deps), strs(t.Inputs))
+		fmt.Fprintf(&b, "    cargo = %s;\n", cargoOf(t.Pkg, cargo))
 		fmt.Fprintf(&b, "    attrs = builtins.fromJSON %s;\n  };\n", str(string(attrs)))
 	}
 	b.WriteString("})\n")
@@ -107,6 +110,21 @@ func drvName(pkg, name string) string {
 		return name
 	}
 	return product + "-" + name
+}
+
+// cargoOf is the Cargo workspace of pkg, the closest one above it, as Nix.
+func cargoOf(pkg string, cargo map[string]string) string {
+	best := ""
+	found := false
+	for ws := range cargo {
+		if (ws == "" || pkg == ws || strings.HasPrefix(pkg, ws+"/")) && (!found || len(ws) > len(best)) {
+			best, found = ws, true
+		}
+	}
+	if !found {
+		return "null"
+	}
+	return fmt.Sprintf("{ nix = root + \"/%s\"; dir = %s; }", escape.Replace(cargo[best]), str(best))
 }
 
 // Expr selects labels from the generated file, for nix-eval-jobs.

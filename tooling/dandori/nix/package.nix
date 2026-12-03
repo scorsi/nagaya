@@ -4,6 +4,9 @@
   git,
   makeWrapper,
   nix-eval-jobs,
+  crate2nix,
+  cargo,
+  rustc,
   src,
 }:
 buildGoModule {
@@ -28,11 +31,19 @@ buildGoModule {
     go vet ./...
   '';
 
-  # dandori-cli builds the dandori binary. `dandori test` evaluates with nix-eval-jobs (ADR 0006);
+  # dandori-cli builds the dandori binary. `dandori test` evaluates with nix-eval-jobs (ADR 0006)
+  # and generates Cargo workspaces' crate graphs with crate2nix and cargo metadata (ADR 0004);
   # nix itself is the machine's.
   postInstall = ''
     mv $out/bin/dandori-cli $out/bin/dandori
-    wrapProgram $out/bin/dandori --prefix PATH : ${lib.makeBinPath [ nix-eval-jobs ]}
+    wrapProgram $out/bin/dandori --prefix PATH : ${
+      lib.makeBinPath [
+        nix-eval-jobs
+        crate2nix
+        cargo
+        rustc
+      ]
+    }
   '';
 
   meta = {

@@ -33,7 +33,7 @@ target(name = "bare", kind = "k")`,
 	if err != nil {
 		t.Fatal(err)
 	}
-	file, err := Write(root, g)
+	file, err := Write(root, g, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -53,11 +53,13 @@ target(name = "bare", kind = "k")`,
     srcs = [ "p/a.go" ];
     deps = [ ];
     inputs = [ "nixpkgs" ];
+    cargo = null;
     attrs = builtins.fromJSON "{}";
   };`,
 		`    srcs = [ "p/a b.go" ];
     deps = [ self."//p:lib" ];
     inputs = [ ];
+    cargo = null;
     attrs = builtins.fromJSON "{\"l\":[1,true],\"s\":\"\${x}\\\"\"}";`,
 	} {
 		if !strings.Contains(got, want) {
@@ -81,6 +83,21 @@ func TestDrvName(t *testing.T) {
 	} {
 		if got := drvName(tc.pkg, tc.name); got != tc.want {
 			t.Errorf("drvName(%q, %q) = %q, want %q", tc.pkg, tc.name, got, tc.want)
+		}
+	}
+}
+
+func TestCargoOf(t *testing.T) {
+	ws := map[string]string{"k": "dandori-out/cargo/k/Cargo.nix", "k/sub": "dandori-out/cargo/k/sub/Cargo.nix"}
+	for pkg, want := range map[string]string{
+		"k/core":    `{ nix = root + "/dandori-out/cargo/k/Cargo.nix"; dir = "k"; }`,
+		"k":         `{ nix = root + "/dandori-out/cargo/k/Cargo.nix"; dir = "k"; }`,
+		"k/sub/x":   `{ nix = root + "/dandori-out/cargo/k/sub/Cargo.nix"; dir = "k/sub"; }`,
+		"kx/core":   "null",
+		"elsewhere": "null",
+	} {
+		if got := cargoOf(pkg, ws); got != want {
+			t.Errorf("cargoOf(%q) = %s, want %s", pkg, got, want)
 		}
 	}
 }
