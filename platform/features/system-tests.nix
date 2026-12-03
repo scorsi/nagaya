@@ -15,6 +15,10 @@
       use-cgroups = true;
       # Merged with NixOS' own (kvm, nixos-test, ...), not in place of them.
       system-features = [ "uid-range" ];
+      # The machines' TUN devices (kekkai-node's overlay): systemd-nspawn passes the host's into
+      # each container. Every build sees it, but only one that is root in its user namespace
+      # (uid-range) can create an interface with it; it is 0666 on the host anyway.
+      extra-sandbox-paths = [ "/dev/net/tun" ];
     };
   };
 }
