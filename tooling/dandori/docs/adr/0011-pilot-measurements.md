@@ -1,6 +1,6 @@
 # ADR 0011 — Pilot measurements
 
-Status: In progress — step 1 measured 2026-12-03, step 3 partly (crate tests only)
+Status: Measured — step 1 on 2026-12-03, step 3 on 2026-12-03
 
 ## Context
 
@@ -56,8 +56,42 @@ Reading:
 
 ## Step 3: after the pilot
 
-To be measured with the same scenarios, through `dandori test`, once kekkai's system tests and
-other checks are dandori targets.
+kekkai's 16 checks as dandori targets (`50c31f60`): its crates (`rust_test`, clippy `-lint`),
+its 9 system tests (8 nspawn, `reload` in a VM), `relay-has-no-tunnel` and `modules-eval`
+(`nix_test`), `buf-lint` and `versions-identical` (`sh_test`), and a `-fmt` per target in place
+of treefmt: 92 test and lint targets under `//dandori/...` and `//kekkai/...`. The log and metric
+validation (nisshi, masu) of four VM tests was not ported yet.
+
+Same laptop, same protocol as step 1: a worktree, every output in the store at the start, each
+scenario a commit on top of the previous one. Two runs per scenario: `dandori test` (the
+targets affected against `main`, the daily use), then `dandori test --all` (every target
+evaluated, dandori's and kekkai's, the counterpart of step 1's 16 builds).
+The second run finds the first's builds in the store: it measures the evaluation.
+
+| Scenario | `dandori test` | `dandori test --all` | Step 1 |
+|---|---|---|---|
+| (c) no change, same commit | 0.15 s, nothing affected | 37 s, 92 cached | 2.4 s |
+| a new commit changing nothing kekkai uses | 0.04 s, nothing affected | 37 s, 92 cached | 92 s |
+| (b) a line in `kekkai/README.md` | 0.03 s, nothing affected | 37 s, 92 cached | 94 s, 1 check |
+| a comment in another product | 0.04 s, nothing affected | 37 s, 92 cached | 97 s |
+| (a) a comment in `kekkai-lighthouse/src/main.rs` | 470 s, 21 affected, 10 built | 34 s, 92 cached | 913 s, 14 checks |
+
+The one-crate edit built the lighthouse crate's `-fmt`, `-lint`, test and test lint, then what
+runs its binary: `modules-eval` and the five system tests with a lighthouse (`nat-direct`,
+`nat-relayed`, `relay-upgrade`, `reload`, `roaming`). The 11 cached ones are those tests' `-fmt`
+and `-lint`: they depend on the crate in the graph but read only their `files` deps, so their
+derivations did not change. The other four system tests and every crate but the lighthouse's
+were not affected.
+
+Reading:
+
+- **Nothing to do costs nothing**: affected targets are computed from the BUILD files without
+  evaluating Nix, so a commit that leaves kekkai alone answers in milliseconds, against 92 s.
+- **Evaluating every target costs about 35 s**, once, in one `nix-eval-jobs`: step 1 paid
+  2 to 11 s per check, 95 s in all.
+- **A leaf crate's edit rebuilds what uses that crate**: 10 targets in 7.8 minutes instead of 14
+  checks in 15 minutes; the remaining time is the five system tests, which do run the changed
+  binary.
 
 ### Interim, 2026-12-03: crate tests only
 
