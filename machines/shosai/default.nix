@@ -23,6 +23,7 @@ in
       nixos.plymouth
       nixos.desktop-apps
       nixos.claude-code
+      nixos.system-tests # dandori's system tests run here (nspawn containers)
 
       # ─── User features ────────────────────────────────────────────────
       {
