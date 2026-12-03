@@ -5,19 +5,35 @@ crates come from Cargo.lock, never from BUILD files. Data a crate reads outside 
 (protos, test vectors) comes from `files` targets in its deps.
 """
 
-load("//dandori/rules:check.bzl", "fmt_check")
 load("//dandori/rules:primitive.bzl", "target")
 
-# rustfmt's style edition is treefmt-nix's default, which the products' treefmt used.
-RUST_FORMATTER = {
-    "command": "find . -name '*.rs' -print0 | xargs -0 rustfmt --check --edition 2024",
-    "ext": ".rs",
-    "tool": "rustfmt",
-}
+def rust_fmt(name, srcs, deps = [], visibility = None):
+    """Makes `<name>-fmt`, rustfmt in check mode, when srcs hold .rs files.
+
+    deps: the target's; its `files` deps reach the tree (a #[path] module) and are checked as
+    well, with the repository's rustfmt.toml (//:lint-config).
+    """
+    checked = [s for s in srcs if s.endswith(".rs")]
+    if not checked:
+        return
+    target(
+        name = name + "-fmt",
+        kind = "fmt_lint",
+        srcs = checked,
+        deps = deps + ["//:lint-config"],
+        visibility = visibility,
+        inputs = ["nixpkgs"],
+        builder = "//dandori/rules:sh.nix",
+        attrs = {
+            # rustfmt's style edition is treefmt-nix's default, which the products' treefmt used.
+            "command": "find . -name '*.rs' -print0 | xargs -0 rustfmt --check --edition 2024",
+            "tools": ["rustfmt"],
+        },
+    )
 
 def _rust(kind, name, srcs, deps, visibility, tools, crate):
     """Also makes `<name>-fmt` (rustfmt) and `<name>-lint` (clippy)."""
-    fmt_check(name, srcs, deps, [RUST_FORMATTER], visibility)
+    rust_fmt(name, srcs, deps, visibility)
     target(
         name = name,
         kind = kind,

@@ -4,17 +4,29 @@ Every Go target depends on its module's go_module, which brings go.mod, go.sum a
 third-party modules.
 """
 
-load("//dandori/rules:check.bzl", "fmt_check")
 load("//dandori/rules:primitive.bzl", "glob", "target")
 
-GO_FORMATTER = {
-    "command": "out=$(find . -name '*.go' -print0 | xargs -0 gofmt -l); [ -z \"$out\" ] || { echo \"not gofmt-ed: $out\"; exit 1; }",
-    "ext": ".go",
-    "tool": "go",
-}
+def go_fmt(name, srcs, deps = [], visibility = None):
+    """Makes `<name>-fmt`, gofmt in check mode, when srcs hold .go files."""
+    checked = [s for s in srcs if s.endswith(".go")]
+    if not checked:
+        return
+    target(
+        name = name + "-fmt",
+        kind = "fmt_lint",
+        srcs = checked,
+        deps = deps + ["//:lint-config"],
+        visibility = visibility,
+        inputs = ["nixpkgs"],
+        builder = "//dandori/rules:sh.nix",
+        attrs = {
+            "command": "out=$(find . -name '*.go' -print0 | xargs -0 gofmt -l); [ -z \"$out\" ] || { echo \"not gofmt-ed: $out\"; exit 1; }",
+            "tools": ["go"],
+        },
+    )
 
 def _go(kind, name, srcs, deps, visibility, attrs = {}):
-    fmt_check(name, srcs, deps, [GO_FORMATTER], visibility)
+    go_fmt(name, srcs, deps, visibility)
     target(
         name = name,
         kind = kind,

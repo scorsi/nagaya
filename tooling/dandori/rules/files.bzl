@@ -1,13 +1,16 @@
 """Files other targets read, such as protos or test vectors, at their repository paths."""
 
-load("//dandori/rules:check.bzl", "fmt_check")
-load("//dandori/rules:go.bzl", "GO_FORMATTER")
-load("//dandori/rules:nix.bzl", "NIX_FORMATTER")
+load("//dandori/rules:go.bzl", "go_fmt")
+load("//dandori/rules:nix.bzl", "nix_fmt")
 load("//dandori/rules:primitive.bzl", "target")
-load("//dandori/rules:rust.bzl", "RUST_FORMATTER")
+load("//dandori/rules:rust.bzl", "rust_fmt")
 
 def files(name, srcs, visibility = None):
-    fmt_check(name, srcs, [], [GO_FORMATTER, NIX_FORMATTER, RUST_FORMATTER], visibility)
+    """Also makes `<name>-fmt` for the language of its srcs: one formatted language per target
+    (two would declare `<name>-fmt` twice)."""
+    go_fmt(name, srcs, visibility = visibility)
+    nix_fmt(name, srcs, visibility = visibility)
+    rust_fmt(name, srcs, visibility = visibility)
     target(
         name = name,
         kind = "files",

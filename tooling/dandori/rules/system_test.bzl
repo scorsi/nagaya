@@ -7,9 +7,8 @@ module>; }`; its pkgs has the deps' Rust binaries under their crate names, as th
 modules expect them (`mkPackageOption pkgs "kekkai-node"`).
 """
 
-load("//dandori/rules:check.bzl", "fmt_check")
 load("//dandori/rules:lua.bzl", "lua_lint")
-load("//dandori/rules:nix.bzl", "NIX_FORMATTER")
+load("//dandori/rules:nix.bzl", "nix_fmt")
 load("//dandori/rules:primitive.bzl", "target")
 
 def system_test(name, srcs, script, machines, backend, data = None, deps = [], visibility = None):
@@ -25,7 +24,7 @@ def system_test(name, srcs, script, machines, backend, data = None, deps = [], v
     """
     if backend not in ("nspawn", "vm"):
         fail("system_test %s: backend is \"nspawn\" or \"vm\", not %r" % (name, backend))
-    fmt_check(name, srcs, deps, [NIX_FORMATTER], visibility)
+    nix_fmt(name, srcs, deps, visibility)
     lua_lint(
         name = name + "-lint",
         srcs = [s for s in srcs if s.endswith(".lua")],
