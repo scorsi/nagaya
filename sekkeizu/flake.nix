@@ -85,7 +85,7 @@
     # The Nix binary cache (features/oroshi/oroshi.nix); its masu and nisshi inputs are test-only.
     oroshi.url = "path:../oroshi";
 
-    # The overlay network (features/kekkai/kekkai.nix); its masu and nisshi inputs are test-only.
+    # The overlay network (features/kekkai/kekkai.nix).
     kekkai.url = "path:../kekkai";
 
     # The reverse proxy (features/genkan.nix); its masu and nisshi inputs are test-only.

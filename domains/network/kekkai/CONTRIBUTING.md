@@ -11,9 +11,9 @@ nushell. No other toolchain is supported.
 ## Checks
 
 ```sh
-# from the monorepo's root, one check at a time (list: nix eval .#checks.x86_64-linux --apply builtins.attrNames)
-nix build .#checks.x86_64-linux.kekkai-cargo-test   # unit tests; the others: lint, modules, nixosTests (KVM)
-nix build .#checks.x86_64-linux.kekkai-treefmt      # treefmt: rustfmt, nixfmt
+# from the monorepo's root: dandori targets (dandori/README.md)
+dandori test                  # the targets a change affects
+dandori test //kekkai/...     # all of them: crate tests, clippy (-lint), rustfmt and nixfmt (-fmt), system tests
 ```
 
 ## Protobuf
@@ -26,4 +26,4 @@ written by hand (ADR 0033).
 ## Versioning
 
 One semver version in `VERSION`, mirrored in `Cargo.toml` (`[workspace.package].version`) and
-inherited by every binary. The `kekkai-versions-identical` check fails on drift (ADR 0024).
+inherited by every binary. The `//kekkai:versions-identical` target fails on drift (ADR 0024).

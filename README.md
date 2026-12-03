@@ -50,7 +50,7 @@ its full history imported from its former repository, and [sekkeizu](sekkeizu) d
 ```sh
 nix eval .#packages.x86_64-linux --apply builtins.attrNames   # what can be built
 nix build .#kekkai                                            # a product's default package
-nix build .#checks.x86_64-linux.kekkai-treefmt                # one check
+nix build .#checks.x86_64-linux.hikyaku-treefmt                # one check
 nix develop .#kekkai                                          # a product's dev shell
 nix fmt
 cd kekkai && nix run ..#kekkai-fmt                            # format one product, from its directory

@@ -16,8 +16,8 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 
   ```sh
   timeout 3600 systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=2G \
-    nix build --max-jobs 2 --cores 6 --keep-going -o result-kekkai-treefmt \
-    .#checks.x86_64-linux.kekkai-treefmt
+    nix build --max-jobs 2 --cores 6 --keep-going -o result-hikyaku-treefmt \
+    .#checks.x86_64-linux.hikyaku-treefmt
   ```
 
   Listing names is cheap: `nix eval .#checks.x86_64-linux --apply builtins.attrNames`.

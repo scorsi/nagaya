@@ -15,16 +15,6 @@
     };
 
     crane.url = "github:ipetkov/crane";
-
-    # Test-only: the log and metric validators run by the nixosTests (ADR 0019).
-    nisshi = {
-      url = "path:../nisshi";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    masu = {
-      url = "path:../masu";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
