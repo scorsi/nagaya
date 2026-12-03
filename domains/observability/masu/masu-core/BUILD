@@ -1,14 +1,10 @@
 load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
 
-# build.rs compiles ../proto with protoc.
+# Includes the protos' generated code from //masu/proto:proto-rust.
 rust_library(
     name = "masu-core",
-    srcs = [
-        "Cargo.toml",
-        "build.rs",
-    ] + glob(["src/**/*.rs"]),
-    tools = ["protobuf"],
-    deps = ["//masu/proto"],
+    srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
+    deps = ["//masu/proto:proto-rust"],
 )
 
 rust_test(

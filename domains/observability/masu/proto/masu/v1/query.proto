@@ -32,7 +32,9 @@ message QueryError {
   string reason = 1;
   string message = 2;
 }
-message SeriesFrame { repeated Series series = 1; }
+message SeriesFrame {
+  repeated Series series = 1;
+}
 message Series {
   map<string, string> labels = 1;
   google.protobuf.Timestamp start = 2;
@@ -40,7 +42,9 @@ message Series {
   repeated google.protobuf.Timestamp ts = 4;
   repeated double values = 5;
 }
-message TableFrame { repeated google.protobuf.Struct rows = 1; }
+message TableFrame {
+  repeated google.protobuf.Struct rows = 1;
+}
 message CountsFrame {
   google.protobuf.Timestamp start = 1;
   google.protobuf.Duration step = 2;

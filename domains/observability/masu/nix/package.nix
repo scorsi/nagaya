@@ -1,9 +1,11 @@
 # The masu workspace built by crane: the data CLI `masu`, datastore `masu-store` and reader `masu-query`
-# (ADR 0012) in one package. build.rs compiles proto/ with prost-build, which needs protoc.
-# `passthru.pusher` is the test pusher of ADR 0009, for the nixosTests only.
+# (ADR 0012) in one package. masu-core includes the protos' generated code, which dandori's
+# //masu/proto:proto-rust makes for its targets: made here the same way, at the same path,
+# before cargo builds. The test pusher of ADR 0009 is a dandori target (//masu/masu-pusher).
 {
   lib,
   protobuf,
+  protoc-gen-prost,
   openssl,
   craneLib,
 }:
@@ -12,41 +14,44 @@ let
     pname = "masu";
     version = (lib.importTOML ../Cargo.toml).workspace.package.version;
     strictDeps = true;
-    nativeBuildInputs = [ protobuf ];
     nativeCheckInputs = [ openssl ]; # Test-only TLS peers generate ephemeral certificates.
-    PROTOC = "${protobuf}/bin/protoc";
     src = lib.fileset.toSource {
       root = ../.;
       fileset = lib.fileset.unions [
         (craneLib.fileset.commonCargoSources ../.)
-        ../proto
+        # The protos only: proto/dandori-out is the working tree's link to generated code.
+        (lib.fileset.fileFilter (f: f.hasExt "proto") ../proto)
         # Tests read the fixtures and the convention's examples.
         ../fixtures
         ../docs/metric-convention.md
       ];
     };
   };
+  # The options of //masu/proto (proto/BUILD).
+  generated = {
+    nativeBuildInputs = [
+      protobuf
+      protoc-gen-prost
+    ];
+    preBuild = ''
+      rm -rf proto/dandori-out
+      mkdir -p proto/dandori-out/proto-rust
+      cd proto
+      protoc --prost_out=dandori-out/proto-rust \
+        --prost_opt=bytes=.,btree_map=.masu.v1.QueryRequest.queries,btree_map=.masu.v1.QueryResponse.results \
+        -I . $(find masu -name "*.proto")
+      cd ..
+    '';
+  };
   cargoArtifacts = craneLib.buildDepsOnly common;
 in
 craneLib.buildPackage (
   common
+  // generated
   // {
     inherit cargoArtifacts;
     cargoExtraArgs = "--locked -p masu -p masu-store -p masu-query";
-    doCheck = false; # the tests run in checks.cargo-test
+    doCheck = false; # the tests are dandori targets
     meta.mainProgram = "masu";
-    passthru = {
-      inherit common;
-      pusher = craneLib.buildPackage (
-        common
-        // {
-          inherit cargoArtifacts;
-          pname = "masu-pusher";
-          cargoExtraArgs = "--locked -p masu-pusher";
-          doCheck = false;
-          meta.mainProgram = "masu-pusher";
-        }
-      );
-    };
   }
 )

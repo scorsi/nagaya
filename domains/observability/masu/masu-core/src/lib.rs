@@ -14,7 +14,8 @@ pub mod seal;
 pub mod store;
 pub mod time;
 
-/// The ingestion and query documents (ADRs 0003/0013), generated from `proto/masu/v1/`.
+/// The ingestion and query documents (ADRs 0003/0013), generated from `proto/masu/v1/` by
+/// dandori's `//masu/proto:proto-rust` and linked into `proto/dandori-out/` by `dandori gen`.
 pub mod pb {
-    include!(concat!(env!("OUT_DIR"), "/masu.v1.rs"));
+    include!("../../proto/dandori-out/proto-rust/masu/v1/masu.v1.rs");
 }
