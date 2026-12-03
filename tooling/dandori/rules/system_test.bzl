@@ -22,6 +22,8 @@ def system_test(name, srcs, script, machines, data = None, deps = [], visibility
     lua_lint(
         name = name + "-lint",
         srcs = [s for s in srcs if s.endswith(".lua")],
+        # The Lua modules of its `files` deps (a product's shared helpers) are checked with it.
+        deps = deps,
         visibility = visibility,
     )
     target(

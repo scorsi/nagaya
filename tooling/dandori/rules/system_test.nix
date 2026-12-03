@@ -44,6 +44,10 @@ let
   # evaluation (lib.fileset): no import from derivation.
   tree = sources (srcPaths ++ lib.concatMap (d: d.dandoriPaths or [ ]) deps);
   dir = "${tree}/${pkg}";
+  # The directories of its `files` deps' Lua modules, such as a product's common.lua.
+  luaDirs = lib.unique (
+    map dirOf (lib.filter (lib.hasSuffix ".lua") (lib.concatMap (d: d.dandoriPaths or [ ]) deps))
+  );
   test = testPkgs.testers.runNixOSTest {
     name = drvName;
     containers = import "${dir}/${attrs.machines}" {
@@ -79,8 +83,10 @@ pkgs.runCommand drvName
     {
       requiredSystemFeatures = [ "uid-range" ];
       inherit lints;
-      # The test package's Lua modules, such as a product's common.lua, for every script under it.
-      LUA_PATH = "${dir}/?.lua";
+      # What scripts require: the Lua modules of the test's package and of its `files` deps.
+      LUA_PATH = lib.concatMapStringsSep ";" (d: "${d}/?.lua") (
+        [ dir ] ++ map (d: "${tree}/${d}") luaDirs
+      );
       nativeBuildInputs = [
         driver
         pkgs.systemd
