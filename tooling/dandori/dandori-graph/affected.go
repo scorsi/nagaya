@@ -9,9 +9,11 @@ import (
 )
 
 // lockfiles maps a lockfile to the kinds (by prefix) of the workspace it locks: every target of
-// that kind under the lockfile's directory (ADR 0005). go.mod holds the module's requirements.
+// that kind under the lockfile's directory (ADR 0005). go.mod holds the module's requirements, a
+// workspace's Cargo.toml the versions its crates share (a crate's own is in its srcs).
 var lockfiles = map[string]string{
 	"Cargo.lock":     "rust_",
+	"Cargo.toml":     "rust_",
 	"go.mod":         "go_",
 	"go.sum":         "go_",
 	"pnpm-lock.yaml": "pnpm_",

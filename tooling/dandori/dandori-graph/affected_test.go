@@ -29,6 +29,7 @@ target(name = "q", kind = "go_library", srcs = ["q.go"])`
 		{"a builder", []string{"rules/go.nix"}, nil, []string{"//p/lib:lib_test"}},
 		{"go.sum: the go targets of its module", []string{"p/go.sum"}, nil, all},
 		{"root Cargo.lock: rust targets only", []string{"Cargo.lock"}, nil, []string{"//q:rs"}},
+		{"root Cargo.toml: rust targets only", []string{"Cargo.toml"}, nil, []string{"//q:rs"}},
 		{"pnpm lock without pnpm targets", []string{"pnpm-lock.yaml"}, nil, nil},
 		{"a deleted file: its package", []string{"p/app/gone.go"}, nil, []string{"//p/app:app"}},
 		{"a deleted file outside packages", []string{"gone.go"}, nil, nil},
