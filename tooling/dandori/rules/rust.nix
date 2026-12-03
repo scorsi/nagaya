@@ -64,7 +64,7 @@ let
       }
       # cargo never runs a `test = false` binary as a test (fuzz targets would fuzz forever);
       # crate2nix does not know the flag.
-      // lib.optionalAttrs (kind == "rust_test" && name == crate) {
+      // lib.optionalAttrs (kind == "rust_test" && name == crate && untested != [ ]) {
         crateBin = lib.filter (b: !lib.elem b.name untested) (old.crateBin or [ ]);
       }
     ) crates;
