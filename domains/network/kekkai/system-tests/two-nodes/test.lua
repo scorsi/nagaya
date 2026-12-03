@@ -5,6 +5,7 @@ local common = require("common")
 
 local check = dandori.check
 local data = json.decode(dandori.read("data.json"))
+local keys = common.keys()
 local function underlay(n) return "192.168.1." .. data.number[n] end
 local function overlay4(n) return "10.77.0." .. data.number[n] end
 local function overlay6(n) return "fd77::" .. data.number[n] end
@@ -22,7 +23,7 @@ local out = a:succeed("kekkai-node config check --config /etc/kekkai/node.toml 2
 check(out:match(": ok%s*$"), "config check", out)
 a:succeed(string.format(
   [[printf '[node]\nprivate_key = "%s"\naddresses = ["10.77.0.1/32"]\n' > /tmp/inline.toml]],
-  data.keys.a.private))
+  keys.a.private))
 out = a:fail("kekkai-node config check --config /tmp/inline.toml 2>&1")
 check(out:find("inline secret", 1, true), "inline secret refused", out)
 
@@ -30,8 +31,8 @@ dandori.log("control socket is 0660 root:kekkai, outsiders are refused")
 out = a:succeed("stat -c '%a %U:%G' /run/kekkai/control.sock")
 check(out:match("^%s*(.-)%s*$") == "660 root:kekkai", "socket mode", out)
 local status
-status, out = common.status(a, "alice")
-check(status.node.public_key == data.keys.a.public, "alice's status", out)
+status, out = common.status(a, { user = "alice" })
+check(status.node.public_key == keys.a.public, "alice's status", out)
 out = a:fail("runuser -u mallory -- kekkai status --json 2>&1")
 check(out:find("permission denied", 1, true), "mallory refused", out)
 
@@ -46,7 +47,7 @@ dandori.log("status --json shows the name, a direct path, a recent handshake and
 for _, case in ipairs({ { a, "b" }, { b, "a" } }) do
   local m, name = case[1], case[2]
   status, out = common.status(m)
-  local peers = common.peers_with_key(status, data.keys[name].public)
+  local peers = common.peers_with_key(status, keys[name].public)
   check(#peers == 1, "one peer " .. name, out)
   local p = peers[1]
   check(p.name == name, "peer name", out)

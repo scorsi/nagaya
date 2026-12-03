@@ -133,7 +133,7 @@ let
     libraries = [ pkgs.python3Packages.noiseprotocol ];
     # The script's comment lines are long; the rest is checked.
     flakeIgnore = [ "E501" ];
-  } (builtins.readFile ./forge-init.py);
+  } (builtins.readFile ../../system-tests/certificates/forge-init.py);
 in
 pkgs.testers.nixosTest {
   name = "kekkai-certificates";

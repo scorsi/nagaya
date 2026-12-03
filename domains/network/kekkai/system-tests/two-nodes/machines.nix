@@ -1,11 +1,13 @@
 # v0.2 acceptance (docs/milestones.md), as a dandori system test (dandori ADR 0007): two nodes on
 # one network ping each other over the overlay, a third with an unlisted key gets only silence.
 # Ported from nix/tests/two-nodes.nix, whose log and metric validation (nisshi, masu) stays there
-# until their validators are dandori targets. The keys and addresses are data.json's, which
-# the script reads too.
+# until their validators are dandori targets. The keys (../keys.json) and the addresses
+# (data.json) are read by the script too.
 { pkgs, lib }:
 let
-  data = builtins.fromJSON (builtins.readFile ./data.json);
+  data = builtins.fromJSON (builtins.readFile ./data.json) // {
+    keys = builtins.fromJSON (builtins.readFile ../keys.json);
+  };
   underlay = n: "192.168.1.${toString data.number.${n}}";
   overlay4 = n: "10.77.0.${toString data.number.${n}}";
   overlay6 = n: "fd77::${toString data.number.${n}}";
