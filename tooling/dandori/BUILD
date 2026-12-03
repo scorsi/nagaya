@@ -2,5 +2,5 @@ load("//dandori/rules:go.bzl", "go_module")
 
 go_module(
     name = "mod",
-    modules_hash = "sha256-MxTniDbRrhBrXi8hI0NTFMh4ULU0XYRGxtEU/MOSul4=",
+    modules_hash = "sha256-Pq1C0tREfZw83uyIrTDFrPh53UyKoh8b1EyeR0AAk7M=",
 )

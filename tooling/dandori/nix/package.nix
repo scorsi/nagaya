@@ -15,7 +15,7 @@ buildGoModule {
   inherit src;
 
   # Changes whenever go.sum does: set to lib.fakeHash and read the new value from the build error.
-  vendorHash = "sha256-U/wgTp6I9aI73sKBpziHFylqC6T8vd4AZSYCDTKZBzI=";
+  vendorHash = "sha256-h3Dl5ZtDCeOGVeBeKks3D1bB+SjXwIYY/l+H7rkJTjs=";
 
   ldflags = [
     "-s"

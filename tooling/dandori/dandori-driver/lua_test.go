@@ -1,0 +1,113 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"errors"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+// fake runs commands in a host shell; `systemctl show` answers the next of units' states.
+type fake struct {
+	started int
+	units   []string
+}
+
+func (f *fake) Start() error { f.started++; return nil }
+func (f *fake) Stop() error  { return nil }
+func (f *fake) Execute(ctx context.Context, cmd string) (int, string, error) {
+	if strings.HasPrefix(cmd, "systemctl show") {
+		state := f.units[0]
+		if len(f.units) > 1 {
+			f.units = f.units[1:]
+		}
+		return 0, state + "\n", nil
+	}
+	if strings.HasPrefix(cmd, "systemctl status") {
+		return 3, "kekkai-node.service: failed (Result: exit-code)\n", nil
+	}
+	out, err := exec.CommandContext(ctx, "sh", "-c", cmd).CombinedOutput()
+	var exit *exec.ExitError
+	if errors.As(err, &exit) {
+		return exit.ExitCode(), string(out), nil
+	}
+	return 0, string(out), err
+}
+
+// script runs a Lua script against machines a and b.
+func script(t *testing.T, src string, a, b *fake) (string, error) {
+	t.Helper()
+	pause = func(time.Duration) {}
+	file := filepath.Join(t.TempDir(), "test.lua")
+	if err := os.WriteFile(file, []byte(src), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var log bytes.Buffer
+	err := run(file, map[string]Machine{"a": a, "b": b}, &log)
+	return log.String(), err
+}
+
+func TestScript(t *testing.T) {
+	dir := t.TempDir()
+	a, b := &fake{units: []string{"activating", "activating", "active"}}, &fake{units: []string{"active"}}
+	log, err := script(t, `
+local a, b = machine("a"), machine("b")
+start_all()
+log(a:succeed("echo hello"))
+a:fail("exit 3")
+local status, out = a:execute("echo oops; exit 2")
+assert(status == 2 and out == "oops\n", "execute: " .. status .. " " .. out)
+-- succeeds on the third try
+a:wait_until_succeeds("n=$(cat `+dir+`/n 2>/dev/null || echo 0); echo $((n+1)) > `+dir+`/n; [ $n -ge 2 ]")
+a:wait_until_fails("false")
+a:wait_for_unit("kekkai-node")
+b:wait_for_unit("kekkai-node", { timeout = 1 })
+`, a, b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if log != "hello\n\n" || a.started != 1 || b.started != 1 {
+		t.Fatalf("log %q, started a %d b %d", log, a.started, b.started)
+	}
+}
+
+func TestRequire(t *testing.T) {
+	pause = func(time.Duration) {}
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "common.lua"), []byte("return { greet = function(m) return m:succeed('echo hi from ' .. m:name()) end }"), 0o644)
+	os.WriteFile(filepath.Join(dir, "test.lua"), []byte("log(require('common').greet(machine('a')))"), 0o644)
+	var log bytes.Buffer
+	if err := run(filepath.Join(dir, "test.lua"), map[string]Machine{"a": &fake{}}, &log); err != nil || log.String() != "hi from a\n\n" {
+		t.Fatalf("log %q, %v", log.String(), err)
+	}
+}
+
+func TestScriptErrors(t *testing.T) {
+	for _, tc := range []struct {
+		name, src string
+		units     []string
+		want      []string
+	}{
+		{"succeed fails", "\nmachine('a'):succeed('echo boom; exit 4')", nil, []string{"test.lua:2:", "a: echo boom; exit 4 failed (status 4):", "boom"}},
+		{"fail succeeds", "machine('a'):fail('true')", nil, []string{"succeeded, expected a failure"}},
+		{"timeout", "machine('a'):wait_until_succeeds('false', { timeout = 0.01 })", nil, []string{"did not succeed within 0.01s"}},
+		{"unit failed", "machine('a'):wait_for_unit('kekkai-node')", []string{"activating", "failed"}, []string{"unit kekkai-node failed", "Result: exit-code"}},
+		{"unit never active", "machine('a'):wait_for_unit('x', { timeout = 0.01 })", []string{"inactive"}, []string{`unit x not active within 0.01s (state "inactive")`}},
+		{"unknown machine", "machine('c')", nil, []string{`no machine "c" (machines: a, b)`}},
+		{"lua error", "local x = nil + 1", nil, []string{"test.lua:1:", "cannot perform add operation"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := script(t, tc.src, &fake{units: append(tc.units, "inactive")}, &fake{})
+			for _, w := range tc.want {
+				if err == nil || !strings.Contains(err.Error(), w) {
+					t.Errorf("error %v, want it to contain %q", err, w)
+				}
+			}
+		})
+	}
+}
