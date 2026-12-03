@@ -18,7 +18,8 @@ dandori test [--all] [//<dir>/... | <label>]...  # build test targets: the affec
 ## BUILD files
 
 A target is `//<dir>:<name>`, `:<name>` in the same file, `//<dir>` when the name is the
-directory's. Rules live in [rules/](rules) and end in the primitive:
+directory's. Rules live in [rules/](rules) and end in the primitive, declared for editors
+in [rules/primitive.bzl](rules/primitive.bzl) (ADR 0010; the root `WORKSPACE` is only for starpls):
 
 ```python
 target(

@@ -17,6 +17,8 @@ builtins.
 - **`//dandori/rules:primitive.bzl`** declares `target` and `glob` with their real signatures
   and docs and bodies that only `fail()`. Rule files load them from it; dandori never runs it,
   loading it gives its builtins. BUILD files keep both without a load.
+- A **`WORKSPACE`**, comments only, at the repository root marks it for starpls, which resolves
+  `//…` labels only inside a Bazel workspace. dandori ignores it: its root is git's.
 
 ## Consequences
 
