@@ -59,6 +59,9 @@ generates `dandori-out/cargo/<ws>/Cargo.nix` with crate2nix when a `Cargo.toml` 
 crate as cargo does. A crate is built from its declared files only; what it reads outside its
 directory (protos, test vectors, a `#[path]` module) comes from `files` targets in its deps.
 
+Nix: a `nix_test` is a file `{ pkgs, lib }: <derivation>` of assertions (module evaluations,
+the crate graph of its Rust deps), its `pkgs` holding the deps' crates under their names.
+
 ## Development
 
 ```sh
