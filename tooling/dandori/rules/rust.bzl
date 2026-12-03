@@ -5,12 +5,19 @@ crates come from Cargo.lock, never from BUILD files. Data a crate reads outside 
 (protos, test vectors) comes from `files` targets in its deps.
 """
 
-load("//dandori/rules:fmt.bzl", "fmt")
+load("//dandori/rules:check.bzl", "fmt_check")
 load("//dandori/rules:primitive.bzl", "target")
 
+# rustfmt's style edition is treefmt-nix's default, which the products' treefmt used.
+RUST_FORMATTER = {
+    "command": "find . -name '*.rs' -print0 | xargs -0 rustfmt --check --edition 2024",
+    "ext": ".rs",
+    "tool": "rustfmt",
+}
+
 def _rust(kind, name, srcs, deps, visibility, tools, crate):
-    """Also makes `<name>-fmt` (fmt.bzl) and `<name>-clippy`."""
-    fmt(name, srcs, deps, visibility)
+    """Also makes `<name>-fmt` (rustfmt) and `<name>-lint` (clippy)."""
+    fmt_check(name, srcs, deps, [RUST_FORMATTER], visibility)
     target(
         name = name,
         kind = kind,
@@ -24,7 +31,7 @@ def _rust(kind, name, srcs, deps, visibility, tools, crate):
     # clippy over the same crate, with --deny warnings (its tests too, as --all-targets); the
     # repository's clippy.toml applies.
     target(
-        name = name + "-clippy",
+        name = name + "-lint",
         kind = "rust_clippy_lint",
         srcs = srcs,
         deps = deps + ["//:lint-config"],

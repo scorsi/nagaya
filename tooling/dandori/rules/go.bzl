@@ -4,11 +4,17 @@ Every Go target depends on its module's go_module, which brings go.mod, go.sum a
 third-party modules.
 """
 
-load("//dandori/rules:fmt.bzl", "fmt")
+load("//dandori/rules:check.bzl", "fmt_check")
 load("//dandori/rules:primitive.bzl", "glob", "target")
 
+GO_FORMATTER = {
+    "command": "out=$(find . -name '*.go' -print0 | xargs -0 gofmt -l); [ -z \"$out\" ] || { echo \"not gofmt-ed: $out\"; exit 1; }",
+    "ext": ".go",
+    "tool": "go",
+}
+
 def _go(kind, name, srcs, deps, visibility, attrs = {}):
-    fmt(name, srcs, deps, visibility)
+    fmt_check(name, srcs, deps, [GO_FORMATTER], visibility)
     target(
         name = name,
         kind = kind,
