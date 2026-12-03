@@ -7,6 +7,7 @@ system_test(
         "*.lua",
         "*.nix",
     ]),
+    backend = "nspawn",
     machines = "machines.nix",
     script = "test.lua",
     deps = [
