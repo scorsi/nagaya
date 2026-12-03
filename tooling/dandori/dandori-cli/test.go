@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	cargo "github.com/scorsi/dandori/dandori-cargo"
 	graph "github.com/scorsi/dandori/dandori-graph"
 	nixgen "github.com/scorsi/dandori/dandori-nixgen"
+	rust "github.com/scorsi/dandori/dandori-rust"
 )
 
 // test builds test targets (ADR 0005, 0006): the affected ones, those under patterns
@@ -60,7 +60,7 @@ func test(root, here string, files, args []string, out io.Writer) error {
 		fmt.Fprintln(out, "no test target to run")
 		return nil
 	}
-	workspaces, err := cargo.Prepare(root, g)
+	workspaces, err := rust.Prepare(root, g)
 	if err != nil {
 		return err
 	}

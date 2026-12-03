@@ -1,7 +1,7 @@
-// Package cargo prepares the Cargo workspaces of the graph's Rust targets (ADR 0004): it checks
+// Package rust prepares the Cargo workspaces of the graph's Rust targets (ADR 0004): it checks
 // their BUILD deps agree with Cargo.toml (ADR 0003) and generates their crate graph with
 // crate2nix, which resolves features per root crate as cargo does.
-package cargo
+package rust
 
 import (
 	"bytes"

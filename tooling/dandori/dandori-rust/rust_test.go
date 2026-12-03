@@ -1,4 +1,4 @@
-package cargo
+package rust
 
 import (
 	"encoding/json"

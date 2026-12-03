@@ -66,6 +66,6 @@ cd dandori && go test ./...    # in `nix develop .#dandori`, from the root
 ```
 
 Code: `dandori-cli` (the `dandori` binary), `dandori-graph` (BUILD files, graph, affected
-targets), `dandori-nixgen` (generated Nix), `dandori-cargo` (Cargo workspaces), `rules/`
+targets), `dandori-nixgen` (generated Nix), `dandori-rust` (Cargo workspaces), `rules/`
 (Starlark rules and their Nix builders).
 Its own BUILD files describe it: `dandori query deps //dandori/dandori-cli:dandori`.

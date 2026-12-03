@@ -8,9 +8,9 @@ go_binary(
     ),
     deps = [
         "//dandori:mod",
-        "//dandori/dandori-cargo",
         "//dandori/dandori-graph",
         "//dandori/dandori-nixgen",
+        "//dandori/dandori-rust",
     ],
 )
 
@@ -20,8 +20,8 @@ go_test(
     tools = ["git"],
     deps = [
         "//dandori:mod",
-        "//dandori/dandori-cargo",
         "//dandori/dandori-graph",
         "//dandori/dandori-nixgen",
+        "//dandori/dandori-rust",
     ],
 )

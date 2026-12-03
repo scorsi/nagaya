@@ -1,7 +1,7 @@
 load("//dandori/rules:go.bzl", "go_library", "go_test")
 
 go_library(
-    name = "dandori-cargo",
+    name = "dandori-rust",
     srcs = glob(
         ["*.go"],
         exclude = ["*_test.go"],
@@ -13,7 +13,7 @@ go_library(
 )
 
 go_test(
-    name = "dandori-cargo_test",
+    name = "dandori-rust_test",
     srcs = glob(["*_test.go"]),
-    deps = [":dandori-cargo"],
+    deps = [":dandori-rust"],
 )

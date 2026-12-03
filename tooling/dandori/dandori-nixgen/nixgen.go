@@ -58,7 +58,7 @@ lib.fix (self: {
 `
 
 // Write generates dandori-out/default.nix under root and returns its path. cargo maps each Cargo
-// workspace to its generated Cargo.nix (dandori-cargo), both repository-relative.
+// workspace to its generated Cargo.nix (dandori-rust), both repository-relative.
 func Write(root string, g *graph.Graph, cargo map[string]string) (string, error) {
 	dir := filepath.Join(root, Dir)
 	if err := os.MkdirAll(dir, 0o755); err != nil {

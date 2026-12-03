@@ -1,5 +1,5 @@
 # Rust targets (ADR 0004): one derivation per crate, from the crate graph crate2nix generated
-# for the workspace (dandori-cargo), features resolved per root crate as cargo does. Every
+# for the workspace (dandori-rust), features resolved per root crate as cargo does. Every
 # workspace member is built from the tree of its declared files and of the `files` it uses,
 # laid out as in the repository: `workspace_member` enters the crate, so `../proto` resolves.
 {
