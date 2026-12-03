@@ -60,7 +60,9 @@ kekkai's 16 checks as dandori targets (`50c31f60`): its crates (`rust_test`, cli
 its 9 system tests (8 nspawn, `reload` in a VM), `relay-has-no-tunnel` and `modules-eval`
 (`nix_test`), `buf-lint` and `versions-identical` (`sh_test`), and a `-fmt` per target in place
 of treefmt: 92 test and lint targets under `//dandori/...` and `//kekkai/...`. The log and metric
-validation (nisshi, masu) of four VM tests was not ported yet.
+validation (nisshi, masu) of four VM tests was ported right after the measurement, the `nisshi`
+and `masu` binaries as `rust_binary` targets; then kekkai's root flake checks were deleted (ADR
+0012).
 
 Same laptop, same protocol as step 1: a worktree, every output in the store at the start, each
 scenario a commit on top of the previous one. Two runs per scenario: `dandori test` (the
