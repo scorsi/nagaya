@@ -52,6 +52,13 @@ timeout (`--timeout`, 30m). It reports each target as cached, built, failed or t
 Go: a `go_module` per `go.mod` (`modules_hash` is the hash of its third-party modules: set it to
 `""` and read the value from the first build), on which every Go target of the module depends.
 
+Rust: a `rust_library`, `rust_binary` or `rust_test` per crate, its `deps` matching its
+`Cargo.toml` path dependencies (checked before each run). For each Cargo workspace, dandori
+generates `dandori-out/cargo/<ws>/Cargo.nix` with crate2nix when a `Cargo.toml` or the
+`Cargo.lock` changes: one `buildRustCrate` derivation per crate, features resolved per root
+crate as cargo does. A crate is built from its declared files only; what it reads outside its
+directory (protos, test vectors, a `#[path]` module) comes from `files` targets in its deps.
+
 ## Development
 
 ```sh
@@ -59,5 +66,6 @@ cd dandori && go test ./...    # in `nix develop .#dandori`, from the root
 ```
 
 Code: `dandori-cli` (the `dandori` binary), `dandori-graph` (BUILD files, graph, affected
-targets), `dandori-nixgen` (generated Nix), `rules/` (Starlark rules and their Nix builders).
+targets), `dandori-nixgen` (generated Nix), `dandori-cargo` (Cargo workspaces), `rules/`
+(Starlark rules and their Nix builders).
 Its own BUILD files describe it: `dandori query deps //dandori/dandori-cli:dandori`.
