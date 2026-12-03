@@ -49,6 +49,10 @@ let
       args
       // {
         srcs = files args.srcs;
+        # The declared paths themselves, and the function making a tree of any of them: a
+        # builder joining its deps' files with its own (system tests) does so at evaluation.
+        srcPaths = args.srcs;
+        sources = files;
         inputs = lib.genAttrs args.inputs input;
         pkgs = if lib.elem "nixpkgs" args.inputs then pkgs else null;
       }

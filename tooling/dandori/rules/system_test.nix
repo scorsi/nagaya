@@ -5,7 +5,8 @@
   pkgs,
   drvName,
   pkg,
-  srcs,
+  srcPaths,
+  sources,
   deps,
   attrs,
   ...
@@ -38,7 +39,11 @@ let
   # Its lint, built first: a typo fails before any machine boots.
   lints = lib.filter (d: lib.hasSuffix "-lint" (d.name or "")) deps;
 
-  dir = "${srcs}/${pkg}";
+  # The test's files and those of its `files` deps (the product's NixOS modules), in one tree
+  # laid out as the repository, so the machines file imports them by relative path. Made at
+  # evaluation (lib.fileset): no import from derivation.
+  tree = sources (srcPaths ++ lib.concatMap (d: d.dandoriPaths or [ ]) deps);
+  dir = "${tree}/${pkg}";
   test = testPkgs.testers.runNixOSTest {
     name = drvName;
     containers = import "${dir}/${attrs.machines}" {
@@ -61,6 +66,8 @@ pkgs.runCommand drvName
   {
     requiredSystemFeatures = [ "uid-range" ];
     inherit lints;
+    # The test package's Lua modules, such as a product's common.lua, for every script under it.
+    LUA_PATH = "${dir}/?.lua";
     nativeBuildInputs = [
       driver
       pkgs.systemd
