@@ -9,12 +9,13 @@ in the working tree (a directory ignoring itself) for cargo and editors.
 
 load("//dandori/rules:primitive.bzl", "target")
 
-def proto_library(name, srcs, languages = ["rust"], visibility = None):
+def proto_library(name, srcs, languages = ["rust"], rust_options = [], visibility = None):
     """`<name>`: the descriptor set of srcs, imports and source info included. `<name>-rust`:
     prost's and tonic's code of it, the prost file of each package including the tonic one.
     Also `<name>-fmt` (buf format) and `<name>-lint` (buf lint, with the directory's buf.yaml).
 
-    srcs: .proto files, imported relative to this directory.
+    srcs: .proto files, imported relative to this directory. rust_options: protoc-gen-prost's
+    options, as prost-build's (`bytes=.`, `btree_map=.pkg.Msg.field`).
     """
     target(
         name = name,
@@ -55,6 +56,7 @@ def proto_library(name, srcs, languages = ["rust"], visibility = None):
         target(
             name = name + "-rust",
             kind = "proto_rust_gen",
+            attrs = {"options": rust_options},
             deps = [":" + name],
             visibility = visibility,
             inputs = ["nixpkgs"],

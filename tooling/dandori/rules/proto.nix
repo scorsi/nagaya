@@ -11,11 +11,16 @@
   srcs,
   srcPaths,
   deps,
+  attrs,
   ...
 }:
 let
   inherit (pkgs) lib;
   library = lib.findFirst (d: d ? dandoriProtos) (throw "${name}: no proto_library in deps") deps;
+  # protoc-gen-prost options; none adds nothing to the command.
+  prostOptions = lib.concatMapStrings (o: " --prost_opt=${lib.escapeShellArg o}") (
+    attrs.options or [ ]
+  );
 in
 {
   proto_library =
@@ -50,7 +55,7 @@ in
       ''
         dir=$out/${pkg}/dandori-out/${name}
         mkdir -p $dir
-        protoc --descriptor_set_in=${library}/descriptors.bin --prost_out=$dir --tonic_out=$dir \
+        protoc --descriptor_set_in=${library}/descriptors.bin --prost_out=$dir --tonic_out=$dir${prostOptions} \
           ${lib.escapeShellArgs library.dandoriProtos}
         cp ${library}/descriptors.bin $dir/
       ''
