@@ -1,6 +1,7 @@
-# System tests (ADR 0007). nixpkgs' test framework only builds the machines (its `containers`:
-# the nspawn-container module and the test network); dandori-driver boots them and runs the Lua
-# script, in a build that is root in a user namespace (the `uid-range` system feature).
+# System tests (ADR 0007). nixpkgs' test framework only builds the machines: its `containers`
+# (the nspawn-container module) or its `nodes` (the qemu-vm module, with the backdoor shell),
+# and the test network. dandori-driver boots them and runs the Lua script: containers in a build
+# that is root in a user namespace (uid-range), VMs in one with /dev/kvm.
 {
   pkgs,
   drvName,
@@ -13,6 +14,7 @@
 }:
 let
   inherit (pkgs) lib;
+  vm = attrs.backend == "vm";
   driver = lib.findFirst (
     d: (d.name or "") == "dandori-driver"
   ) (throw "system_test: dandori-driver missing from deps") deps;
@@ -48,14 +50,20 @@ let
   luaDirs = lib.unique (
     map dirOf (lib.filter (lib.hasSuffix ".lua") (lib.concatMap (d: d.dandoriPaths or [ ]) deps))
   );
-  test = testPkgs.testers.runNixOSTest {
-    name = drvName;
-    containers = import "${dir}/${attrs.machines}" {
-      pkgs = testPkgs;
-      inherit lib;
-    };
-    testScript = "";
+
+  definitions = import "${dir}/${attrs.machines}" {
+    pkgs = testPkgs;
+    inherit lib;
   };
+  test = testPkgs.testers.runNixOSTest (
+    {
+      name = drvName;
+      testScript = "";
+    }
+    // (if vm then { nodes = definitions; } else { containers = definitions; })
+  );
+  machines = if vm then test.config.nodes else test.config.containers;
+
   # What the script reads with dandori.data(): the machines' store paths become its inputs.
   data = lib.optionalAttrs (attrs.data or null != null) {
     DANDORI_DATA = pkgs.writeText "${drvName}-data.json" (
@@ -63,7 +71,7 @@ let
         import "${dir}/${attrs.data}" {
           pkgs = testPkgs;
           inherit lib;
-          nodes = test.config.containers;
+          nodes = machines;
         }
       )
     );
@@ -71,9 +79,17 @@ let
   config = pkgs.writeText "${drvName}.json" (
     builtins.toJSON {
       script = "${dir}/${attrs.script}";
+      inherit (attrs) backend;
       machines = lib.mapAttrs (
-        name: c: "${c.system.build.nspawn}/bin/run-${c.system.name}-nspawn"
-      ) test.config.containers;
+        _: c:
+        if vm then
+          "${c.system.build.vm}/bin/run-${c.system.name}-vm"
+        else
+          "${c.system.build.nspawn}/bin/run-${c.system.name}-nspawn"
+      ) machines;
+      vlans = lib.optionals vm (
+        lib.unique (lib.concatMap (c: c.virtualisation.vlans) (lib.attrValues machines))
+      );
     }
   );
 in
@@ -81,7 +97,14 @@ in
 pkgs.runCommand drvName
   (
     {
-      requiredSystemFeatures = [ "uid-range" ];
+      requiredSystemFeatures =
+        if vm then
+          [
+            "kvm"
+            "nixos-test"
+          ]
+        else
+          [ "uid-range" ];
       inherit lints;
       # What scripts require: the Lua modules of the test's package and of its `files` deps.
       LUA_PATH = lib.concatMapStringsSep ";" (d: "${d}/?.lua") (
@@ -93,7 +116,8 @@ pkgs.runCommand drvName
         pkgs.util-linux
         pkgs.iproute2
         pkgs.bash
-      ];
+      ]
+      ++ lib.optional vm pkgs.vde2;
     }
     // data
   )

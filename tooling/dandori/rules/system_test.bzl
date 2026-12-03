@@ -1,5 +1,5 @@
-"""System tests (ADR 0007): NixOS machines booted as systemd-nspawn containers, driven by a Lua
-script through dandori-driver.
+"""System tests (ADR 0007): NixOS machines booted as systemd-nspawn containers or QEMU VMs, driven
+by a Lua script through dandori-driver.
 
 srcs holds the script, the machines file and what they read (the product's NixOS modules, Lua
 modules the script requires). The machines file is a function `{ pkgs, lib }: { <name> = <NixOS
@@ -11,13 +11,19 @@ load("//dandori/rules:fmt.bzl", "fmt")
 load("//dandori/rules:lua.bzl", "lua_lint")
 load("//dandori/rules:primitive.bzl", "target")
 
-def system_test(name, srcs, script, machines, data = None, deps = [], visibility = None):
-    """Also makes `<name>-lint`, LuaLS over its Lua files: a typo fails before any machine boots;
+def system_test(name, srcs, script, machines, backend, data = None, deps = [], visibility = None):
+    """backend: "nspawn" (containers, the build needs uid-range) or "vm" (QEMU, kvm), always
+    spelled out: a VM only where a test needs what containers lack (specialisations, a kernel of
+    its own, real devices).
+
+    Also makes `<name>-lint`, LuaLS over its Lua files: a typo fails before any machine boots;
     and `<name>-fmt` (fmt.bzl).
 
     data: an optional file `{ pkgs, lib, nodes }: { ... }`, evaluated with the machines'
     configurations, whose JSON the script reads with dandori.data().
     """
+    if backend not in ("nspawn", "vm"):
+        fail("system_test %s: backend is \"nspawn\" or \"vm\", not %r" % (name, backend))
     fmt(name, srcs, deps, visibility)
     lua_lint(
         name = name + "-lint",
@@ -34,5 +40,5 @@ def system_test(name, srcs, script, machines, data = None, deps = [], visibility
         visibility = visibility,
         inputs = ["nixpkgs"],
         builder = "//dandori/rules:system_test.nix",
-        attrs = {"data": data, "machines": machines, "script": script},
+        attrs = {"backend": backend, "data": data, "machines": machines, "script": script},
     )
