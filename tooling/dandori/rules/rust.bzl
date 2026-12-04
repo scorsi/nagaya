@@ -78,3 +78,16 @@ def rust_test(name, srcs, deps = [], tools = [], crate = None, visibility = None
     the crates and files its tests use. tools: nixpkgs packages present when they run.
     """
     _rust("rust_test", name, srcs, deps, visibility, tools, crate)
+
+def cargo_versions_test(name, deps, visibility = None):
+    """One version per product (root ADR 0002): its crates' Cargo.toml and its VERSION file, if it
+    has one, from `files` deps, all declare the same version (each binary prints its crate's).
+    """
+    target(
+        name = name,
+        kind = "cargo_versions_test",
+        deps = deps,
+        visibility = visibility,
+        inputs = ["nixpkgs"],
+        builder = "//dandori/rules:versions.nix",
+    )
