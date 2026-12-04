@@ -1,20 +1,20 @@
-{
-  inputs,
-  self,
-  pkgs,
-  oroshi-server,
-  system,
-}:
+# The NixOS module's evaluations, generated files and refusals (dandori nix_test): every check
+# is one derivation of the result.
+{ pkgs, lib }:
 let
-  inherit (pkgs) lib;
-  linux = if pkgs.stdenv.hostPlatform.isLinux then system else "aarch64-linux";
+  oroshi-server = pkgs.oroshi-server;
+  # The module takes the flake for its default package.
+  module = import ./module.nix {
+    packages.${pkgs.stdenv.hostPlatform.system} = { inherit oroshi-server; };
+  };
   evaluate =
-    native: extra:
-    inputs.nixpkgs.lib.nixosSystem {
+    extra:
+    import (pkgs.path + "/nixos/lib/eval-config.nix") {
+      system = null;
       modules = [
-        self.nixosModules.default
+        module
         {
-          nixpkgs.hostPlatform = if native then system else linux;
+          nixpkgs.pkgs = pkgs;
           boot.loader.grub.enable = false;
           fileSystems."/" = {
             device = "none";
@@ -23,7 +23,7 @@ let
           system.stateVersion = "26.05";
           services.oroshi = {
             enable = true;
-            package = if native then oroshi-server else self.packages.${linux}.oroshi-server;
+            package = oroshi-server;
             listen = "127.0.0.1:8081";
             metrics.listen = "127.1.2.3:9000";
             stateDir = "/var/lib/oroshi-example";
@@ -57,7 +57,7 @@ let
         extra
       ];
     };
-  evaluated = (evaluate false { }).config;
+  evaluated = (evaluate { }).config;
   unit = evaluated.systemd.services.oroshi;
   gcUnit = evaluated.systemd.services.oroshi-gc;
   withoutRole = lib.flip builtins.removeAttrs [
@@ -65,8 +65,8 @@ let
     "ExecStart"
     "Restart"
   ];
-  configFile = extra: (evaluate true extra).config.environment.etc."oroshi/oroshi.toml".source;
-  assertionsPass = extra: lib.all (a: a.assertion) (evaluate false extra).config.assertions;
+  configFile = extra: (evaluate extra).config.environment.etc."oroshi/oroshi.toml".source;
+  assertionsPass = extra: lib.all (a: a.assertion) (evaluate extra).config.assertions;
   defaultOptions = {
     services.oroshi = {
       listen = lib.mkForce "127.0.0.1:8080";
@@ -94,196 +94,199 @@ let
       settings = lib.mkForce { };
     };
   };
-  defaults = (evaluate false defaultOptions).config;
+  defaults = (evaluate defaultOptions).config;
   rawState =
-    (evaluate false {
+    (evaluate {
       services.oroshi.settings.storage.dir = "/var/lib/oroshi-raw";
     }).config;
-in
-{
-  # As in masu, discard the Linux toplevel context so Darwin never builds it.
-  module-eval =
-    assert assertionsPass { };
-    assert unit.serviceConfig.Type == "notify";
-    assert unit.serviceConfig.User == "oroshi" && unit.serviceConfig.Group == "oroshi";
-    assert evaluated.users.users.oroshi.isSystemUser;
-    assert evaluated.users.users.oroshi.group == "oroshi";
-    assert unit.serviceConfig.ProtectSystem == "strict";
-    assert unit.serviceConfig.PrivateTmp && unit.serviceConfig.NoNewPrivileges;
-    assert unit.serviceConfig.CapabilityBoundingSet == "";
-    assert
-      unit.serviceConfig.RestrictAddressFamilies == [
-        "AF_UNIX"
-        "AF_INET"
-        "AF_INET6"
-      ];
-    assert unit.serviceConfig.UMask == "0027";
-    assert unit.serviceConfig.LogRateLimitIntervalSec == "30s";
-    assert unit.serviceConfig.LogRateLimitBurst == 30000;
-    assert unit.serviceConfig.ReadWritePaths == evaluated.services.oroshi.persistPaths;
-    assert evaluated.services.oroshi.persistPaths == [ "/var/lib/oroshi-example" ];
-    assert unit.restartTriggers == [ evaluated.environment.etc."oroshi/oroshi.toml".source ];
-    assert defaults.services.oroshi.metrics.listen == null;
-    assert defaults.systemd.services.oroshi.serviceConfig.StateDirectory == "oroshi";
-    assert defaults.systemd.services.oroshi.serviceConfig.StateDirectoryMode == "0750";
-    assert rawState.services.oroshi.persistPaths == [ "/var/lib/oroshi-raw" ];
-    assert rawState.systemd.services.oroshi.serviceConfig.ReadWritePaths == [ "/var/lib/oroshi-raw" ];
-    assert !(assertionsPass { services.oroshi.settings.storage.dir = "relative"; });
-    assert !(assertionsPass { services.oroshi.listen = lib.mkForce "0.0.0.0:8080"; });
-    assert !(assertionsPass { services.oroshi.settings.server.listen = "192.0.2.1:8080"; });
-    assert assertionsPass { services.oroshi.listen = lib.mkForce "[::1]:8080"; };
-    # ADR 0027: maxBytes is optional.
-    assert assertionsPass { services.oroshi.storage.maxBytes = lib.mkForce null; };
-    # ADR 0030: the units run the server binary.
-    assert lib.hasPrefix "${lib.getExe evaluated.services.oroshi.package} serve "
-      unit.serviceConfig.ExecStart;
-    assert lib.hasSuffix "/bin/oroshi-server" (lib.getExe evaluated.services.oroshi.package);
-    assert gcUnit.serviceConfig.Type == "oneshot";
-    assert
-      gcUnit.serviceConfig.ExecStart == "${lib.getExe evaluated.services.oroshi.package} gc --config ${
-        evaluated.environment.etc."oroshi/oroshi.toml".source
-      }";
-    assert withoutRole gcUnit.serviceConfig == withoutRole unit.serviceConfig;
-    assert gcUnit.after == [ "oroshi.service" ] && gcUnit.wantedBy == [ ];
-    assert evaluated.systemd.timers.oroshi-gc.wantedBy == [ "timers.target" ];
-    assert
-      evaluated.systemd.timers.oroshi-gc.timerConfig == {
-        OnCalendar = "*-*-* 03:00:00";
-        Persistent = true;
+  checks = {
+    # The toplevel's context is discarded: its drvPath forces every option without building it.
+    module-eval =
+      assert assertionsPass { };
+      assert unit.serviceConfig.Type == "notify";
+      assert unit.serviceConfig.User == "oroshi" && unit.serviceConfig.Group == "oroshi";
+      assert evaluated.users.users.oroshi.isSystemUser;
+      assert evaluated.users.users.oroshi.group == "oroshi";
+      assert unit.serviceConfig.ProtectSystem == "strict";
+      assert unit.serviceConfig.PrivateTmp && unit.serviceConfig.NoNewPrivileges;
+      assert unit.serviceConfig.CapabilityBoundingSet == "";
+      assert
+        unit.serviceConfig.RestrictAddressFamilies == [
+          "AF_UNIX"
+          "AF_INET"
+          "AF_INET6"
+        ];
+      assert unit.serviceConfig.UMask == "0027";
+      assert unit.serviceConfig.LogRateLimitIntervalSec == "30s";
+      assert unit.serviceConfig.LogRateLimitBurst == 30000;
+      assert unit.serviceConfig.ReadWritePaths == evaluated.services.oroshi.persistPaths;
+      assert evaluated.services.oroshi.persistPaths == [ "/var/lib/oroshi-example" ];
+      assert unit.restartTriggers == [ evaluated.environment.etc."oroshi/oroshi.toml".source ];
+      assert defaults.services.oroshi.metrics.listen == null;
+      assert defaults.systemd.services.oroshi.serviceConfig.StateDirectory == "oroshi";
+      assert defaults.systemd.services.oroshi.serviceConfig.StateDirectoryMode == "0750";
+      assert rawState.services.oroshi.persistPaths == [ "/var/lib/oroshi-raw" ];
+      assert rawState.systemd.services.oroshi.serviceConfig.ReadWritePaths == [ "/var/lib/oroshi-raw" ];
+      assert !(assertionsPass { services.oroshi.settings.storage.dir = "relative"; });
+      assert !(assertionsPass { services.oroshi.listen = lib.mkForce "0.0.0.0:8080"; });
+      assert !(assertionsPass { services.oroshi.settings.server.listen = "192.0.2.1:8080"; });
+      assert assertionsPass { services.oroshi.listen = lib.mkForce "[::1]:8080"; };
+      # ADR 0027: maxBytes is optional.
+      assert assertionsPass { services.oroshi.storage.maxBytes = lib.mkForce null; };
+      # ADR 0030: the units run the server binary.
+      assert lib.hasPrefix "${lib.getExe evaluated.services.oroshi.package} serve "
+        unit.serviceConfig.ExecStart;
+      assert lib.hasSuffix "/bin/oroshi-server" (lib.getExe evaluated.services.oroshi.package);
+      assert gcUnit.serviceConfig.Type == "oneshot";
+      assert
+        gcUnit.serviceConfig.ExecStart == "${lib.getExe evaluated.services.oroshi.package} gc --config ${
+          evaluated.environment.etc."oroshi/oroshi.toml".source
+        }";
+      assert withoutRole gcUnit.serviceConfig == withoutRole unit.serviceConfig;
+      assert gcUnit.after == [ "oroshi.service" ] && gcUnit.wantedBy == [ ];
+      assert evaluated.systemd.timers.oroshi-gc.wantedBy == [ "timers.target" ];
+      assert
+        evaluated.systemd.timers.oroshi-gc.timerConfig == {
+          OnCalendar = "*-*-* 03:00:00";
+          Persistent = true;
+        };
+      assert defaults.systemd.timers.oroshi-gc.timerConfig.OnCalendar == "daily";
+      assert assertionsPass {
+        services.oroshi.storage.maxBytes = lib.mkForce null;
+        services.oroshi.settings.storage.max_bytes = 4096;
       };
-    assert defaults.systemd.timers.oroshi-gc.timerConfig.OnCalendar == "daily";
-    assert assertionsPass {
-      services.oroshi.storage.maxBytes = lib.mkForce null;
-      services.oroshi.settings.storage.max_bytes = 4096;
-    };
-    assert
-      unit.serviceConfig.IPAddressAllow == "localhost" && unit.serviceConfig.IPAddressDeny == "any";
-    assert unit.serviceConfig.LimitCORE == 0 && unit.serviceConfig.LimitNOFILE == 8192;
-    assert
-      (evaluate false {
-        systemd.services.oroshi.serviceConfig = {
-          LogRateLimitIntervalSec = "60s";
-          LogRateLimitBurst = 100;
-        };
-      }).config.systemd.services.oroshi.serviceConfig.LogRateLimitBurst == 100;
-    pkgs.writeText "oroshi-module-eval" (
-      builtins.unsafeDiscardStringContext evaluated.system.build.toplevel.drvPath
-    );
+      assert
+        unit.serviceConfig.IPAddressAllow == "localhost" && unit.serviceConfig.IPAddressDeny == "any";
+      assert unit.serviceConfig.LimitCORE == 0 && unit.serviceConfig.LimitNOFILE == 8192;
+      assert
+        (evaluate {
+          systemd.services.oroshi.serviceConfig = {
+            LogRateLimitIntervalSec = "60s";
+            LogRateLimitBurst = 100;
+          };
+        }).config.systemd.services.oroshi.serviceConfig.LogRateLimitBurst == 100;
+      pkgs.writeText "oroshi-module-eval" (
+        builtins.unsafeDiscardStringContext evaluated.system.build.toplevel.drvPath
+      );
 
-  module-metrics-refusal =
-    assert lib.all
-      (
-        address:
-        !(assertionsPass {
-          services.oroshi.metrics.listen = lib.mkForce address;
-        })
-      )
-      [
-        "0.0.0.0:9000"
-        "192.0.2.1:9000"
-        "[::]:9000"
-        "[::10]:9000"
-        "[2001:db8::1]:9000"
-      ];
-    assert !(assertionsPass { services.oroshi.settings.metrics.listen = "0.0.0.0:9000"; });
-    assert lib.all
-      (
-        address:
-        assertionsPass {
-          services.oroshi.metrics.listen = lib.mkForce address;
+    module-metrics-refusal =
+      assert lib.all
+        (
+          address:
+          !(assertionsPass {
+            services.oroshi.metrics.listen = lib.mkForce address;
+          })
+        )
+        [
+          "0.0.0.0:9000"
+          "192.0.2.1:9000"
+          "[::]:9000"
+          "[::10]:9000"
+          "[2001:db8::1]:9000"
+        ];
+      assert !(assertionsPass { services.oroshi.settings.metrics.listen = "0.0.0.0:9000"; });
+      assert lib.all
+        (
+          address:
+          assertionsPass {
+            services.oroshi.metrics.listen = lib.mkForce address;
+          }
+        )
+        [
+          "[::1]:9000"
+          "[0:0::1]:9000"
+          "[0:0:0:0:0:0:0:1]:9000"
+        ];
+      pkgs.runCommand "oroshi-module-metrics-refusal" { } ''touch "$out"'';
+
+    module-config = pkgs.runCommand "oroshi-module-config" { } ''
+      ${lib.getExe oroshi-server} config check --config ${configFile { }}
+      cmp ${configFile { }} ${
+        (pkgs.formats.toml { }).generate "expected-oroshi.toml" {
+          server.listen = "127.0.0.1:8081";
+          metrics.listen = "127.1.2.3:9000";
+          storage = {
+            dir = "/var/lib/oroshi-example";
+            max_bytes = 2048;
+            gc_target_ratio = 0.8;
+          };
+          gc.orphan_grace = 7200;
+          retention.days = 7;
+          tokens.builder = {
+            sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+            scopes = [
+              "nix:write"
+              "nix:pin"
+            ];
+          };
+          nix = {
+            priority = 20;
+            trusted_keys = [ "example.org:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ];
+            max_nar_bytes = 1024;
+          };
+          log = {
+            level = "debug";
+            access = true;
+          };
         }
-      )
-      [
-        "[::1]:9000"
-        "[0:0::1]:9000"
-        "[0:0:0:0:0:0:0:1]:9000"
-      ];
-    pkgs.runCommand "oroshi-module-metrics-refusal" { } ''touch "$out"'';
-
-  module-config = pkgs.runCommand "oroshi-module-config" { } ''
-    ${lib.getExe oroshi-server} config check --config ${configFile { }}
-    cmp ${configFile { }} ${
-      (pkgs.formats.toml { }).generate "expected-oroshi.toml" {
-        server.listen = "127.0.0.1:8081";
-        metrics.listen = "127.1.2.3:9000";
-        storage = {
-          dir = "/var/lib/oroshi-example";
-          max_bytes = 2048;
-          gc_target_ratio = 0.8;
-        };
-        gc.orphan_grace = 7200;
-        retention.days = 7;
-        tokens.builder = {
-          sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
-          scopes = [
-            "nix:write"
-            "nix:pin"
-          ];
-        };
-        nix = {
-          priority = 20;
-          trusted_keys = [ "example.org:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ];
-          max_nar_bytes = 1024;
-        };
-        log = {
-          level = "debug";
-          access = true;
-        };
       }
-    }
-    cmp ${
-      configFile {
-        services.oroshi.settings = {
-          log.level = "warn";
-          storage.max_bytes = 4096;
-        };
+      cmp ${
+        configFile {
+          services.oroshi.settings = {
+            log.level = "warn";
+            storage.max_bytes = 4096;
+          };
+        }
+      } ${
+        (pkgs.formats.toml { }).generate "raw-oroshi.toml" {
+          server.listen = "127.0.0.1:8081";
+          metrics.listen = "127.1.2.3:9000";
+          storage = {
+            dir = "/var/lib/oroshi-example";
+            max_bytes = 4096;
+            gc_target_ratio = 0.8;
+          };
+          gc.orphan_grace = 7200;
+          retention.days = 7;
+          tokens.builder = {
+            sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+            scopes = [
+              "nix:write"
+              "nix:pin"
+            ];
+          };
+          nix = {
+            priority = 20;
+            trusted_keys = [ "example.org:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ];
+            max_nar_bytes = 1024;
+          };
+          log = {
+            level = "warn";
+            access = true;
+          };
+        }
       }
-    } ${
-      (pkgs.formats.toml { }).generate "raw-oroshi.toml" {
-        server.listen = "127.0.0.1:8081";
-        metrics.listen = "127.1.2.3:9000";
-        storage = {
-          dir = "/var/lib/oroshi-example";
-          max_bytes = 4096;
-          gc_target_ratio = 0.8;
-        };
-        gc.orphan_grace = 7200;
-        retention.days = 7;
-        tokens.builder = {
-          sha256 = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
-          scopes = [
-            "nix:write"
-            "nix:pin"
-          ];
-        };
-        nix = {
-          priority = 20;
-          trusted_keys = [ "example.org:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" ];
-          max_nar_bytes = 1024;
-        };
-        log = {
-          level = "warn";
-          access = true;
-        };
-      }
-    }
-    cmp ${configFile defaultOptions} ${(pkgs.formats.toml { }).generate "default-oroshi.toml" { }}
-    touch "$out"
-  '';
+      cmp ${configFile defaultOptions} ${(pkgs.formats.toml { }).generate "default-oroshi.toml" { }}
+      touch "$out"
+    '';
 
-  module-config-token-hash = pkgs.testers.testBuildFailure (configFile {
-    services.oroshi.tokens.builder.sha256 = lib.mkForce "malformed";
-  });
+    module-config-token-hash = pkgs.testers.testBuildFailure (configFile {
+      services.oroshi.tokens.builder.sha256 = lib.mkForce "malformed";
+    });
 
-  module-config-token-scope = pkgs.testers.testBuildFailure (configFile {
-    services.oroshi.tokens.builder.scopes = lib.mkForce [ "nix:admin" ];
-  });
+    module-config-token-scope = pkgs.testers.testBuildFailure (configFile {
+      services.oroshi.tokens.builder.scopes = lib.mkForce [ "nix:admin" ];
+    });
 
-  module-config-trusted-key = pkgs.testers.testBuildFailure (configFile {
-    services.oroshi.nix.trustedKeys = lib.mkForce [ "example.org:YQ==" ];
-  });
+    module-config-trusted-key = pkgs.testers.testBuildFailure (configFile {
+      services.oroshi.nix.trustedKeys = lib.mkForce [ "example.org:YQ==" ];
+    });
 
-  module-config-unknown = pkgs.testers.testBuildFailure (configFile {
-    services.oroshi.settings.unexpected = true;
-  });
-}
+    module-config-unknown = pkgs.testers.testBuildFailure (configFile {
+      services.oroshi.settings.unexpected = true;
+    });
+  };
+in
+pkgs.linkFarm "oroshi-module-checks" (
+  lib.mapAttrsToList (name: path: { inherit name path; }) checks
+)

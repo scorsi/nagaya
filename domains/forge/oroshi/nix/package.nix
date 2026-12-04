@@ -29,11 +29,10 @@ craneLib.buildPackage (
   common
   // {
     inherit cargoArtifacts;
-    doCheck = false; # Tests run in checks.cargo-test.
+    doCheck = false; # Tests are dandori targets (rust_test).
     meta = {
       mainProgram = "oroshi-server";
       license = lib.licenses.asl20;
     };
-    passthru = { inherit common cargoArtifacts; };
   }
 )

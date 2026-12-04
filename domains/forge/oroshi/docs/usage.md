@@ -1,8 +1,8 @@
 # Using the Nix cache
 
-These examples follow [the stock-client test](../nix/test-nix-cache.nix),
-[the TLS boundary test](../nix/test-tls-boundary.nix) and
-[the garbage collection test](../nix/test-gc.nix) (ADRs
+These examples follow [the stock-client test](../system-tests/nix-cache/test.lua),
+[the TLS boundary test](../system-tests/tls-boundary/test.lua) and
+[the garbage collection test](../system-tests/gc/test.lua) (ADRs
 [0005](adr/0005-retention-and-gc.md),
 [0006](adr/0006-nix-binary-cache.md), [0007](adr/0007-nix-signing-and-trust.md),
 [0008](adr/0008-authentication.md), [0010](adr/0010-http-exposure.md),

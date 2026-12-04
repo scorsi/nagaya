@@ -6,4 +6,6 @@ license.workspace = true
 
 [dependencies]
 base64 = "0.22"
-ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+# `zeroize` is what cargo resolves anyway (std enables it through `zeroize/alloc`); named for
+# crate2nix, which otherwise builds it without `curve25519-dalek/zeroize`.
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize"] }
