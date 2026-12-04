@@ -59,6 +59,9 @@ generates `dandori-out/cargo/<ws>/Cargo.nix` with crate2nix when a `Cargo.toml` 
 `Cargo.lock` changes: one `buildRustCrate` derivation per crate, features resolved per root
 crate as cargo does. A crate is built from its declared files only; what it reads outside its
 directory (protos, test vectors, a `#[path]` module) comes from `files` targets in its deps.
+crate2nix does not enable the features an optional dependency's own feature turns on (ed25519-dalek's
+`zeroize` through `zeroize/alloc`, without `curve25519-dalek/zeroize`): name such a feature in
+`Cargo.toml`, as kekkai-core and oroshi-nix do for ed25519-dalek's `zeroize`.
 
 Protobuf: a `proto_library` is its descriptor set (protoc run once) and a `<name>-rust` target,
 the code of nixpkgs' `protoc-gen-prost` and `protoc-gen-tonic`, laid out at
