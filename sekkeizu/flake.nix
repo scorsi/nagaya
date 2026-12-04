@@ -4,6 +4,7 @@
   inputs = {
     # Single nixpkgs for the whole repo: the -darwin branch has an up-to-date macOS binary cache.
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

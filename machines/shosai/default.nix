@@ -35,6 +35,7 @@ in
           homeManager.git
           homeManager.git-crypt
           homeManager.claude-code
+          homeManager.opencode
           homeManager.cli
           homeManager.pay-respects
           homeManager.tmux
