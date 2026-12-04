@@ -3,6 +3,25 @@
 See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` with its own rules
 (loaded when working in its directory); this file only holds the rules that cut across products.
 
+## Verification: dandori, then the root flake's checks
+
+Products move from the root flake's checks to dandori targets one by one (dandori ADR 0008).
+A product with BUILD files and no `<product>-*` root check (kekkai, masu, nisshi) is verified
+by dandori only; the others by their root checks (Nix section below).
+
+- Use `./result-packages.x86_64-linux.dandori/bin/dandori` from the root; rebuild it
+  (`nix build -o result-packages.x86_64-linux.dandori .#packages.x86_64-linux.dandori`) after
+  any change to dandori's Go code.
+- `dandori test` builds the targets a change affects (against the merge base with `main`);
+  `dandori test //<product>/...` all of a product's, `--all` every target. Each build runs
+  memory-capped with a timeout; only the run's exit status proves success.
+- Generated code (protos) is never committed: `dandori gen` links it into
+  `<dir>/dandori-out/`, which `cargo` needs before building a crate that includes it.
+- `dandori fmt` formats BUILD files and every `-fmt` target's files (`--check` to verify).
+- Every new check gets a counter-test: a change that must make it fail, then restored.
+- Two agents on one working tree serialize heavy commands (`dandori`, `nix build`, `cargo`)
+  with `flock /tmp/nagaya-dandori.lock`: `dandori-out/` is shared and RAM is limited.
+
 ## Nix
 
 - Run every `nix` command from the repo root. Never `nix flake update`, `nix flake lock` or
@@ -53,4 +72,4 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
   short, imperative, lowercase (`test(kajiba): stop the git sockets in outage tests`). Several
   products: `refactor(kekkai,masu): ...`; repo-wide: no scope (`build: ...`).
 - No `Co-Authored-By` trailer.
-- No CI: verification is the per-product builds above.
+- No CI: verification is dandori and the per-product builds above.
