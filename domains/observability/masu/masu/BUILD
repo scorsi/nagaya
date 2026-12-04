@@ -6,10 +6,8 @@ load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
 rust_binary(
     name = "masu",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
-    visibility = [
-        "//kekkai/system-tests/...",
-        "//masu/...",
-    ],
+    # Every house service's system tests validate their expositions with it.
+    visibility = ["public"],
     deps = ["//masu/masu-core"],
 )
 

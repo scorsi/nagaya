@@ -12,4 +12,6 @@ proto_library(
         "btree_map=.masu.v1.QueryRequest.queries",
         "btree_map=.masu.v1.QueryResponse.results",
     ],
+    # A public contract: hikyaku pushes with it.
+    visibility = ["public"],
 )

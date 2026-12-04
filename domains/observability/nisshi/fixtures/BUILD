@@ -4,6 +4,8 @@ load("//dandori/rules:files.bzl", "files")
 files(
     name = "logs",
     srcs = glob(["logs/**"]),
+    # Other products' validators run them too (hikyaku).
+    visibility = ["public"],
 )
 
 # The delivery scenarios (ADR 0012), mirrored with masu.

@@ -7,4 +7,6 @@ proto_library(
     name = "proto",
     srcs = glob(["**/*.proto"]),
     rust_options = ["bytes=."],
+    # A public contract: hikyaku pushes with it.
+    visibility = ["public"],
 )

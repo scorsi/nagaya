@@ -5,6 +5,8 @@ load("//dandori/rules:nix.bzl", "nix_fmt")
 files(
     name = "fixtures",
     srcs = glob(["fixtures/**"]),
+    # hikyaku's record builder runs fixtures/records too.
+    visibility = ["public"],
 )
 
 # The convention whose examples masu-core's tests validate (ADR 0005).

@@ -4,10 +4,8 @@ load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
 rust_binary(
     name = "nisshi",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
-    visibility = [
-        "//kekkai/system-tests/...",
-        "//nisshi/...",
-    ],
+    # Every house service's system tests validate their logs with it.
+    visibility = ["public"],
     deps = ["//nisshi/nisshi-core"],
 )
 
