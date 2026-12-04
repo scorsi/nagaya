@@ -1,7 +1,8 @@
 # Rust targets (ADR 0004): one derivation per crate, from the crate graph crate2nix generated
 # for the workspace (dandori-rust), features resolved per root crate as cargo does. Every
-# workspace member is built from the tree of its declared files and of the `files` it uses,
-# laid out as in the repository: `workspace_member` enters the crate, so `../proto` resolves.
+# workspace member is built from the tree of its declared files and of the `files` and generated
+# code it uses, laid out as the repository: `workspace_member` (its repository path) enters the
+# crate, so `../proto` and another product's `../../masu/...` resolve as they do for cargo.
 {
   pkgs,
   drvName,
@@ -51,7 +52,7 @@ let
         sources = lib.unique (own.sources ++ lib.optional (srcs != null) srcs ++ map (f: f.outPath) files);
       in
       {
-        member = lib.removePrefix "${cargo.dir}/" pkg;
+        member = pkg;
         inherit sources;
         trees = lib.unique (own.trees ++ sources ++ map (g: g.outPath) generated);
         tools = lib.unique (own.tools ++ tools);
@@ -81,7 +82,7 @@ let
     // lib.mapAttrs (
       name: c: old:
       {
-        src = "${tree name c}/${cargo.dir}";
+        src = tree name c;
         workspace_member = c.member;
         nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ c.tools;
       }
