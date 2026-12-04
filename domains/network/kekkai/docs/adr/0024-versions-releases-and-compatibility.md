@@ -25,3 +25,10 @@ One repository, three daemons and a CLI deployed from a single commit by the dep
 
 - A wire-format break once kekkai is in production is a visible, deliberate event (wire version bump, both versions supported for a while).
 - The software version is what users see; the wire version is what the spec tracks.
+
+## Amendment — 2026-12-04: the check, in the repository's workspace
+
+kekkai's crates are members of the repository's Cargo workspace (root ADR 0001), which has no
+version of its own: each crate's `Cargo.toml` spells VERSION's value, and `//kekkai/tests/versions`
+(a `cargo_versions_test`, root ADR 0002) fails unless all of them and VERSION agree. It replaces
+the `versions-identical` nushell check.

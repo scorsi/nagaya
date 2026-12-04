@@ -1,34 +1,37 @@
+# oroshi-server built by crane from the repository's Cargo workspace (../../nix/cargo-workspace.nix).
 {
   lib,
   craneLib,
+  protobuf,
+  protoc-gen-prost,
+  protoc-gen-tonic,
   sqlite,
   pkg-config,
 }:
 let
-  common = {
+  workspace = import ../../nix/cargo-workspace.nix {
+    inherit
+      lib
+      craneLib
+      protobuf
+      protoc-gen-prost
+      protoc-gen-tonic
+      ;
+  };
+  common = workspace.common // {
     pname = "oroshi-server";
-    version = (lib.importTOML ../Cargo.toml).workspace.package.version;
-    strictDeps = true;
+    version = (lib.importTOML ../oroshi-server/Cargo.toml).package.version;
     buildInputs = [ sqlite ];
     nativeBuildInputs = [ pkg-config ];
-    cargoExtraArgs = "--locked --workspace";
-    src = lib.fileset.toSource {
-      root = ../.;
-      fileset = lib.fileset.unions [
-        (craneLib.fileset.commonCargoSources ../.)
-        ./example.toml
-        ../oroshi-server/tests/fixtures
-        ../oroshi-nix/tests/fixtures
-        ../oroshi-store/src/schema.sql
-      ];
-    };
+    cargoExtraArgs = "--locked -p oroshi-server";
   };
-  cargoArtifacts = craneLib.buildDepsOnly common;
 in
 craneLib.buildPackage (
   common
+  // workspace.generated
   // {
-    inherit cargoArtifacts;
+    nativeBuildInputs = common.nativeBuildInputs ++ workspace.generated.nativeBuildInputs;
+    cargoArtifacts = craneLib.buildDepsOnly common;
     doCheck = false; # Tests are dandori targets (rust_test).
     meta = {
       mainProgram = "oroshi-server";

@@ -1,3 +1,4 @@
+load("//dandori/rules:files.bzl", "files")
 load("//dandori/rules:nix.bzl", "nix_fmt")
 
 # The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).
@@ -6,5 +7,17 @@ nix_fmt(
     srcs = [
         "flake.nix",
         "nix/package.nix",
+    ],
+)
+
+# The crates' manifests, for tests/versions.
+files(
+    name = "manifests",
+    srcs = [
+        "masu-cli/Cargo.toml",
+        "masu-core/Cargo.toml",
+        "masu-query/Cargo.toml",
+        "masu-store/Cargo.toml",
+        "masu-testkit/Cargo.toml",
     ],
 )

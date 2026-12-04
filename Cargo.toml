@@ -1,26 +1,38 @@
 # The repository's Cargo workspace (ADR 0001): one Cargo.lock, each third-party crate built once by
-# dandori. Products join it one by one; kekkai and oroshi still have their own workspace.
+# dandori. Products join it one by one; kajiba still has its own workspace.
 [workspace]
 resolver = "3"
 members = [
     "hikyaku/hikyaku-agent",
     "hikyaku/hikyaku-testkit",
+    "kekkai/kekkai-cli",
+    "kekkai/kekkai-control",
+    "kekkai/kekkai-core",
+    "kekkai/kekkai-fuzz",
+    "kekkai/kekkai-io",
+    "kekkai/kekkai-lighthouse",
+    "kekkai/kekkai-node",
+    "kekkai/kekkai-relay",
+    "kekkai/kekkai-testkit",
     "masu/masu-cli",
     "masu/masu-core",
-    "masu/masu-testkit",
     "masu/masu-query",
     "masu/masu-store",
+    "masu/masu-testkit",
     "nisshi/nisshi-cli",
     "nisshi/nisshi-core",
     "nisshi/nisshi-store",
     "nisshi/nisshi-testkit",
+    "oroshi/oroshi-nix",
+    "oroshi/oroshi-server",
+    "oroshi/oroshi-store",
 ]
 
 [workspace.package]
 edition = "2024"
 
 # Shared declarations, not a license: each product's direct dependencies stay limited by its own
-# ADR (hikyaku 0002, masu 0002, nisshi 0015).
+# ADR (hikyaku 0002, kekkai 0028/0029, masu 0002, nisshi 0015, oroshi's).
 [workspace.dependencies]
 masu-core = { path = "masu/masu-core" }
 nisshi-core = { path = "nisshi/nisshi-core" }
@@ -28,6 +40,8 @@ hyper = { version = "1", features = ["server", "http1", "client"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 prost = "0.14"
 prost-types = "0.14"
+tonic = "0.14"
+tonic-prost = "0.14"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 rustls-pemfile = "2"
 serde = { version = "1", features = ["derive"] }

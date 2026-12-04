@@ -1,6 +1,6 @@
 # ADR 0001 — Shared lockfiles per language
 
-Status: Accepted — 2026-12-02; Cargo switch begun 2026-12-04 (hikyaku, masu, nisshi)
+Status: Accepted — 2026-12-02; Cargo switch 2026-12-04 (every product but kajiba)
 
 ## Context
 
@@ -45,3 +45,9 @@ under dandori (each crate is built from a repository-shaped tree, dandori ADR 00
 The products' crane packages, until they are dandori targets, are built from the whole workspace
 (`nix/cargo-workspace.nix`): an edit in one product rebuilds the others' packages, the price
 this ADR's Decision foresaw for crane; the tests are dandori targets, not part of the packages.
+
+kekkai and oroshi joined the same day, with the product layout (ADR 0002): their lockfiles
+merged in, kekkai's crates keeping edition 2021, every member its literal version (one per
+product, checked by its `tests/versions`). Only kajiba keeps its own workspace. The lock still
+holds a few second versions (axum and tower 0.7/0.4 for oroshi against tonic 0.14's 0.8/0.5, toml
+0.9 and 1): aligning them is each product's upgrade to make.

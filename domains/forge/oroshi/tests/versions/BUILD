@@ -1,12 +1,7 @@
-load("//dandori/rules:nix.bzl", "nix_test")
+load("//dandori/rules:rust.bzl", "cargo_versions_test")
 
-# One version for the workspace (0013): every member inherits it, and each binary prints it.
-nix_test(
+# One version for the product's crates (root ADR 0002).
+cargo_versions_test(
     name = "versions",
-    srcs = ["versions.nix"],
-    expr = "versions.nix",
-    deps = [
-        "//oroshi:manifests",
-        "//oroshi/oroshi-server",
-    ],
+    deps = ["//oroshi:manifests"],
 )

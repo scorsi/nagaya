@@ -63,10 +63,10 @@ oroshi) is verified by dandori only; the others by their root checks (Nix sectio
 
 ## Workspaces
 
-- Rust: one Cargo workspace at the root (`Cargo.toml`, `Cargo.lock`, ADR 0001) for hikyaku, masu
-  and nisshi; kekkai, oroshi and kajiba keep their own until they join it. A crate of another
-  product is a workspace dependency, never a cross-workspace `path`. Run `cargo` from anywhere in
-  a member, after `dandori gen` (generated protos).
+- Rust: one Cargo workspace at the root (`Cargo.toml`, `Cargo.lock`, ADR 0001) for every product
+  but kajiba, which keeps its own until it joins. A crate of another product is a workspace
+  dependency, never a cross-workspace `path`. Run `cargo` from anywhere in a member, after
+  `dandori gen` (generated protos).
 - Go: one module per product, paths `github.com/scorsi/<product>`. pnpm: one workspace per
   product until its switch (ADR 0001).
 

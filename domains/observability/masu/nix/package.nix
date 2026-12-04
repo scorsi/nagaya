@@ -5,6 +5,7 @@
   lib,
   protobuf,
   protoc-gen-prost,
+  protoc-gen-tonic,
   craneLib,
 }:
 let
@@ -14,6 +15,7 @@ let
       craneLib
       protobuf
       protoc-gen-prost
+      protoc-gen-tonic
       ;
   };
   common = workspace.common // {

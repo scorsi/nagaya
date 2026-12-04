@@ -10,11 +10,10 @@ nix_fmt(
     ],
 )
 
-# The workspace's manifests, for tests/versions.
+# The crates' manifests, for tests/versions.
 files(
     name = "manifests",
     srcs = [
-        "Cargo.toml",
         "oroshi-nix/Cargo.toml",
         "oroshi-server/Cargo.toml",
         "oroshi-store/Cargo.toml",

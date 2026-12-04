@@ -1,22 +1,5 @@
 load("//dandori/rules:files.bzl", "files")
 load("//dandori/rules:nix.bzl", "nix_fmt")
-load("//dandori/rules:sh.bzl", "sh_test")
-
-# One version across VERSION and the Cargo workspace (0024).
-sh_test(
-    name = "versions-identical",
-    srcs = [
-        "Cargo.toml",
-        "VERSION",
-        "kekkai-cli/Cargo.toml",
-        "kekkai-lighthouse/Cargo.toml",
-        "kekkai-node/Cargo.toml",
-        "kekkai-relay/Cargo.toml",
-        "nix/checks/versions-identical.nu",
-    ],
-    command = "cd kekkai && nu nix/checks/versions-identical.nu",
-    tools = ["nushell"],
-)
 
 # For the tests that check what the binaries print (tests/node-version).
 files(
@@ -34,5 +17,22 @@ nix_fmt(
         "nix/overlay.nix",
         "nix/packages/rust-bin.nix",
         "nix/perSystem.nix",
+    ],
+)
+
+# The crates' manifests and VERSION, for tests/versions.
+files(
+    name = "manifests",
+    srcs = [
+        "VERSION",
+        "kekkai-cli/Cargo.toml",
+        "kekkai-control/Cargo.toml",
+        "kekkai-core/Cargo.toml",
+        "kekkai-fuzz/Cargo.toml",
+        "kekkai-io/Cargo.toml",
+        "kekkai-lighthouse/Cargo.toml",
+        "kekkai-node/Cargo.toml",
+        "kekkai-relay/Cargo.toml",
+        "kekkai-testkit/Cargo.toml",
     ],
 )

@@ -37,8 +37,8 @@ Every product follows one layout:
   only for logic it reimplements itself (a hand-written decoder, an encoding): a test whose tool
   is wrong proves nothing. One role, one binary name per product: `<p>-testpush` for the test
   pushers.
-- **One version per product**: a multi-crate product checks that its crates and `VERSION` agree
-  with a `nix_test` at `tests/versions/`.
+- **One version per product**: its crates (and `VERSION`, if any) declare one version, checked by
+  a `cargo_versions_test` at `tests/versions/` over its root `manifests` files target.
 - Products' own ADRs that fix crate names are amended to point here.
 
 ## Consequences

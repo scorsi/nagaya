@@ -27,5 +27,6 @@ written by hand (ADR 0033).
 
 ## Versioning
 
-One semver version in `VERSION`, mirrored in `Cargo.toml` (`[workspace.package].version`) and
-inherited by every binary. The `//kekkai:versions-identical` target fails on drift (ADR 0024).
+One semver version in `VERSION`, mirrored in every crate's `Cargo.toml` (`version`, kekkai
+being a member of the repository's Cargo workspace) and printed by every binary. The
+`//kekkai/tests/versions` target fails on drift (ADR 0024).

@@ -1,8 +1,8 @@
 [package]
 name = "kekkai-cli"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
+version = "0.0.0"
+edition = "2021"
+license = "Apache-2.0"
 
 # Dependency policy: ADR 0029 and ADR 0033 (prost-reflect, serde_json).
 [[bin]]
