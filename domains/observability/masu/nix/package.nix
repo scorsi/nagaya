@@ -1,6 +1,6 @@
 # The masu workspace built by crane: the data CLI `masu`, datastore `masu-store` and reader `masu-query`
 # (ADR 0012) in one package. masu-core includes the protos' generated code, which dandori's
-# //masu/proto:proto-rust makes for its targets: made here the same way, at the same path,
+# //masu/proto:ingest-rust and :query-rust makes for its targets: made here the same way, at the same path,
 # before cargo builds. The test pusher of ADR 0009 is a dandori target (//masu/masu-pusher).
 {
   lib,
@@ -27,7 +27,7 @@ let
       ];
     };
   };
-  # The options of //masu/proto (proto/BUILD).
+  # The libraries and options of //masu/proto (proto/BUILD).
   generated = {
     nativeBuildInputs = [
       protobuf
@@ -35,11 +35,12 @@ let
     ];
     preBuild = ''
       rm -rf proto/dandori-out
-      mkdir -p proto/dandori-out/proto-rust
+      mkdir -p proto/dandori-out/ingest-rust proto/dandori-out/query-rust
       cd proto
-      protoc --prost_out=dandori-out/proto-rust \
+      protoc --prost_out=dandori-out/ingest-rust --prost_opt=bytes=. -I . masu/v1/ingest.proto
+      protoc --prost_out=dandori-out/query-rust \
         --prost_opt=bytes=.,btree_map=.masu.v1.QueryRequest.queries,btree_map=.masu.v1.QueryResponse.results \
-        -I . $(find masu -name "*.proto")
+        -I . masu/v1/query.proto
       cd ..
     '';
   };
