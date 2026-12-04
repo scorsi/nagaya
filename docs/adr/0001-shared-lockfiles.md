@@ -1,6 +1,6 @@
 # ADR 0001 — Shared lockfiles per language
 
-Status: Accepted — 2026-12-02
+Status: Accepted — 2026-12-02; Cargo switch begun 2026-12-04 (hikyaku, masu, nisshi)
 
 ## Context
 
@@ -32,3 +32,16 @@ compiles its own copy of the same third-party dependencies.
 - One version of each third-party dependency across products: an upgrade is made once, and can
   break several products at once; dandori's affected targets (dandori ADR 0005) show which.
 - The root `CLAUDE.md` rule "one workspace per product" changes when the switch is made.
+
+## Amendment — 2026-12-04: the Cargo switch, product by product
+
+The root `Cargo.toml` and `Cargo.lock` hold hikyaku, masu and nisshi, the three products that
+share protos and fixtures; kekkai, oroshi and kajiba keep their own workspace until they join.
+Their three lockfiles were merged (versions kept where one product had locked them), hikyaku
+moved to masu's and nisshi's prost 0.14, toml 1 and zstd 0.14 with no source change, and the
+generated code of one product's protos is included by another's crate by path, under cargo as
+under dandori (each crate is built from a repository-shaped tree, dandori ADR 0012).
+
+The products' crane packages, until they are dandori targets, are built from the whole workspace
+(`nix/cargo-workspace.nix`): an edit in one product rebuilds the others' packages, the price
+this ADR's Decision foresaw for crane; the tests are dandori targets, not part of the packages.

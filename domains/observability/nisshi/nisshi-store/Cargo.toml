@@ -1,6 +1,6 @@
 [package]
 name = "nisshi-store"
-version.workspace = true
+version = "0.1.0-dev"
 edition.workspace = true
 description = "nisshi datastore: ingestion API, sealing, retention, status, metrics"
 

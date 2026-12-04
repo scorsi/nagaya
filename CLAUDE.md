@@ -53,8 +53,12 @@ by dandori only; the others by their root checks (Nix section below).
 
 ## Workspaces
 
-- One Cargo/Go/pnpm workspace per product, no global one. Sharing a crate across products is a
-  `path` dependency between workspaces. Go module paths stay `github.com/scorsi/<product>`.
+- Rust: one Cargo workspace at the root (`Cargo.toml`, `Cargo.lock`, ADR 0001) for hikyaku, masu
+  and nisshi; kekkai, oroshi and kajiba keep their own until they join it. A crate of another
+  product is a workspace dependency, never a cross-workspace `path`. Run `cargo` from anywhere in
+  a member, after `dandori gen` (generated protos).
+- Go: one module per product, paths `github.com/scorsi/<product>`. pnpm: one workspace per
+  product until its switch (ADR 0001).
 
 ## Secrets
 

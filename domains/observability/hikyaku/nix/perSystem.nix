@@ -12,7 +12,6 @@
       craneLib = inputs.crane.mkLib pkgs;
       hikyaku = pkgs.callPackage ./package.nix {
         inherit craneLib;
-        inherit (inputs) masu nisshi;
       };
       common = hikyaku.passthru.common;
       cargoArtifacts = craneLib.buildDepsOnly common;

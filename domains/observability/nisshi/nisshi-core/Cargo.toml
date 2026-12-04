@@ -1,6 +1,6 @@
 [package]
 name = "nisshi-core"
-version.workspace = true
+version = "0.1.0-dev"
 edition.workspace = true
 description = "nisshi's storage format, log schema, hash chain, commit, seal and restore"
 

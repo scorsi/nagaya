@@ -1,6 +1,6 @@
 [package]
 name = "nisshi"
-version.workspace = true
+version = "0.1.0-dev"
 edition.workspace = true
 description = "nisshi data CLI: validate, verify, read"
 

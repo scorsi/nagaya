@@ -1,41 +1,32 @@
-# The hikyaku binary, built by crane. build.rs compiles the stores' protos with prost-build
-# (protoc from nixpkgs); the tests read the stores' fixtures (ADR 0008). Both come from the
-# flake inputs `masu` and `nisshi`.
+# hikyaku built by crane from the repository's Cargo workspace (../../nix/cargo-workspace.nix);
+# it includes masu's and nisshi's generated ingestion code, as its dandori targets do.
 {
   lib,
   protobuf,
+  protoc-gen-prost,
   craneLib,
-  masu,
-  nisshi,
 }:
 let
-  common = {
+  workspace = import ../../nix/cargo-workspace.nix {
+    inherit
+      lib
+      craneLib
+      protobuf
+      protoc-gen-prost
+      ;
+  };
+  common = workspace.common // {
     pname = "hikyaku";
     version = (lib.importTOML ../Cargo.toml).package.version;
-    strictDeps = true;
-    nativeBuildInputs = [ protobuf ];
-    PROTOC = "${protobuf}/bin/protoc";
-    MASU_PROTO_DIR = masu.lib.proto;
-    NISSHI_PROTO_DIR = nisshi.lib.proto;
-    HIKYAKU_MASU_FIXTURES = masu.lib.fixtures;
-    HIKYAKU_NISSHI_FIXTURES = nisshi.lib.fixtures;
-    src = lib.fileset.toSource {
-      root = ../.;
-      fileset = lib.fileset.unions [
-        (craneLib.fileset.commonCargoSources ../.)
-        ../build.rs
-      ];
-    };
+    cargoExtraArgs = "--locked -p hikyaku";
   };
 in
 craneLib.buildPackage (
   common
+  // workspace.generated
   // {
     cargoArtifacts = craneLib.buildDepsOnly common;
-    doCheck = false; # the tests run in checks.cargo-test
+    doCheck = false; # the tests are dandori targets
     meta.mainProgram = "hikyaku";
-    passthru = {
-      inherit common;
-    };
   }
 )

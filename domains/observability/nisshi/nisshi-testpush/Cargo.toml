@@ -1,6 +1,6 @@
 [package]
 name = "nisshi-testpush"
-version.workspace = true
+version = "0.1.0-dev"
 edition.workspace = true
 description = "Test pusher of the nixosTests (ADR 0011): not shipped"
 publish = false

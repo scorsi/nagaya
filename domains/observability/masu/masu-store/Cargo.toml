@@ -1,6 +1,6 @@
 [package]
 name = "masu-store"
-version.workspace = true
+version = "0.1.0"
 edition.workspace = true
 description = "masu datastore: ingestion API, sealing, retention, status, metrics"
 
@@ -12,7 +12,7 @@ prost.workspace = true
 rustls.workspace = true
 rustls-pemfile.workspace = true
 serde.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
 sha2.workspace = true
 tokio.workspace = true
 tokio-rustls.workspace = true

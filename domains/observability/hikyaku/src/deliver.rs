@@ -250,9 +250,10 @@ impl<'a> Sender<'a> {
             ($m:ident) => {{
                 let req = $m::PushRequest {
                     node,
-                    stream_id,
+                    stream_id: stream_id.into(),
                     first_seq: first,
-                    records,
+                    // Vec<u8> to Bytes and back keep the buffer: no copy.
+                    records: records.into_iter().map(Into::into).collect(),
                     status: Some($m::AgentStatus {
                         version,
                         spool_bytes: snap.total(),
@@ -261,7 +262,7 @@ impl<'a> Sender<'a> {
                         oldest_unacked_ns: oldest,
                     }),
                 };
-                (req.encode_to_vec(), req.records)
+                (req.encode_to_vec(), req.records.into_iter().map(Vec::from).collect::<Vec<_>>())
             }};
         }
         let (pb, records) = match self.signal {

@@ -1,6 +1,6 @@
 [package]
 name = "masu-core"
-version.workspace = true
+version = "0.1.0"
 edition.workspace = true
 description = "masu's storage format, metric convention, scrape-record rules, commit, seal, read and verify"
 
@@ -8,6 +8,6 @@ description = "masu's storage format, metric convention, scrape-record rules, co
 prost.workspace = true
 prost-types.workspace = true
 serde.workspace = true
-serde_json.workspace = true
+serde_json = { workspace = true, features = ["raw_value"] }
 sha2.workspace = true
 zstd.workspace = true
