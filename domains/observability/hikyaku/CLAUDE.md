@@ -5,20 +5,22 @@ is the plan: its acceptance criteria are the definition of done for a milestone.
 
 ## Contracts consumed, not owned
 
-hikyaku is a client of masu (`../masu`) and nisshi (`../nisshi`), both
-flake inputs:
+hikyaku is a client of masu (`../masu`) and nisshi (`../nisshi`), read at their repository
+paths (dandori targets, the root Cargo workspace):
 
-- their protos (`proto/masu/v1/`, `proto/nisshi/v1/`), compiled here by `prost-build`;
+- their protos (`proto/masu/v1/`, `proto/nisshi/v1/`), whose Rust dandori generates
+  (`//masu/proto:ingest-rust`, `//nisshi/proto:proto-rust`): run `dandori gen` before `cargo`;
 - nisshi's `fixtures/logs/` and masu's `fixtures/records/`: hikyaku's validator and record
   builders must give the same verdict and the same `reason` on every line (ADR 0003, 0008).
 
 A disagreement with a store is fixed in the store's fixtures first, then here; never by
-loosening hikyaku alone. The inputs are `path:../masu` and `path:../nisshi`: a store's
-contract change reaches hikyaku in the same commit, nothing to bump.
+loosening hikyaku alone. A store's contract change reaches hikyaku in the same commit, nothing
+to bump.
 
 ## Conventions
 
 - Crates limited to ADR 0002; any other crate is an ADR. No async runtime.
-- Format with `nix run ..#hikyaku-fmt` from this directory (treefmt), checked by `hikyaku-treefmt`.
+- Check from the monorepo's root with `dandori test //hikyaku/...`; format with `dandori fmt`, or
+  `nix run ..#hikyaku-fmt` from this directory (treefmt). No Python in the tests (`hikyaku-testkit`).
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

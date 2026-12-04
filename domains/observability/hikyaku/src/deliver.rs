@@ -262,7 +262,10 @@ impl<'a> Sender<'a> {
                         oldest_unacked_ns: oldest,
                     }),
                 };
-                (req.encode_to_vec(), req.records.into_iter().map(Vec::from).collect::<Vec<_>>())
+                (
+                    req.encode_to_vec(),
+                    req.records.into_iter().map(Vec::from).collect::<Vec<_>>(),
+                )
             }};
         }
         let (pb, records) = match self.signal {

@@ -63,3 +63,17 @@ in [ADR 0011](0011-journald-resume.md) (`--cursor`, `--boot=all`).
 - One small binary per platform; memory capped by `MemoryMax=64M` on the unit: the cgroup also holds the `journalctl` child and the zstd encoder while a segment closes (≈ 20 MB at level 7).
 - `journalctl` is a runtime dependency on Linux (in the unit's `path`).
 - More code than in Go for the HTTP and TLS plumbing, accepted for the footprint.
+
+## Amendment — 2026-12-04: protos from dandori, the system tests' testkit
+
+- The stores' protos are no longer compiled here: dandori generates their Rust once
+  (`//masu/proto:ingest-rust`, `//nisshi/proto:proto-rust`, nixpkgs' protoc plugins) and
+  `src/pb.rs` includes it from their `proto/dandori-out/`, which `dandori gen` links into the
+  working tree. `prost-build` and `build.rs` are gone; `prost` follows the plugins (0.14), and
+  `bytes` fields are `prost::bytes::Bytes` (masu's and nisshi's option), converted from and to
+  the spool's `Vec<u8>` without a copy.
+- **`hikyaku-testkit`** (`publish = false`) holds the system tests' tools, one `[[bin]]` each,
+  never deployed: no module, package or overlay installs it outside the tests (kekkai ADR 0035's
+  pattern). Its first tool, `fakestore`, is the refusing HTTPS proxy of the `rejected` test, in
+  Rust because the owner keeps Python out of the repository: rustls for its server and its
+  upstream, ureq to forward, zstd and serde_json, hikyaku's own dependencies, nothing new.

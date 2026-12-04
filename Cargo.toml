@@ -4,6 +4,7 @@
 resolver = "3"
 members = [
     "hikyaku",
+    "hikyaku/hikyaku-testkit",
     "masu/masu",
     "masu/masu-core",
     "masu/masu-pusher",

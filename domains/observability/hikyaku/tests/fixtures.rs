@@ -1,12 +1,15 @@
 //! Every line of nisshi's fixtures/logs/ and masu's fixtures/records/ through hikyaku's
-//! validators: same verdict, same reason (ADR 0008). The directories come from the flake inputs
-//! (`HIKYAKU_NISSHI_FIXTURES`, `HIKYAKU_MASU_FIXTURES`), defaulting to sibling checkouts.
+//! validators: same verdict, same reason (ADR 0008). The fixtures are read at their repository
+//! paths, beside this crate (dandori: //nisshi/fixtures:logs, //masu:fixtures).
 
 use serde_json::Value;
 use std::path::PathBuf;
 
-fn fixtures(var: &str, dflt: &str) -> PathBuf {
-    std::env::var_os(var).map_or_else(|| PathBuf::from(dflt), PathBuf::from)
+fn fixtures(product: &str) -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join(product)
+        .join("fixtures")
 }
 
 /// The bytes under test: `input`, `input_b64`, or the generated form (`input_repeat` in nisshi,
@@ -74,7 +77,7 @@ fn run(path: PathBuf, check: fn(&[u8]) -> Result<(), String>) -> usize {
 
 #[test]
 fn nisshi_service_lines() {
-    let dir = fixtures("HIKYAKU_NISSHI_FIXTURES", "../nisshi/fixtures");
+    let dir = fixtures("nisshi");
     assert!(
         run(
             dir.join("logs/service-lines.ndjson"),
@@ -85,7 +88,7 @@ fn nisshi_service_lines() {
 
 #[test]
 fn nisshi_records() {
-    let dir = fixtures("HIKYAKU_NISSHI_FIXTURES", "../nisshi/fixtures");
+    let dir = fixtures("nisshi");
     assert!(
         run(
             dir.join("logs/records.ndjson"),
@@ -96,7 +99,7 @@ fn nisshi_records() {
 
 #[test]
 fn masu_records() {
-    let dir = fixtures("HIKYAKU_MASU_FIXTURES", "../masu/fixtures");
+    let dir = fixtures("masu");
     assert!(
         run(
             dir.join("records/records.ndjson"),

@@ -39,12 +39,14 @@ Storing history (masu, nisshi), checking that nodes are alive, alerting, host me
 
 ## Testing
 
-hikyaku's checks (`hikyaku-*` in the monorepo's root flake, one `nix build
-.#checks.<system>.<name>` at a time) run the unit tests and the stores' fixtures; the nixosTests are
-`checks.<linux>.hikyaku-<name>` (`nix/tests/default.nix`). The M2 tests run an agent VM and a store VM
-with masu and nisshi from the flake inputs. The real stores never refuse a record the agent
-builds (same rules), so `rejected` stages refusals with a test-only proxy in front of each
-store ([`nix/tests/fakestore.py`](nix/tests/fakestore.py)): it refuses records carrying the
+`dandori test //hikyaku/...` from the monorepo's root runs everything: the unit tests and the
+stores' fixtures, clippy and the formatters, the configuration fixtures and module evaluations
+(`nix/checks/`), and the system tests (`system-tests/<test>/`, Lua scripts over NixOS machines,
+nspawn containers or VMs). Before `cargo`, `dandori gen` links the stores' generated protos. The
+M2 system tests run an agent machine and a store machine with masu and nisshi. The real stores
+never refuse a record the agent builds (same rules), so `rejected` stages refusals with a
+test-only proxy in front of each store (`fakestore`, in
+[`hikyaku-testkit`](hikyaku-testkit), ADR 0002): it refuses records carrying the
 marker `refuse-me` as its mode file says, and forwards everything else to the real store.
 Nothing of it is in the agent.
 

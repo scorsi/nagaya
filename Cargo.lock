@@ -214,6 +214,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "hikyaku-testkit"
+version = "0.1.0"
+dependencies = [
+ "rustls",
+ "serde_json",
+ "ureq",
+ "zstd",
+]
+
+[[package]]
 name = "http"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
