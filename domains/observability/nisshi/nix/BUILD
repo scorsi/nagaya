@@ -5,6 +5,11 @@ load("//dandori/rules:nix.bzl", "nix_fmt")
 files(
     name = "module",
     srcs = ["module.nix"],
+    # hikyaku's system tests run a real store (M2).
+    visibility = [
+        "//hikyaku/...",
+        "//nisshi/...",
+    ],
 )
 
 # The flake's package (crane), which no other target holds.

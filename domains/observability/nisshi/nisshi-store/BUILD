@@ -4,6 +4,11 @@ load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
 rust_binary(
     name = "nisshi-store",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
+    # hikyaku's system tests run a real store (M2).
+    visibility = [
+        "//hikyaku/...",
+        "//nisshi/...",
+    ],
     deps = ["//nisshi/nisshi-core"],
 )
 

@@ -24,6 +24,11 @@ files(
         "nix/module.nix",
         "nix/query.nix",
     ],
+    # hikyaku's system tests run a real store (M2).
+    visibility = [
+        "//hikyaku/...",
+        "//masu/...",
+    ],
 )
 
 # The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).
