@@ -86,7 +86,7 @@ func (m *nspawn) Start() error {
 	}
 	m.proc = exec.Command(m.run)
 	m.proc.Env = append(os.Environ(), "RUN_NSPAWN_ROOT_DIR="+root, "NOTIFY_SOCKET="+sockPath)
-	m.proc.Stdout, m.proc.Stderr = os.Stderr, os.Stderr // the machine's console, in the build log
+	m.proc.Stdout, m.proc.Stderr = console, console // the machine's console, in the build log
 	if err := m.proc.Start(); err != nil {
 		return err
 	}
@@ -126,7 +126,7 @@ func (m *nspawn) Execute(ctx context.Context, command string) (int, string, erro
 	cmd := exec.CommandContext(ctx, "nsenter", "--target", strconv.Itoa(m.leader),
 		"--mount", "--uts", "--ipc", "--net", "--pid", "--cgroup", "--", "bash", "-c", script)
 	var out bytes.Buffer
-	cmd.Stdout, cmd.Stderr = &out, &out
+	cmd.Stdout, cmd.Stderr = &out, console
 	err := cmd.Run()
 	var exit *exec.ExitError
 	switch {

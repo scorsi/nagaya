@@ -104,7 +104,7 @@ func (m *vm) Start() error {
 		env = os.Environ()
 	}
 	m.proc.Env = append(env, "TMPDIR="+state, "SHARED_DIR="+filepath.Join(state, "shared"), "USE_TMPDIR=1")
-	m.proc.Stdout, m.proc.Stderr = os.Stderr, os.Stderr // the machine's console, in the build log
+	m.proc.Stdout, m.proc.Stderr = console, console // the machine's console, in the build log
 	if err := m.proc.Start(); err != nil {
 		return err
 	}
@@ -147,8 +147,8 @@ func (m *vm) Execute(ctx context.Context, command string) (int, string, error) {
 	}
 	// /etc/profile gives the guest's PATH, as in a container.
 	script := "set -eo pipefail; export USER=root HOME=/root; if [ -e /etc/profile ]; then source /etc/profile; fi; set -u; " + command
-	// stdout and stderr, as the nspawn backend returns them.
-	line := fmt.Sprintf("%sbash -c %s 2>&1 | (base64 -w 0; echo)\n", prefix, shellQuote(script))
+	// stdout only, as nixpkgs' driver and the nspawn backend: stderr goes to the console.
+	line := fmt.Sprintf("%sbash -c %s | (base64 -w 0; echo)\n", prefix, shellQuote(script))
 	if _, err := m.shell.Write([]byte(line)); err != nil {
 		return 0, "", err
 	}

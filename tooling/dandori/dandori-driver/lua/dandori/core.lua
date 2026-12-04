@@ -21,7 +21,7 @@ function Machine:stop() end
 ---@param command string
 ---@param opts? { timeout?: number }
 ---@return integer status the command's exit status
----@return string output its stdout and stderr
+---@return string output its stdout (stderr goes to the build log; add `2>&1` to capture it)
 function Machine:execute(command, opts) end
 
 ---@class dandori.core

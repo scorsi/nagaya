@@ -53,8 +53,9 @@ func fakeVM(t *testing.T) *vm {
 func TestVM(t *testing.T) {
 	m := fakeVM(t)
 	defer m.Stop()
-	status, out, err := m.Execute(context.Background(), "echo hello; echo 'multi\nline' >&2")
-	if err != nil || status != 0 || out != "hello\nmulti\nline\n" {
+	// stdout only; stderr is the console's, unless the command redirects it.
+	status, out, err := m.Execute(context.Background(), "echo hello; echo lost >&2; { echo captured >&2; } 2>&1")
+	if err != nil || status != 0 || out != "hello\ncaptured\n" {
 		t.Fatalf("Execute = %d, %q, %v", status, out, err)
 	}
 	status, out, err = m.Execute(context.Background(), "echo bye; exit 7")
