@@ -30,8 +30,8 @@ in
     };
     environment.systemPackages = [
       pkgs.util-linux
-      # slow-body.py's interpreter.
-      pkgs.python3
+      # The slow request body (test.lua).
+      pkgs.openssl
     ];
   };
   client = {

@@ -104,7 +104,18 @@ machine:fail("curl -sS --max-time 5 https://localhost:9474/v1/query")
 machine:fail("curl -sS --max-time 5 --cacert " .. data.certs .. "/ca.pem https://127.0.0.2:9474/v1/query")
 
 dandori.log("a slow authenticated request body cannot outlive the wall deadline")
-machine:succeed(string.format("python3 %s %s/ca.pem %s", data.slow_body, data.certs, data.tokens.reader))
+-- Headers and one byte of a two-byte body, the connection held open past the deadline: the
+-- reply and the time until masu-query closed the connection (openssl's exit), in ms.
+local out = machine:succeed(string.format(
+  [[start=$(date +%%s%%N)
+{ printf 'POST /v1/query HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer %s\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n{'; sleep 16; } |
+  { timeout 15 openssl s_client -quiet -verify_return_error -CAfile %s/ca.pem -servername localhost -connect 127.0.0.1:9474 2>/dev/null
+    echo; echo "elapsed $(( ($(date +%%s%%N) - start) / 1000000 ))"; }]],
+  data.tokens.reader, data.certs))
+local elapsed = tonumber(out:match("elapsed (%d+)"))
+check(elapsed and elapsed >= 8000 and elapsed < 14000, "query-timeout between 8 and 14 s", out)
+check(out:match("^HTTP/1%.1 503"), "503", out)
+check(out:find("query-timeout", 1, true), "query-timeout", out)
 check_batch()
 
 dandori.log("seal changes representation while retaining query results")

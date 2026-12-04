@@ -29,5 +29,4 @@
       };
     }
   );
-  slow_body = "${./slow-body.py}";
 }
