@@ -19,21 +19,29 @@ let
     d: (d.name or "") == "dandori-driver"
   ) (throw "system_test: dandori-driver missing from deps") deps;
 
-  # The deps' Rust binaries, under their crate names, as the product's modules find them.
+  # The deps' Rust crates under their crate names and their binaries' (`masu-cli` is also
+  # `pkgs.masu`), as the product's modules find them.
   binaries = lib.filter (d: d ? dandoriCrate) deps;
   overlay =
     _: _:
     lib.listToAttrs (
-      map (
+      lib.concatMap (
         d:
-        lib.nameValuePair d.dandoriCrate (
-          d
-          // {
-            meta = (d.meta or { }) // {
-              mainProgram = d.dandoriCrate;
-            };
-          }
-        )
+        let
+          bins = d.dandoriBins or [ ];
+          entry =
+            name: main:
+            lib.nameValuePair name (
+              d
+              // {
+                meta = (d.meta or { }) // {
+                  mainProgram = main;
+                };
+              }
+            );
+          main = if bins == [ ] || lib.elem d.dandoriCrate bins then d.dandoriCrate else lib.head bins;
+        in
+        [ (entry d.dandoriCrate main) ] ++ map (b: entry b b) (lib.remove d.dandoriCrate bins)
       ) binaries
     );
   testPkgs = pkgs.extend overlay;

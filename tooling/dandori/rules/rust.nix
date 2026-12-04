@@ -158,4 +158,6 @@ in
 // {
   dandoriCrates = crates;
   dandoriCrate = crate;
+  # Its binaries' names: tests reach a crate by them too (`masu-cli` as `pkgs.masu`).
+  dandoriBins = map (b: b.name) (graph.internal.crates.${crate}.crateBin or [ ]);
 }

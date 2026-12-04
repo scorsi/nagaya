@@ -11,20 +11,27 @@
 }:
 let
   inherit (pkgs) lib;
-  # The deps' Rust crates, under their crate names, as in system_test.nix.
+  # The deps' Rust crates under their crate names and their binaries', as in system_test.nix.
   overlay =
     _: _:
     lib.listToAttrs (
-      map (
+      lib.concatMap (
         d:
-        lib.nameValuePair d.dandoriCrate (
-          d
-          // {
-            meta = (d.meta or { }) // {
-              mainProgram = d.dandoriCrate;
-            };
-          }
-        )
+        let
+          bins = d.dandoriBins or [ ];
+          entry =
+            name: main:
+            lib.nameValuePair name (
+              d
+              // {
+                meta = (d.meta or { }) // {
+                  mainProgram = main;
+                };
+              }
+            );
+          main = if bins == [ ] || lib.elem d.dandoriCrate bins then d.dandoriCrate else lib.head bins;
+        in
+        [ (entry d.dandoriCrate main) ] ++ map (b: entry b b) (lib.remove d.dandoriCrate bins)
       ) (lib.filter (d: d ? dandoriCrate) deps)
     );
   tree = sources (srcPaths ++ lib.concatMap (d: d.dandoriPaths or [ ]) deps);
