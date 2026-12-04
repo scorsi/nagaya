@@ -15,22 +15,6 @@
     };
 
     crane.url = "github:ipetkov/crane";
-
-    # Unused since the system tests moved to dandori; kept until the root flake stops following
-    # them.
-    nisshi = {
-      url = "path:../nisshi";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-    };
-    masu = {
-      url = "path:../masu";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.flake-parts.follows = "flake-parts";
-      inputs.treefmt-nix.follows = "treefmt-nix";
-      inputs.crane.follows = "crane";
-    };
   };
 
   outputs =

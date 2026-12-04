@@ -711,12 +711,6 @@
         "flake-parts": [
           "flake-parts"
         ],
-        "masu": [
-          "masu"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
         "nixpkgs": [
           "nixpkgs"
         ],

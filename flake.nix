@@ -138,8 +138,6 @@
         flake-parts.follows = "flake-parts";
         treefmt-nix.follows = "treefmt-nix";
         crane.follows = "crane";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
       };
     };
     yagura = {

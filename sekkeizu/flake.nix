@@ -82,7 +82,7 @@
     # inputs are test-only.
     azukari.url = "path:../azukari";
 
-    # The Nix binary cache (features/oroshi/oroshi.nix); its masu and nisshi inputs are test-only.
+    # The Nix binary cache (features/oroshi/oroshi.nix).
     oroshi.url = "path:../oroshi";
 
     # The overlay network (features/kekkai/kekkai.nix).
