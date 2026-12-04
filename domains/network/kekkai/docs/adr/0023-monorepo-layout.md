@@ -38,3 +38,10 @@ Three Rust daemons, a Go CLI, a gRPC contract, Nix modules, a spec and fuzz targ
 
 - A cross-cutting change (spec, core, daemons, CLI) is one commit and one `nix flake check`.
 - Nix builds stay separate derivations per component.
+
+## Amendment — 2026-12-04: the repository's layout (root ADR 0002)
+
+The CLI's Cargo package is `kekkai-cli`, its directory's name, building the binary `kekkai`; the
+fuzz crate moved from `fuzz/` to `kekkai-fuzz/` (`cargo fuzz --fuzz-dir kekkai-fuzz`, as the
+flake's `kekkai-fuzz` app runs it). The tests moved from `system-tests/` and `nix/` to `tests/`,
+one directory each. No crate was added or removed.

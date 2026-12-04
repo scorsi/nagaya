@@ -201,7 +201,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 
 [[package]]
-name = "hikyaku"
+name = "hikyaku-agent"
 version = "0.1.0"
 dependencies = [
  "prost",
@@ -447,7 +447,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 
 [[package]]
-name = "masu"
+name = "masu-cli"
 version = "0.1.0"
 dependencies = [
  "hyper",
@@ -469,22 +469,6 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
- "zstd",
-]
-
-[[package]]
-name = "masu-pusher"
-version = "0.1.0"
-dependencies = [
- "hyper",
- "hyper-util",
- "masu-core",
- "prost",
- "rustls",
- "rustls-pemfile",
- "serde_json",
- "tokio",
- "tokio-rustls",
  "zstd",
 ]
 
@@ -526,6 +510,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "masu-testkit"
+version = "0.1.0"
+dependencies = [
+ "hyper",
+ "hyper-util",
+ "masu-core",
+ "prost",
+ "rustls",
+ "rustls-pemfile",
+ "serde_json",
+ "tokio",
+ "tokio-rustls",
+ "zstd",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -553,7 +553,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "nisshi"
+name = "nisshi-cli"
 version = "0.1.0-dev"
 dependencies = [
  "nisshi-core",
@@ -590,7 +590,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "nisshi-testpush"
+name = "nisshi-testkit"
 version = "0.1.0-dev"
 dependencies = [
  "hyper",

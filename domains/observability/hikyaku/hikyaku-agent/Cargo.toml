@@ -1,0 +1,22 @@
+[package]
+name = "hikyaku-agent"
+version = "0.1.0"
+edition = "2024"
+description = "Node agent of the observability stack: scrapes, logs, durable spool, push"
+
+# Direct dependencies are limited to ADR 0002.
+[[bin]]
+name = "hikyaku"
+path = "src/main.rs"
+
+[dependencies]
+prost = "0.14"
+# ureq's TLS backend, used directly for the pinned CA (ADR 0006); PEM parsing comes from
+# its pki-types (`rustls::pki_types::pem`), the successor of rustls-pemfile.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml.workspace = true
+ureq = { version = "2", features = ["tls"] }
+zstd.workspace = true
+

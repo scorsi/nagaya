@@ -15,7 +15,7 @@ rust_test(
     srcs = glob(["tests/**"]),
     deps = [
         ":masu-core",
-        "//masu:convention",
-        "//masu:fixtures",
+        "//masu/docs:metric-convention",
+        "//masu/fixtures",
     ],
 )

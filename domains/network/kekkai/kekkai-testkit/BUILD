@@ -4,6 +4,6 @@ load("//dandori/rules:rust.bzl", "rust_binary")
 rust_binary(
     name = "kekkai-testkit",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
-    visibility = ["//kekkai/system-tests/..."],
+    visibility = ["//kekkai/tests/..."],
     deps = ["//kekkai/kekkai-core"],
 )

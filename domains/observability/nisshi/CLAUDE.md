@@ -30,8 +30,9 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 ## Conventions
 
 - Dependencies limited to ADR 0015 (the register); any other crate is an ADR.
-- Binaries (ADR 0016): `nisshi-core` (library), `nisshi` (data CLI), `nisshi-store`
-  (datastore). `nisshi-query` is reserved for the future query daemon.
+- Crates (ADR 0016, root ADR 0002): `nisshi-core` (library), `nisshi-cli` (data CLI, binary
+  `nisshi`), `nisshi-store` (datastore), `nisshi-testkit` (tests only, binary `nisshi-testpush`).
+  `nisshi-query` is reserved for the future query daemon.
 - Check with `dandori test //nisshi/...` from the monorepo's root (crate tests, clippy, fmt,
   buf, fixtures, schema, module, system tests); `nix develop ..#nisshi -c cargo test` still
   works from this directory for the edit loop, after `dandori gen` (from the root), which links the

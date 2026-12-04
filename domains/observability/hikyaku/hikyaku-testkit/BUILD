@@ -4,7 +4,7 @@ load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
 rust_binary(
     name = "hikyaku-testkit",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
-    visibility = ["//hikyaku/system-tests/..."],
+    visibility = ["//hikyaku/tests/..."],
 )
 
 rust_test(

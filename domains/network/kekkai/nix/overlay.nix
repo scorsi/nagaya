@@ -5,14 +5,14 @@
     final: _prev:
     let
       craneLib = inputs.crane.mkLib final;
-      rust = pname: final.callPackage ./packages/rust-bin.nix { inherit craneLib pname; };
+      rust = pname: args: final.callPackage ./packages/rust-bin.nix ({ inherit craneLib pname; } // args);
     in
     {
-      kekkai-node = rust "kekkai-node";
-      kekkai-lighthouse = rust "kekkai-lighthouse";
-      kekkai-relay = rust "kekkai-relay";
-      kekkai = rust "kekkai";
+      kekkai-node = rust "kekkai-node" { };
+      kekkai-lighthouse = rust "kekkai-lighthouse" { };
+      kekkai-relay = rust "kekkai-relay" { };
+      kekkai = rust "kekkai" { crate = "kekkai-cli"; };
       # The system tests' tools (ADR 0035), for the tests only.
-      kekkai-testkit = rust "kekkai-testkit";
+      kekkai-testkit = rust "kekkai-testkit" { };
     };
 }

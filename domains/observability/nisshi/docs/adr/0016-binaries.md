@@ -43,3 +43,9 @@ for tests only, not shipped.
 - `nisshi serve` is gone: `services.nisshi` runs `nisshi-store`, with the same options and
   defaults; the package holds both binaries.
 - An invalid configuration fails the system build, not the service start.
+
+## Amendment — 2026-12-04: crate names (root ADR 0002)
+
+Each crate is named `nisshi-<role>` after its directory: the data CLI is the crate `nisshi-cli`,
+still building the binary `nisshi`; the system tests' pusher is the crate `nisshi-testkit`,
+building `nisshi-testpush`. The package keeps `nisshi` and `nisshi-store`.

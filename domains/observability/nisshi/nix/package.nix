@@ -17,8 +17,8 @@ let
   };
   common = workspace.common // {
     pname = "nisshi";
-    version = (lib.importTOML ../nisshi/Cargo.toml).package.version;
-    cargoExtraArgs = "--locked -p nisshi -p nisshi-store";
+    version = (lib.importTOML ../nisshi-cli/Cargo.toml).package.version;
+    cargoExtraArgs = "--locked -p nisshi-cli -p nisshi-store";
   };
 in
 craneLib.buildPackage (

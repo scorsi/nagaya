@@ -1,20 +1,22 @@
-load("//dandori/rules:nix.bzl", "nix_fmt", "nix_test")
+load("//dandori/rules:files.bzl", "files")
+load("//dandori/rules:nix.bzl", "nix_fmt")
 
-nix_test(
-    name = "versions",
+# The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).
+nix_fmt(
+    name = "flake",
+    srcs = [
+        "flake.nix",
+        "nix/package.nix",
+    ],
+)
+
+# The workspace's manifests, for tests/versions.
+files(
+    name = "manifests",
     srcs = [
         "Cargo.toml",
         "oroshi-nix/Cargo.toml",
         "oroshi-server/Cargo.toml",
         "oroshi-store/Cargo.toml",
-        "versions.nix",
     ],
-    expr = "versions.nix",
-    deps = ["//oroshi/oroshi-server"],
-)
-
-# The flake's file, which no other target holds.
-nix_fmt(
-    name = "flake",
-    srcs = ["flake.nix"],
 )

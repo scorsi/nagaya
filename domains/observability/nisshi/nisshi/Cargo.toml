@@ -1,8 +1,0 @@
-[package]
-name = "nisshi"
-version = "0.1.0-dev"
-edition.workspace = true
-description = "nisshi data CLI: validate, verify, read"
-
-[dependencies]
-nisshi-core.workspace = true

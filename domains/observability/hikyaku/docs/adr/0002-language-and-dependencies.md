@@ -77,3 +77,5 @@ in [ADR 0011](0011-journald-resume.md) (`--cursor`, `--boot=all`).
   pattern). Its first tool, `fakestore`, is the refusing HTTPS proxy of the `rejected` test, in
   Rust because the owner keeps Python out of the repository: rustls for its server and its
   upstream, ureq to forward, zstd and serde_json, hikyaku's own dependencies, nothing new.
+- The agent's crate is `hikyaku-agent/`, named after its role (root ADR 0002), still building the
+  binary `hikyaku`; the product's root holds no crate.

@@ -41,7 +41,7 @@ Storing history (masu, nisshi), checking that nodes are alive, alerting, host me
 
 `dandori test //hikyaku/...` from the monorepo's root runs everything: the unit tests and the
 stores' fixtures, clippy and the formatters, the configuration fixtures and module evaluations
-(`nix/checks/`), and the system tests (`system-tests/<test>/`, Lua scripts over NixOS machines,
+(`tests/config-fixtures`, `tests/modules-eval`), and the system tests (`tests/<test>/`, Lua scripts over NixOS machines,
 nspawn containers or VMs). Before `cargo`, `dandori gen` links the stores' generated protos. The
 M2 system tests run an agent machine and a store machine with masu and nisshi. The real stores
 never refuse a record the agent builds (same rules), so `rejected` stages refusals with a

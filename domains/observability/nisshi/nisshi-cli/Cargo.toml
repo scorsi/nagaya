@@ -1,0 +1,12 @@
+[package]
+name = "nisshi-cli"
+version = "0.1.0-dev"
+edition.workspace = true
+description = "nisshi data CLI: validate, verify, read"
+
+[[bin]]
+name = "nisshi"
+path = "src/main.rs"
+
+[dependencies]
+nisshi-core.workspace = true

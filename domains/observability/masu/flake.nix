@@ -35,11 +35,11 @@
             masu = final.callPackage ./nix/package.nix { craneLib = inputs.crane.mkLib final; };
           };
 
-          # The full `services.masu` of milestone M1 (nix/module.nix).
+          # The full `services.masu` of milestone M1 (nix/modules/module.nix).
           nixosModules.default =
             { pkgs, ... }:
             {
-              imports = [ ./nix/module.nix ];
+              imports = [ ./nix/modules/module.nix ];
               # Usable without the overlay.
               services.masu.package = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system}.masu;
             };

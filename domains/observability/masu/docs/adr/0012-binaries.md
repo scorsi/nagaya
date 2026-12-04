@@ -49,3 +49,10 @@ tests only, not shipped.
 - `masu serve` and `masu check-config` are gone: `services.masu` runs `masu-store`, with the
   same options and defaults; the package holds both binaries.
 - The HTTP API, the archive format, `/metrics` and the log lines do not change.
+
+## Amendment — 2026-12-04: crate names (root ADR 0002)
+
+Each crate is named `masu-<role>` after its directory: the data CLI is the crate `masu-cli`, still
+building the binary `masu`; the test pusher of ADR 0009 is the crate `masu-testkit`, building
+`masu-testpush` (formerly `masu-pusher`, named like nisshi's `nisshi-testpush`). Binaries
+otherwise keep their names; the package keeps `masu`, `masu-store` and `masu-query`.

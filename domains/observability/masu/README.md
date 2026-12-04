@@ -150,6 +150,6 @@ names, domains or addresses of any deployment.
 - `MASU_TEST_NOW=<ts>` (same format as `ts`) shifts `masu-store serve`'s clock to that instant at
   start-up; it keeps running from there. Test only: the nixosTests use it to seal a day and to
   run retention without waiting for midnight.
-- `masu-pusher` (crate `masu-pusher/`, `pkgs.masu.pusher`) runs a scenario of
+- `masu-testpush` (crate `masu-testpush/`, `pkgs.masu.pusher`) runs a scenario of
   `fixtures/delivery/` or every line of `fixtures/records/records.ndjson` against a running
   store; not shipped in the package.

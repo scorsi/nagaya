@@ -3,17 +3,17 @@
 [workspace]
 resolver = "3"
 members = [
-    "hikyaku",
+    "hikyaku/hikyaku-agent",
     "hikyaku/hikyaku-testkit",
-    "masu/masu",
+    "masu/masu-cli",
     "masu/masu-core",
-    "masu/masu-pusher",
+    "masu/masu-testkit",
     "masu/masu-query",
     "masu/masu-store",
-    "nisshi/nisshi",
+    "nisshi/nisshi-cli",
     "nisshi/nisshi-core",
     "nisshi/nisshi-store",
-    "nisshi/nisshi-testpush",
+    "nisshi/nisshi-testkit",
 ]
 
 [workspace.package]

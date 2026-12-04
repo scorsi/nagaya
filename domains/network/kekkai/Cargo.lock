@@ -679,7 +679,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "kekkai"
+name = "kekkai-cli"
 version = "0.0.0"
 dependencies = [
  "hyper-util",

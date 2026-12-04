@@ -18,11 +18,11 @@ sh_test(
     tools = ["nushell"],
 )
 
-# For the tests that check what the binaries print (system-tests/node-version).
+# For the tests that check what the binaries print (tests/node-version).
 files(
     name = "version",
     srcs = ["VERSION"],
-    visibility = ["//kekkai/system-tests/..."],
+    visibility = ["//kekkai/tests/..."],
 )
 
 # The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).

@@ -39,7 +39,7 @@
           proto = ./proto;
         };
 
-        nixosModules.default = import ./nix/module.nix self;
+        nixosModules.default = import ./nix/modules/module.nix self;
       };
 
       perSystem =

@@ -6,8 +6,8 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 ## Verification: dandori, then the root flake's checks
 
 Products move from the root flake's checks to dandori targets one by one (dandori ADR 0008).
-A product with BUILD files and no `<product>-*` root check (kekkai, masu, nisshi) is verified
-by dandori only; the others by their root checks (Nix section below).
+A product with BUILD files and no `<product>-*` root check (hikyaku, kekkai, masu, nisshi,
+oroshi) is verified by dandori only; the others by their root checks (Nix section below).
 
 - Use `./result-packages.x86_64-linux.dandori/bin/dandori` from the root; rebuild it
   (`nix build -o result-packages.x86_64-linux.dandori .#packages.x86_64-linux.dandori`) after
@@ -21,6 +21,16 @@ by dandori only; the others by their root checks (Nix section below).
 - Every new check gets a counter-test: a change that must make it fail, then restored.
 - Two agents on one working tree serialize heavy commands (`dandori`, `nix build`, `cargo`)
   with `flock /tmp/nagaya-dandori.lock`: `dandori-out/` is shared and RAM is limited.
+
+## Product layout (ADR 0002)
+
+- Crates in `<p>/<p>-<role>/` (`-core`, `-cli`, `-store`, `-agent`, `-testkit`...), one per
+  directory, even for a single-crate product; directory, Cargo package and target share the name,
+  binaries keep theirs through `[[bin]]`.
+- `nix/` is configuration only (modules in `nix/modules/`, packages, overlay); tests live in
+  `tests/<test>/`, one per directory whatever their kind, shared helpers in `tests/common/`;
+  shared test data in `fixtures/`; a crate's own tests stay in the crate.
+- A `-testkit` crate has a test target only for logic it reimplements itself.
 
 ## Nix
 

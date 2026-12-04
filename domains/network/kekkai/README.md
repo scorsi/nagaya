@@ -12,7 +12,9 @@ Status: **v0.0**, skeleton only, no protocol code yet.
 - `proto/` — the control API contract (`kekkai.control.v1`), buf.
 - `kekkai-core/`, `kekkai-io/`, `kekkai-control/` — Rust libraries.
 - `kekkai-node/`, `kekkai-lighthouse/`, `kekkai-relay/` and `kekkai-cli/` (`kekkai`) — Rust binaries.
-- `nix/` — packages, NixOS and nix-darwin modules, tests, checks.
+- `nix/` — packages, NixOS and nix-darwin modules (configuration only).
+- `tests/` — the system tests (Lua over NixOS machines) and the other product tests, one
+  directory each (root ADR 0002); `kekkai-fuzz/` — the fuzz targets and corpus (0020).
 - `docs/` — ADRs, the milestone plan, the protocol specification (`docs/spec/`, with test
   vectors) and the threat model.
 

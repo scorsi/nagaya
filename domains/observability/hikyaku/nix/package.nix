@@ -17,8 +17,8 @@ let
   };
   common = workspace.common // {
     pname = "hikyaku";
-    version = (lib.importTOML ../Cargo.toml).package.version;
-    cargoExtraArgs = "--locked -p hikyaku";
+    version = (lib.importTOML ../hikyaku-agent/Cargo.toml).package.version;
+    cargoExtraArgs = "--locked -p hikyaku-agent";
   };
 in
 craneLib.buildPackage (

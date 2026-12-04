@@ -28,7 +28,7 @@
 
       imports = [ inputs.treefmt-nix.flakeModule ];
 
-      flake.nixosModules.default = import ./nix/module.nix inputs.self;
+      flake.nixosModules.default = import ./nix/modules/module.nix inputs.self;
 
       perSystem =
         { pkgs, ... }:

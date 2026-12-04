@@ -8,6 +8,8 @@
   protoc-gen-tonic,
   craneLib,
   pname,
+  # The Cargo package, when its name is not the binary's (kekkai-cli builds `kekkai`).
+  crate ? pname,
 }:
 let
   common = {
@@ -26,7 +28,7 @@ let
         (craneLib.fileset.commonCargoSources ../../kekkai-cli)
         (craneLib.fileset.commonCargoSources ../../kekkai-testkit)
         # A workspace member must be present for cargo to load the manifest.
-        (craneLib.fileset.commonCargoSources ../../fuzz)
+        (craneLib.fileset.commonCargoSources ../../kekkai-fuzz)
         ../../Cargo.toml
         ../../Cargo.lock
         # The protos only: proto/dandori-out is the working tree's link to generated code.
@@ -58,7 +60,7 @@ craneLib.buildPackage (
       cd ..
     '';
     cargoArtifacts = craneLib.buildDepsOnly common;
-    cargoExtraArgs = "-p ${pname}";
+    cargoExtraArgs = "-p ${crate}";
     meta.mainProgram = pname;
   }
 )
