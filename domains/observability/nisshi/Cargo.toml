@@ -11,8 +11,7 @@ edition = "2024"
 nisshi-core = { path = "nisshi-core" }
 hyper = { version = "1", features = ["server", "http1", "client"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
-prost = "0.13"
-prost-build = "0.13"
+prost = "0.14"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 rustls-pemfile = "2"
 serde = { version = "1", features = ["derive"] }

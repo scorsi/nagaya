@@ -1,14 +1,10 @@
 load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
 
-# build.rs compiles ../proto with protoc.
+# The ingestion API's code comes from //nisshi/proto:proto-rust.
 rust_library(
     name = "nisshi-core",
-    srcs = [
-        "Cargo.toml",
-        "build.rs",
-    ] + glob(["src/**/*.rs"]),
-    tools = ["protobuf"],
-    deps = ["//nisshi/proto:files"],
+    srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
+    deps = ["//nisshi/proto:proto-rust"],
 )
 
 # Its unit tests and tests/fixtures.rs: every fixture line through the validator, every
