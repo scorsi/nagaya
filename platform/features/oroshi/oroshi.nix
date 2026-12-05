@@ -48,6 +48,8 @@ let
   };
 in
 {
+  # Read only when used (shared/private.nix).
+  config.sekkeizu.oroshi = (import ./private/oroshi.nix).sekkeizu.oroshi;
   options.sekkeizu.oroshi = {
     publicKeys = mkOption {
       type = types.attrsOf types.str;

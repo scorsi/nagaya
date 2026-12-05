@@ -5,6 +5,7 @@
   # sub-flake follows it; the sub-flakes reach each other by relative path. Inputs can't be
   # computed, hence the repetition below.
   inputs = {
+    # One nixpkgs for the whole repo: the -darwin branch has an up-to-date macOS binary cache.
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts = {
@@ -157,20 +158,6 @@
       url = "path:./kanna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    kiso = {
-      url = "path:./kiso";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        import-tree.follows = "import-tree";
-        nix-darwin.follows = "nix-darwin";
-        home-manager.follows = "home-manager";
-        nix-homebrew.follows = "nix-homebrew";
-        catppuccin.follows = "catppuccin";
-        sops-nix.follows = "sops-nix";
-        kanna.follows = "kanna";
-      };
-    };
     shiori = {
       url = "path:./shiori";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -187,37 +174,6 @@
       url = "path:./koseki";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sekkeizu = {
-      url = "path:./sekkeizu";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        nixpkgs-unstable.follows = "nixpkgs-unstable";
-        flake-parts.follows = "flake-parts";
-        import-tree.follows = "import-tree";
-        nix-darwin.follows = "nix-darwin";
-        home-manager.follows = "home-manager";
-        nix-homebrew.follows = "nix-homebrew";
-        catppuccin.follows = "catppuccin";
-        stylix.follows = "stylix";
-        sops-nix.follows = "sops-nix";
-        preservation.follows = "preservation";
-        disko.follows = "disko";
-        annai.follows = "annai";
-        azukari.follows = "azukari";
-        genkan.follows = "genkan";
-        hanko.follows = "hanko";
-        hikyaku.follows = "hikyaku";
-        kajiba.follows = "kajiba";
-        kanna.follows = "kanna";
-        kekkai.follows = "kekkai";
-        kiso.follows = "kiso";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
-        oroshi.follows = "oroshi";
-        shiori.follows = "shiori";
-        yagura.follows = "yagura";
-      };
-    };
   };
 
   # One flake (ADR 0003): each product's outputs come from its `nix/flake-module.nix`, a
@@ -230,10 +186,10 @@
       let
         # The sub-flakes: the inputs named after a directory of this repository.
         products = lib.filterAttrs (name: _: builtins.pathExists ./${name}/flake.nix) inputs;
-        # `kekkai`'s `default` becomes `kekkai`, `node` becomes `kekkai-node`; sekkeizu's stay as they are.
+        # `kekkai`'s `default` becomes `kekkai`, `node` becomes `kekkai-node`.
         rename =
           product: name:
-          if product == "sekkeizu" || lib.hasPrefix product name then
+          if lib.hasPrefix product name then
             name
           else if name == "default" then
             product
@@ -250,7 +206,7 @@
             ) flakes
           );
         # A product's formatter as the app `fmt` (`<product>-fmt` at the root), run from its directory
-        # (`nix run ..#kekkai-fmt`); sekkeizu's is the root's `nix fmt`. The tree root is forced to the
+        # (`nix run ..#kekkai-fmt`); the root's is `nix fmt`. The tree root is forced to the
         # product's flake.nix: nixfmt-tree's default, the git root, would format the whole monorepo.
         formatters = lib.mapAttrs (product: flake: {
           apps = lib.mapAttrs (system: formatter: {
@@ -263,20 +219,27 @@
               );
             };
           }) (flake.formatter or { });
-        }) (removeAttrs products [ "sekkeizu" ]);
+        }) products;
       in
       {
-        systems = [
-          "aarch64-darwin"
-          "aarch64-linux"
-          "x86_64-linux"
+        # sekkeizu (the machines) on kiso (the common base, which sets `systems`), until their
+        # dissolution into platform/ and machines/. private/ directories (git-crypt encrypted) are
+        # skipped: their values are read only when used (sekkeizu/shared/private.nix).
+        imports = [
+          (import ./kiso/flake-module.nix inputs)
+          (inputs.import-tree.filterNot (lib.hasInfix "/private/") [
+            ./sekkeizu/features
+            ./sekkeizu/hosts
+            ./sekkeizu/hardware
+            ./sekkeizu/shared
+            ./sekkeizu/flake
+          ])
         ];
         flake = {
           packages = perSystem products "packages";
           checks = perSystem products "checks";
           devShells = perSystem products "devShells";
           apps = lib.recursiveUpdate (perSystem products "apps") (perSystem formatters "apps");
-          inherit (inputs.sekkeizu) nixosConfigurations darwinConfigurations formatter;
         };
       }
     );

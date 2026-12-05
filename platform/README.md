@@ -5,8 +5,8 @@ Personal Nix flake for all my machines, built with [flake-parts](https://flake.p
 under `features/`, and contributes to as many of `darwin` / `nixos` / `homeManager` as it needs.
 
 The generic part (options `kiso.*`, shell, git, ssh, tmux, Nix itself, home-manager wiring, the
-flake plumbing) is [kiso](../kiso), a public flake-parts module imported in
-`flake.nix`: hosts use its features by name like their own (`darwin.fish`, `homeManager.git`…).
+flake plumbing) is [kiso](../kiso), a public flake-parts module imported with sekkeizu by the
+monorepo's root `flake.nix` (nagaya ADR 0003): hosts use its features by name like their own (`darwin.fish`, `homeManager.git`…).
 This repo keeps the machines, the services, the network, the secrets and the values; what must
 not be public (where the services live, public keys) sits in `private/` directories, encrypted in the
 repository with git-crypt (see [Encrypted trees](#encrypted-trees)).
@@ -295,8 +295,8 @@ The repositories live on Forgejo (`origin`) and are push-mirrored to GitHub (the
 commit. Which repositories exist, their settings and their mirrors are declared in
 [koseki](../koseki) (OpenTofu): sekkeizu runs Forgejo, koseki says what is in it.
 
-- **Inputs**: the `scorsi-*` inputs are directories of the monorepo (`path:../<name>`), locked by
-  its root `flake.lock`: nothing is fetched from Forgejo or GitHub for them.
+- **Inputs**: the owner's products are directories of the monorepo, reached through its root
+  flake and locked by its `flake.lock`: nothing is fetched from Forgejo or GitHub for them.
 - **Owner keys**: the `forgejo-admin` unit reconciles only the keys it manages (`sekkeizu:owner:`
   titles, or legacy keys adopted by exact title and content and recorded in Forgejo's state
   directory); a failed API request fails provisioning and is retried on the next run.
@@ -418,8 +418,7 @@ The only file meant to be edited per-user is [`shared/owner.nix`](shared/owner.n
 the values of kiso's options (account name, display name, email, the FIDO2 (YubiKey/Thetis) SSH
 keys used both to log in and to sign commits, where this repo is cloned, state versions).
 
-To change kiso itself: edit `../kiso` and switch: sekkeizu reads it as `path:../kiso`, no lock to
-update. kiso is public: nothing about these machines goes there.
+To change kiso itself: edit `../kiso` and switch: the root flake imports it, no lock to update. kiso is public: nothing about these machines goes there.
 
 ## Neovim: kanna
 

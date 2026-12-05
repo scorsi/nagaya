@@ -58,8 +58,6 @@ oroshi) is verified by dandori only; the others by their root checks (Nix sectio
   whole repository's source: anything interpolating it rebuilds on every commit anywhere in the
   repo. Take sources through `lib.fileset` or a path literal (`./fixtures`, copied alone), and
   another product's files through its `lib` (`masu.lib.proto`); treefmt checks set `projectRoot`.
-- `nu tools/checks-drv.nu <rev|snapshot.json> [<rev>|.]` lists the checks whose drvPath differs
-  between two states (per product, memory-capped): what a change makes rebuild.
 
 ## Workspaces
 

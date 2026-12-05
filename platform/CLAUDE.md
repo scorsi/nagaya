@@ -22,28 +22,30 @@ repo is and how it's laid out.
   this specific user/machine: the values of kiso's options. Treat it as config to preserve, not a
   template to genericize.
 - **Generic features are kiso's.** fish, git, ssh, tmux, Nix settings and the like live in
-  `../kiso` (its own CLAUDE.md); change them there. sekkeizu reads it as `path:../kiso`: a
-  change applies at the next switch, no lock to update.
+  `../kiso` (its own CLAUDE.md); change them there. The root flake imports both (nagaya ADR
+  0003): a change applies at the next switch, no lock to update.
 
 ## Standing rules
 
 1. **Repo boundary.** sekkeizu describes WHERE things run and HOW they are configured: hosts,
    features, services, network, secrets, infrastructure. Application code (in-house components,
    the résumé's content, editor config like kanna) lives in its own directory of the monorepo,
-   exposes a flake and is consumed here as a `path:../<name>` input.
+   exposes its outputs from the root flake (`inputs.<name>` while it is a sub-flake).
 2. **Trust levels.** The publishable common base is `kiso` (public, a
    flakeModule: nix, shell, git, ssh, tmux, tooling, options `kiso.*`), developed in
    `../kiso`. Values that must not be public (endpoints, public keys) go to `private/` directories (`shared/private/`, `features/<f>/private/`),
    secrets to sops under `secrets/` ones; both are git-crypt encrypted (`.gitattributes`, README
    "Encrypted trees"), and nothing Nix reads from a `private/` directory may be a secret (it lands in the
-   store). A work PC imports only kiso. Keep every generic feature movable: no reference to the homelab (host names,
+   store). import-tree skips `private/`: each value is read only when used, wired by
+   `shared/private.nix` or its feature's file, so the repository evaluates without the key but for
+   the hosts. A work PC imports only kiso. Keep every generic feature movable: no reference to the homelab (host names,
    tailnet, IPs, domains, services) inside it — and nothing of the sort ever goes into kiso.
 3. **Destructive tests.** First check that a recent backup exists (the host's azukari snapshots,
    README "Backups"). Leave no temporary file behind (`.bak`, copies, decrypted
    secrets). Report any operation that touched real data, even when it turned out harmless.
-4. **Sources.** The owner's flakes are directories of this monorepo (inputs named after
-   them, `path:../<name>`), locked once by the root flake. Never point an input at a remote URL
-   (kajiba, GitHub) instead.
+4. **Sources.** The owner's products are directories of this monorepo, reached through the root
+   flake (nagaya ADR 0003), locked once by it. Never point an input at a remote URL (kajiba,
+   GitHub) instead.
 5. **Naming.** Components and repos take their names from Japanese construction: tools and
    building elements (jiban the bedrock, ishizue the foundation stone, kanna the plane, kiso the
    base…). As flake inputs, the owner's own flakes keep their plain name (`kanna`,

@@ -50,7 +50,7 @@ that break whenever a product moves, which the reorganization into domains will 
   first, then sekkeizu and kiso, hanko, the products using masu and nisshi, and masu, nisshi and
   kanna last: in between, the root imports the converted modules and keeps the other sub-flakes
   as inputs.
-- What proves a step: the hosts' `system.build.toplevel` drvPaths and `tools/checks-drv.nu`
+- What proves a step: the hosts' `system.build.toplevel` drvPaths and the checks' drvPaths
   unchanged, except for the derivations that interpolated a sub-flake's `self` (expected to
   rebuild once, then no longer on every commit).
 - Output names stay: `.#kekkai`, `.#checks.x86_64-linux.azukari-*`, `nix develop .#kekkai`,

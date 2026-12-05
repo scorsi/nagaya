@@ -34,8 +34,7 @@ flakes, to tell them apart from external ones).
 ```
 
 Then set the values (`kiso.owner`, `kiso.configDir`, `kiso.stateVersions`) and declare hosts that
-import features by name: `config.flake.modules.darwin.fish`, `homeManager.git`… See
-[`example.nix`](example.nix), which kiso's own `nix flake check` builds.
+import features by name: `config.flake.modules.darwin.fish`, `homeManager.git`…
 
 ## Options
 
@@ -65,14 +64,14 @@ with `kiso.checkOwnChecksOnly`), `fmt`.
 
 ## Developing it
 
-In the nagaya monorepo, sekkeizu consumes kiso as `path:../kiso`: from the monorepo's root,
+In the nagaya monorepo, the root flake imports kiso's `flake-module.nix` with sekkeizu (ADR 0003):
+from the monorepo's root,
 
 ```bash
 nix run .#switch   # applies the working tree, nothing to push or bump
 ```
 
-From another consuming flake: `--override-input kiso path:…`. Checks, from the monorepo's root:
-`nix fmt`, `nix build .#checks.aarch64-darwin.kiso-darwin-example-mac`.
+Checks, from the monorepo's root: `nix fmt`.
 
 ## Rules
 

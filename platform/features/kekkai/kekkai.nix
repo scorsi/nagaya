@@ -194,6 +194,8 @@ let
     };
 in
 {
+  # Read only when used (shared/private.nix).
+  sekkeizu.kekkai = (import ./private/kekkai.nix).sekkeizu.kekkai;
   flake.modules.nixos.kekkai =
     { config, lib, ... }:
     let

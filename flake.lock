@@ -501,46 +501,6 @@
       },
       "parent": []
     },
-    "kiso": {
-      "inputs": {
-        "catppuccin": [
-          "catppuccin"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "home-manager": [
-          "home-manager"
-        ],
-        "import-tree": [
-          "import-tree"
-        ],
-        "kanna": [
-          "kanna"
-        ],
-        "nix-darwin": [
-          "nix-darwin"
-        ],
-        "nix-homebrew": [
-          "nix-homebrew"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "sops-nix": [
-          "sops-nix"
-        ]
-      },
-      "locked": {
-        "path": "./kiso",
-        "type": "path"
-      },
-      "original": {
-        "path": "./kiso",
-        "type": "path"
-      },
-      "parent": []
-    },
     "koseki": {
       "inputs": {
         "nixpkgs": [
@@ -792,7 +752,6 @@
         "kajiba": "kajiba",
         "kanna": "kanna",
         "kekkai": "kekkai",
-        "kiso": "kiso",
         "koseki": "koseki",
         "masu": "masu",
         "nisshi": "nisshi",
@@ -804,7 +763,6 @@
         "oroshi": "oroshi",
         "preservation": "preservation",
         "rirekisho": "rirekisho",
-        "sekkeizu": "sekkeizu",
         "shiori": "shiori",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
@@ -812,97 +770,6 @@
         "yagura": "yagura",
         "zig2nix": "zig2nix"
       }
-    },
-    "sekkeizu": {
-      "inputs": {
-        "annai": [
-          "annai"
-        ],
-        "azukari": [
-          "azukari"
-        ],
-        "catppuccin": [
-          "catppuccin"
-        ],
-        "disko": [
-          "disko"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "genkan": [
-          "genkan"
-        ],
-        "hanko": [
-          "hanko"
-        ],
-        "hikyaku": [
-          "hikyaku"
-        ],
-        "home-manager": [
-          "home-manager"
-        ],
-        "import-tree": [
-          "import-tree"
-        ],
-        "kajiba": [
-          "kajiba"
-        ],
-        "kanna": [
-          "kanna"
-        ],
-        "kekkai": [
-          "kekkai"
-        ],
-        "kiso": [
-          "kiso"
-        ],
-        "masu": [
-          "masu"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
-        "nix-darwin": [
-          "nix-darwin"
-        ],
-        "nix-homebrew": [
-          "nix-homebrew"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "nixpkgs-unstable": [
-          "nixpkgs-unstable"
-        ],
-        "oroshi": [
-          "oroshi"
-        ],
-        "preservation": [
-          "preservation"
-        ],
-        "shiori": [
-          "shiori"
-        ],
-        "sops-nix": [
-          "sops-nix"
-        ],
-        "stylix": [
-          "stylix"
-        ],
-        "yagura": [
-          "yagura"
-        ]
-      },
-      "locked": {
-        "path": "./sekkeizu",
-        "type": "path"
-      },
-      "original": {
-        "path": "./sekkeizu",
-        "type": "path"
-      },
-      "parent": []
     },
     "shiori": {
       "inputs": {
