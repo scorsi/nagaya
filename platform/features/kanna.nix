@@ -1,4 +1,4 @@
-# Neovim: the kanna flake, a sibling directory of kiso, locked by the consumer's flake.lock.
+# Neovim: kanna's module, from the root flake.
 # Its home-manager module installs Neovim and owns ~/.config/nvim.
 #
 #   kanna      the config from the store: frozen, the plugins follow the lockfile pinned by flake.lock.
@@ -11,7 +11,7 @@ let
 in
 {
   flake.modules.homeManager.kanna = {
-    imports = [ kisoInputs.kanna.homeModules.default ];
+    imports = [ kisoInputs.self.homeModules.kanna ];
   };
 
   flake.modules.homeManager.kanna-dev =

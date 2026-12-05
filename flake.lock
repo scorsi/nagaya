@@ -301,22 +301,6 @@
         "type": "github"
       }
     },
-    "kanna": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./kanna",
-        "type": "path"
-      },
-      "original": {
-        "path": "./kanna",
-        "type": "path"
-      },
-      "parent": []
-    },
     "koseki": {
       "inputs": {
         "nixpkgs": [
@@ -535,7 +519,6 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "kanna": "kanna",
         "koseki": "koseki",
         "masu": "masu",
         "nisshi": "nisshi",

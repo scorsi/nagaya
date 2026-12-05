@@ -71,10 +71,6 @@
       url = "path:./dandori";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    kanna = {
-      url = "path:./kanna";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nuri = {
       url = "path:./nuri";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -143,6 +139,7 @@
           ./azukari/nix/flake-module.nix
           ./genkan/nix/flake-module.nix
           ./hanko/nix/flake-module.nix
+          ./kanna/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix

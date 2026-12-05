@@ -20,8 +20,7 @@ Guidance for Claude Code when working in this repo. See [README.md](README.md) f
 
 ## This repo and sekkeizu
 
-sekkeizu consumes this directory as the flake input `kanna = path:../kanna` (no lock of its
-own: the monorepo's root `flake.lock`). On jiban, `~/.config/nvim` links to this directory
+sekkeizu imports this directory's module from the monorepo's root flake (`homeModules.kanna`, no lock of its own: the monorepo's root `flake.lock`). On jiban, `~/.config/nvim` links to this directory
 (`~/repositories/nagaya/kanna`, `programs.kanna.devPath`): Lua edits are live, Nix edits need a
 switch from the monorepo's root (README, "Changing things").
 
