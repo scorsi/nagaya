@@ -29,10 +29,10 @@ target(
     name = "x",
     kind = "go_library",       # rules for a lockfile's language share a prefix: go_, rust_, pnpm_
     srcs = glob(["*.go"], exclude = ["*_test.go"]),  # relative files; globs stop at subpackages
-    deps = [":y", "//masu/proto"],
+    deps = [":y", "//domains/observability/masu/proto"],
     visibility = None,         # default: the product, //<product>/...; or "public", "//<dir>", "//<dir>/..."
     inputs = ["nixpkgs"],      # root flake inputs used: a change of their lock affects the target
-    builder = "//dandori/rules:go.nix",  # turns the target into a derivation
+    builder = "//tooling/dandori/rules:go.nix",  # turns the target into a derivation
     attrs = {"tools": ["git"]},          # JSON-like values for the builder
 )
 ```
@@ -82,4 +82,4 @@ cd dandori && go test ./...    # in `nix develop .#dandori`, from the root
 Code: `dandori-cli` (the `dandori` binary), `dandori-graph` (BUILD files, graph, affected
 targets), `dandori-nixgen` (generated Nix), `dandori-rust` (Cargo workspaces), `rules/`
 (Starlark rules and their Nix builders).
-Its own BUILD files describe it: `dandori query deps //dandori/dandori-cli:dandori`.
+Its own BUILD files describe it: `dandori query deps //tooling/dandori/dandori-cli:dandori`.

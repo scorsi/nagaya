@@ -1,7 +1,7 @@
 # Ephemeral root: / is a tmpfs rebuilt empty at every boot, only what is declared survives, on the
 # ext4 disk mounted at /persist (which also carries /nix).
 #
-# Each feature declares its own state in `sekkeizu.persist.{directories,files}` (e.g. kajiba.nix
+# Each feature declares its own state in `platform.persist.{directories,files}` (e.g. kajiba.nix
 # keeps the runner's source cache); this file only aggregates them and lists what is true of any machine.
 #
 # preservation rather than impermanence: bind mounts and symlinks are systemd mount/tmpfiles units,
@@ -10,7 +10,7 @@
 # small (/nix and /home are on disk).
 { config, inputs, ... }:
 let
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
   persistRoot = "/persist";
 in
 {
@@ -22,14 +22,14 @@ in
       ...
     }:
     let
-      cfg = config.sekkeizu.persist;
+      cfg = config.platform.persist;
       entry = lib.types.either lib.types.str (lib.types.attrsOf lib.types.anything);
       hostKey = "${persistRoot}/etc/ssh/ssh_host_ed25519_key";
     in
     {
       imports = [ inputs.preservation.nixosModules.default ];
 
-      options.sekkeizu.persist = {
+      options.platform.persist = {
         directories = lib.mkOption {
           type = lib.types.listOf entry;
           default = [ ];
@@ -117,7 +117,7 @@ in
         # sshd generates the key on first boot but does not create its directory.
         systemd.tmpfiles.settings.preservation."${persistRoot}/etc/ssh".d.mode = "0755";
 
-        sekkeizu.persist = {
+        platform.persist = {
           directories = [
             # uid/gid map: activation reads it, so it has to be there in the initrd.
             {

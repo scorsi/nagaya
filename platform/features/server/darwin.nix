@@ -21,7 +21,7 @@
         KbdInteractiveAuthentication no
         PermitRootLogin no
         AuthenticationMethods publickey
-        AllowUsers ${config.kiso.owner.name}
+        AllowUsers ${config.platform.owner.name}
       '';
     };
 

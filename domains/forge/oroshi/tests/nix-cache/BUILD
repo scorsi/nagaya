@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 system_test(
     name = "nix-cache",
@@ -11,11 +11,11 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//masu/masu-cli",
-        "//nisshi/nisshi-cli",
-        "//oroshi/nix/modules",
-        "//oroshi/oroshi-nix:fixtures",
-        "//oroshi/oroshi-server",
-        "//oroshi/tests/common",
+        "//domains/forge/oroshi/nix/modules",
+        "//domains/forge/oroshi/oroshi-nix:fixtures",
+        "//domains/forge/oroshi/oroshi-server",
+        "//domains/forge/oroshi/tests/common",
+        "//domains/observability/masu/masu-cli",
+        "//domains/observability/nisshi/nisshi-cli",
     ],
 )

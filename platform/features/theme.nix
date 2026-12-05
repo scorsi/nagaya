@@ -1,14 +1,14 @@
 # Catppuccin Mocha everywhere: every tool enabled and supported by catppuccin/nix
 # (bat, delta, fish, starship, tmux, btop, fzf…) gets the theme.
-{ kisoInputs, ... }:
+{ inputs, ... }:
 {
   flake.modules.homeManager.theme =
     { pkgs, ... }:
     let
-      ports = (import kisoInputs.catppuccin { inherit pkgs; }).packages;
+      ports = (import inputs.catppuccin { inherit pkgs; }).packages;
     in
     {
-      imports = [ kisoInputs.catppuccin.homeModules.catppuccin ];
+      imports = [ inputs.catppuccin.homeModules.catppuccin ];
 
       catppuccin = {
         enable = true;

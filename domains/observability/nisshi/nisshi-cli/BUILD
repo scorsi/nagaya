@@ -1,4 +1,4 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 # The data CLI; `nisshi validate --logs` checks other products' logs in their system tests.
 rust_binary(
@@ -6,7 +6,7 @@ rust_binary(
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
     # Every house service's system tests validate their logs with it.
     visibility = ["public"],
-    deps = ["//nisshi/nisshi-core"],
+    deps = ["//domains/observability/nisshi/nisshi-core"],
 )
 
 rust_test(

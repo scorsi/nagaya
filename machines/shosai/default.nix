@@ -6,7 +6,7 @@
 { config, inputs, ... }:
 let
   inherit (config.flake.modules) nixos homeManager;
-  inherit (config.kiso) owner stateVersions;
+  inherit (config.platform) owner stateVersions;
   hostName = "shosai";
 in
 {
@@ -19,7 +19,7 @@ in
       nixos.home-manager
       nixos.fish
       nixos.sway
-      nixos.stylix # in place of kiso's homeManager.theme: both would theme the same programs
+      nixos.stylix # in place of homeManager.theme: both would theme the same programs
       nixos.plymouth
       nixos.desktop-apps
       nixos.claude-code
@@ -77,9 +77,9 @@ in
           users.users.${owner.name}.extraGroups = [ "networkmanager" ];
 
           home-manager.users.${owner.name} = {
-            # kiso's `drs` is darwin-rebuild. Fetched as the owner (the FIDO2 agent doesn't cross sudo),
+            # `drs` is darwin-rebuild. Fetched as the owner (the FIDO2 agent doesn't cross sudo),
             # activated with --sudo.
-            programs.fish.shellAbbrs.drs = lib.mkForce "nixos-rebuild switch --sudo --flake ~/${config.kiso.configDir}#${hostName}";
+            programs.fish.shellAbbrs.drs = lib.mkForce "nixos-rebuild switch --sudo --flake ~/${config.platform.configDir}#${hostName}";
 
             # The stock compose table turns `'` then c into ć; the owner wants ç, as on us-intl.
             # xkbcommon (sway, foot, GTK, Qt) reads this file when an app starts.

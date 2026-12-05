@@ -13,7 +13,7 @@ pub mod store;
 pub mod time;
 
 /// The ingestion API (ADR 0003), generated from `proto/nisshi/v1/ingest.proto` by dandori's
-/// `//nisshi/proto:proto-rust` and linked into `proto/dandori-out/` by `dandori gen`.
+/// `//domains/observability/nisshi/proto:proto-rust` and linked into `proto/dandori-out/` by `dandori gen`.
 pub mod pb {
     include!("../../proto/dandori-out/proto-rust/nisshi/v1/nisshi.v1.rs");
 }

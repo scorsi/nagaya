@@ -1,11 +1,11 @@
-load("//dandori/rules:files.bzl", "files")
-load("//dandori/rules:nix.bzl", "nix_fmt")
+load("//tooling/dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:nix.bzl", "nix_fmt")
 
 # For the tests that check what the binaries print (tests/node-version).
 files(
     name = "version",
     srcs = ["VERSION"],
-    visibility = ["//kekkai/tests/..."],
+    visibility = ["//domains/network/kekkai/tests/..."],
 )
 
 # The flake module's files, which no other target holds: `flake-fmt` checks them (nixfmt).

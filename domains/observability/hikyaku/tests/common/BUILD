@@ -1,4 +1,4 @@
-load("//dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:files.bzl", "files")
 
 # What hikyaku's tests share (root ADR 0002): the scripts' helpers, the machines, the line
 # generator.

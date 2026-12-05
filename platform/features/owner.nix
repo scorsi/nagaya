@@ -1,7 +1,7 @@
 # Primary user account on each machine.
 { config, ... }:
 let
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
 in
 {
   flake.modules.darwin.owner = {

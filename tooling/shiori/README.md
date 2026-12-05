@@ -80,9 +80,9 @@ as a store symlink. This works with or without `programs.claude-code`.
 | `claudeCode.enable` | `true` | Install the activation-time `statusLine` merge. |
 | `claudeCode.settingsFile` | `${programs.claude-code.configDir}/settings.json` when enabled, otherwise `~/.claude/settings.json` | Mutable file to patch. |
 
-In sekkeizu, keep its existing input and import, select `preset = "nerd-font"` and set
+In the platform, keep its existing input and import, select `preset = "nerd-font"` and set
 `settings.palette = "catppuccin-mocha"`. Update the pinned `shiori` input after publishing
-the reviewed commit. No application code belongs in sekkeizu.
+the reviewed commit. No application code belongs in platform.
 
 ## Commands
 

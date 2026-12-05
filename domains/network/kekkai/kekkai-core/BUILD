@@ -1,4 +1,4 @@
-load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_library", "rust_test")
 
 rust_library(
     name = "kekkai-core",
@@ -10,6 +10,6 @@ rust_test(
     srcs = glob(["tests/**"]),
     deps = [
         ":kekkai-core",
-        "//kekkai/docs/spec/vectors",
+        "//domains/network/kekkai/docs/spec/vectors",
     ],
 )

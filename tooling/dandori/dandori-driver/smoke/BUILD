@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 # The driver's own system test: two bare machines on the test network.
 system_test(

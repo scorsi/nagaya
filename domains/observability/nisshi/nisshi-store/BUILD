@@ -1,4 +1,4 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 # The datastore (ADR 0016).
 rust_binary(
@@ -6,10 +6,10 @@ rust_binary(
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
     # hikyaku's system tests run a real store (M2).
     visibility = [
-        "//hikyaku/...",
-        "//nisshi/...",
+        "//domains/observability/hikyaku/...",
+        "//domains/observability/nisshi/...",
     ],
-    deps = ["//nisshi/nisshi-core"],
+    deps = ["//domains/observability/nisshi/nisshi-core"],
 )
 
 rust_test(

@@ -1,4 +1,4 @@
-load("//dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:files.bzl", "files")
 
 files(
     name = "schema",

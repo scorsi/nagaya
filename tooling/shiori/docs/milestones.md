@@ -38,7 +38,7 @@ worktree and missing-repository tests use temporary directories. `nix flake chec
 
 **Remaining manual acceptance:** update sekkeizu's pinned input after review and publication,
 activate `nerd-font` with `settings.palette = "catppuccin-mocha"`, and confirm daily use.
-The repository task does not modify sekkeizu.
+The repository task does not modify platform.
 
 **Goal**: the ten segments, presets and palettes, developer tooling, performance budget met.
 
@@ -56,7 +56,7 @@ The repository task does not modify sekkeizu.
 - `nix run .#bench` reports a median under 5 ms for `plain` on `full` on the author's machine; the number is recorded in the README.
 - `shiori timings` on a one-segment format lists exactly one segment.
 - `COLUMNS=40` with `$fill` yields lines of at most 40 cells.
-- Daily use: the author runs `nerd-font` with a Catppuccin palette, configured through `programs.shiori.settings` in sekkeizu.
+- Daily use: the author runs `nerd-font` with a Catppuccin palette, configured through `programs.shiori.settings` in platform.
 
 **ADRs**: 0005, 0006, 0007, 0008, 0009 (complete).
 

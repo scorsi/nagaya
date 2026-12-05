@@ -1,7 +1,7 @@
 """Nix: no build rule of its own (NixOS modules are `files`, machines are system tests'); the
 check its files are formatted with, and tests that are Nix expressions of assertions."""
 
-load("//dandori/rules:primitive.bzl", "target")
+load("//tooling/dandori/rules:primitive.bzl", "target")
 
 def nix_fmt(name, srcs, deps = [], visibility = None):
     """Makes `<name>-fmt`, nixfmt in check mode, when srcs hold .nix files.
@@ -19,7 +19,7 @@ def nix_fmt(name, srcs, deps = [], visibility = None):
         deps = deps + ["//:lint-config"],
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:sh.nix",
+        builder = "//tooling/dandori/rules:sh.nix",
         attrs = {
             "command": "find . -name '*.nix' -print0 | xargs -0 nixfmt --check",
             # dandori fmt, on the listed files ("$@").
@@ -46,6 +46,6 @@ def nix_test(name, srcs, expr, deps = [], visibility = None):
         deps = deps,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:nix.nix",
+        builder = "//tooling/dandori/rules:nix.nix",
         attrs = {"expr": expr},
     )

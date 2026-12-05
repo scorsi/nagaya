@@ -1,4 +1,4 @@
-# Same human recipients as sekkeizu's secrets/infra/: the two FIDO2 keys (a touch per decryption)
+# Same human recipients as the platform's infra/secrets/: the two FIDO2 keys (a touch per decryption)
 # and the admin key, a break-glass kept only in the password manager. No host key: nothing applies
 # this repo unattended.
 keys:

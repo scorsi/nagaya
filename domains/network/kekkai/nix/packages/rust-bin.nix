@@ -1,5 +1,5 @@
 # A Rust binary of kekkai (the three daemons, the CLI), built by crane from the repository's Cargo
-# workspace (../../../nix/cargo-workspace.nix), kekkai-control's protos generated there.
+# workspace (../../../../../tooling/nix/cargo-workspace.nix), kekkai-control's protos generated there.
 {
   lib,
   protobuf,
@@ -11,7 +11,7 @@
   crate ? pname,
 }:
 let
-  workspace = import ../../../nix/cargo-workspace.nix {
+  workspace = import ../../../../../tooling/nix/cargo-workspace.nix {
     inherit
       lib
       craneLib

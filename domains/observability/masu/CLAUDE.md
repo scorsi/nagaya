@@ -32,7 +32,7 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 - Crates limited to ADR 0002; any other crate is an ADR.
 - Crates (ADR 0012, root ADR 0002): `masu-core` (library), `masu-cli` (data CLI, binary `masu`),
   `masu-store` (datastore), `masu-query`, `masu-testkit` (tests only, binary `masu-testpush`).
-- Check from the monorepo's root with `dandori test //masu/...`: crate tests, clippy (`-lint`),
+- Check from the monorepo's root with `dandori test //domains/observability/masu/...`: crate tests, clippy (`-lint`),
   rustfmt, nixfmt and buf (`-fmt`), nix tests and the system tests (`tests/`). Before
   `cargo`, `dandori gen` generates the protos' Rust into `proto/dandori-out/` (never committed).
 - Format with `dandori fmt` (`--check` to verify).

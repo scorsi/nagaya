@@ -24,6 +24,10 @@ oroshi) is verified by dandori only; the others by their root checks (Nix sectio
 
 ## Product layout (ADR 0002)
 
+- A product lives at `domains/<domain>/<p>/`, in `libraries/<p>/` when it serves every domain or
+  in `tooling/<p>/` when it serves the repository itself (ADR 0002); `<p>/` below is its
+  directory, and its BUILD label is its path (`//domains/network/kekkai/proto`). The platform's
+  configuration is `platform/` (features, flake, shared, infra, scripts) and `machines/`.
 - Crates in `<p>/<p>-<role>/` (`-core`, `-cli`, `-store`, `-agent`, `-testkit`...), one per
   directory, even for a single-crate product; directory, Cargo package and target share the name,
   binaries keep theirs through `[[bin]]`.
@@ -79,9 +83,9 @@ oroshi) is verified by dandori only; the others by their root checks (Nix sectio
   `path:/…/nagaya`, `nix eval --expr` on `./.`): the `path:` fetcher copies `.git`, git-crypt
   key included, into the world-readable `/nix/store`. Use `.#…`, `git+file://…` or `self`.
 
-- git-crypt (one key) encrypts what `sekkeizu/.gitattributes` and `koseki/.gitattributes` declare;
-  sops rules are in `sekkeizu/.sops.yaml`. Never commit a secret in clear, never bypass the
-  pre-commit hook (`core.hooksPath=sekkeizu/scripts/hooks`, it refuses git-crypt files in clear).
+- git-crypt (one key) encrypts what `.gitattributes` and `koseki/.gitattributes` declare;
+  sops rules are in `.sops.yaml`. Never commit a secret in clear, never bypass the
+  pre-commit hook (`core.hooksPath=platform/scripts/hooks`, it refuses git-crypt files in clear).
 
 ## Git
 

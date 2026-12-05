@@ -1,13 +1,13 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 rust_binary(
     name = "kekkai-relay",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
     deps = [
-        "//kekkai/kekkai-control",
-        "//kekkai/kekkai-core",
-        "//kekkai/kekkai-io",
-        "//kekkai/kekkai-node:log",
+        "//domains/network/kekkai/kekkai-control",
+        "//domains/network/kekkai/kekkai-core",
+        "//domains/network/kekkai/kekkai-io",
+        "//domains/network/kekkai/kekkai-node:log",
     ],
 )
 

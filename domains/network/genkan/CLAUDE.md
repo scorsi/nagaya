@@ -17,7 +17,7 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 - Nothing enters the scope without the user's agreement. Present options with
   trade-offs and a recommendation; the user decides.
 - Questions that belong to kekkai (overlay network) or Torii (public VPS, a
-  sekkeizu host) are flagged, not decided here.
+  a platform host) are flagged, not decided here.
 
 ## Hard constraints
 
@@ -31,7 +31,7 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 
 ## Vocabulary
 
-- sekkeizu: the homelab Nix repo. Hosts: `jiban` (nix-darwin), `ishizue`
+- The platform: the homelab's Nix configuration. Hosts: `jiban` (nix-darwin), `ishizue`
   (NixOS VM, runs genkan), Torii (future public VPS, runs genkan in
   passthrough role), later mini-PCs and a NAS.
 - kekkai: the future overlay network replacing Tailscale; provides stable

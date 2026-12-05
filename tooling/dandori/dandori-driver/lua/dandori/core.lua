@@ -19,7 +19,7 @@ function Machine:stop() end
 ---Runs a shell command in the machine, as root; past opts.timeout seconds it is killed and the
 ---test fails.
 ---@param command string
----@param opts? { timeout?: number }
+---@param opts? WaitOptions
 ---@return integer status the command's exit status
 ---@return string output its stdout (stderr goes to the build log; add `2>&1` to capture it)
 function Machine:execute(command, opts) end

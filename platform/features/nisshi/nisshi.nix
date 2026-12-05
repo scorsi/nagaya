@@ -10,8 +10,8 @@
   ...
 }:
 let
-  inherit (config.sekkeizu) genkanHosts kekkai observability;
-  inherit (config.kiso) owner;
+  inherit (config.platform) genkanHosts kekkai observability;
+  inherit (config.platform) owner;
   tokens =
     lib.mapAttrs' (host: hash: lib.nameValuePair hash "node:${host}") observability.tokenHashes
     // lib.genAttrs observability.stores.nisshi.readerTokenHashes (_: "reader");
@@ -73,7 +73,7 @@ in
         metrics.listen = "127.0.0.1:9475";
       };
 
-      sekkeizu.persist.directories = [
+      platform.persist.directories = [
         {
           directory = "/var/lib/nisshi";
           user = "nisshi";

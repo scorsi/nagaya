@@ -1,4 +1,4 @@
-load("//dandori/rules:go.bzl", "go_library", "go_test")
+load("//tooling/dandori/rules:go.bzl", "go_library", "go_test")
 
 go_library(
     name = "dandori-graph",
@@ -6,7 +6,7 @@ go_library(
         ["*.go"],
         exclude = ["*_test.go"],
     ),
-    deps = ["//dandori:mod"],
+    deps = ["//tooling/dandori:mod"],
 )
 
 go_test(

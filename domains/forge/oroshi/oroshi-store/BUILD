@@ -1,4 +1,4 @@
-load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_library", "rust_test")
 
 rust_library(
     name = "oroshi-store",
@@ -6,7 +6,7 @@ rust_library(
         "Cargo.toml",
         "src/schema.sql",
     ] + glob(["src/**/*.rs"]),
-    deps = ["//oroshi/oroshi-nix"],
+    deps = ["//domains/forge/oroshi/oroshi-nix"],
 )
 
 # Its unit tests read oroshi-nix's narinfo vectors.
@@ -15,6 +15,6 @@ rust_test(
     srcs = [],
     deps = [
         ":oroshi-store",
-        "//oroshi/oroshi-nix:fixtures",
+        "//domains/forge/oroshi/oroshi-nix:fixtures",
     ],
 )

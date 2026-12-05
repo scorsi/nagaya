@@ -7,7 +7,7 @@ Generated code is never committed: a `_gen` target's output is laid out as `<dir
 in the working tree (a directory ignoring itself) for cargo and editors.
 """
 
-load("//dandori/rules:primitive.bzl", "target")
+load("//tooling/dandori/rules:primitive.bzl", "target")
 
 def proto_library(name, srcs, languages = ["rust"], rust_options = [], visibility = None):
     """`<name>`: the descriptor set of srcs, imports and source info included. `<name>-rust`:
@@ -23,7 +23,7 @@ def proto_library(name, srcs, languages = ["rust"], rust_options = [], visibilit
         srcs = srcs,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:proto.nix",
+        builder = "//tooling/dandori/rules:proto.nix",
     )
     target(
         name = name + "-fmt",
@@ -31,7 +31,7 @@ def proto_library(name, srcs, languages = ["rust"], rust_options = [], visibilit
         srcs = srcs,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:sh.nix",
+        builder = "//tooling/dandori/rules:sh.nix",
         attrs = {
             "command": "find . -name '*.proto' -print0 | xargs -0 -n1 buf format --diff --exit-code",
             # dandori fmt, on the listed files ("$@"): buf formats one input at a time.
@@ -47,7 +47,7 @@ def proto_library(name, srcs, languages = ["rust"], rust_options = [], visibilit
         srcs = srcs + glob(["buf.yaml"]),
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:proto.nix",
+        builder = "//tooling/dandori/rules:proto.nix",
     )
     for language in languages:
         # shortcut: Rust only; Go once a Go consumer of protos is a dandori target.
@@ -60,5 +60,5 @@ def proto_library(name, srcs, languages = ["rust"], rust_options = [], visibilit
             deps = [":" + name],
             visibility = visibility,
             inputs = ["nixpkgs"],
-            builder = "//dandori/rules:proto.nix",
+            builder = "//tooling/dandori/rules:proto.nix",
         )

@@ -1,9 +1,9 @@
 # Wires home-manager into the system (nix-darwin or NixOS).
 # Each host then picks its home features via `home-manager.users.<owner>.imports`.
-{ config, kisoInputs, ... }:
+{ config, inputs, ... }:
 let
-  owner = config.kiso.owner.name;
-  hmStateVersion = config.kiso.stateVersions.homeManager;
+  owner = config.platform.owner.name;
+  hmStateVersion = config.platform.stateVersions.homeManager;
 
   common = {
     home-manager = {
@@ -18,14 +18,14 @@ in
 {
   flake.modules.darwin.home-manager = {
     imports = [
-      kisoInputs.home-manager.darwinModules.home-manager
+      inputs.home-manager.darwinModules.home-manager
       common
     ];
   };
 
   flake.modules.nixos.home-manager = {
     imports = [
-      kisoInputs.home-manager.nixosModules.home-manager
+      inputs.home-manager.nixosModules.home-manager
       common
     ];
   };

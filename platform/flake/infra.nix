@@ -1,8 +1,8 @@
 # `nix develop .#infra`: OpenTofu for infra/ (README, "Infrastructure"). A shell of its own rather
-# than kiso's default one: this is the homelab's tooling, kiso stays generic.
+# than the default one: this is the homelab's tooling, the default shell stays generic.
 { config, lib, ... }:
 let
-  box = config.sekkeizu.services.backup-offsite;
+  box = config.platform.services.backup-offsite;
 in
 {
   perSystem =
@@ -23,7 +23,7 @@ in
           let key = if ($env.TOFU_STATE_KEY? | is-not-empty) { $env.TOFU_STATE_KEY } else {
             let repo = ^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim
             # into binary: the exact bytes sops prints, or the key changes.
-            ^${pkgs.sops}/bin/sops -d --extract '["state_passphrase"]' $"($repo)/sekkeizu/${tofuSecrets}"
+            ^${pkgs.sops}/bin/sops -d --extract '["state_passphrase"]' $"($repo)/platform/${tofuSecrets}"
               | into binary | encode base64
           }
           if ($key | is-empty) {
@@ -60,7 +60,7 @@ in
             | each {|f| open --raw $f | parse --regex 'variable\s+"(?<name>\w+)"' | get name }
             | flatten
           let repo = ^${pkgs.git}/bin/git -C $dir rev-parse --show-toplevel | str trim
-          let secrets = ^${pkgs.sops}/bin/sops -d --output-type json $"($repo)/sekkeizu/${tofuSecrets}" | from json
+          let secrets = ^${pkgs.sops}/bin/sops -d --output-type json $"($repo)/platform/${tofuSecrets}" | from json
           # Same bytes as `sops --extract`, which prints the string as is.
           load-env { TOFU_STATE_KEY: ($secrets.state_passphrase | into binary | encode base64) }
           load-env ($secrets | transpose name value | where name in $declared
@@ -79,12 +79,12 @@ in
           tofuStateKey
           sshpass # stacks/storage installs the subaccount's keys on the Storage Box with its password
         ];
-        # Same key file as kiso's shell: the FIDO2 identities live next to the admin key.
+        # Same key file as the default shell: the FIDO2 identities live next to the admin key.
         shellHook = ''
           export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
           # Values of the private/ trees, which the public infra/ tree must not spell out.
-          export TF_VAR_backup_key=${lib.escapeShellArg config.sekkeizu.backupPullKey}
-          export TF_VAR_azukari_offsite_key=${lib.escapeShellArg config.sekkeizu.azukariOffsiteKey}
+          export TF_VAR_backup_key=${lib.escapeShellArg config.platform.backupPullKey}
+          export TF_VAR_azukari_offsite_key=${lib.escapeShellArg config.platform.azukariOffsiteKey}
           export TF_VAR_backup_host_key=${lib.escapeShellArg box.hostKey}
         '';
       };

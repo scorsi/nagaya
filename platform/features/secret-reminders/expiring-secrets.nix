@@ -2,7 +2,7 @@
 # reminded on jiban as the date approaches (features/secret-reminders/secret-reminders.nix).
 { lib, ... }:
 {
-  options.sekkeizu.expiringSecrets = lib.mkOption {
+  options.platform.expiringSecrets = lib.mkOption {
     default = { };
     description = "Secrets that expire, by name.";
     type = lib.types.attrsOf (

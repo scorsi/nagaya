@@ -13,8 +13,8 @@
 # Updates go through the guest's own nixos-rebuild (`nix run .#deploy-<name>`), never through here.
 { config, lib, ... }:
 let
-  owner = config.kiso.owner.name;
-  inherit (config.sekkeizu) bridgeAddresses;
+  owner = config.platform.owner.name;
+  inherit (config.platform) bridgeAddresses;
   home = "/Users/${owner}";
 
   # Short on purpose: the control socket lives here, and macOS caps socket paths at 104 bytes.
@@ -58,7 +58,7 @@ let
     };
 
   # VMs declared by any darwin host: the apps below are generated for each.
-  declaredVms = lib.foldl' (acc: host: acc // (host.config.sekkeizu.vms or { })) { } (
+  declaredVms = lib.foldl' (acc: host: acc // (host.config.platform.vms or { })) { } (
     lib.attrValues config.flake.darwinConfigurations
   );
 in
@@ -66,7 +66,7 @@ in
   flake.modules.darwin.vfkit-host =
     { config, pkgs, ... }:
     {
-      options.sekkeizu.vms = lib.mkOption {
+      options.platform.vms = lib.mkOption {
         type = lib.types.attrsOf (lib.types.submodule vmOptions);
         default = { };
         description = "VMs to run on this Mac, named after their nixosConfigurations (built on the vfkit-guest feature).";
@@ -79,20 +79,20 @@ in
         ${lib.concatStringsSep "\n" (
           lib.mapAttrsToList (
             name: vm: "${name} 1 ${vm.mac} ${bridgeAddresses.${name}} boot"
-          ) config.sekkeizu.vms
+          ) config.platform.vms
         )}
       '';
       config.assertions = [
         {
           assertion = lib.all (name: builtins.hasAttr name bridgeAddresses) (
-            builtins.attrNames config.sekkeizu.vms
+            builtins.attrNames config.platform.vms
           );
-          message = "Each vfkit VM needs a sekkeizu.bridgeAddresses entry for its DHCP reservation.";
+          message = "Each vfkit VM needs a platform.bridgeAddresses entry for its DHCP reservation.";
         }
         {
           assertion =
             let
-              addresses = map (name: bridgeAddresses.${name}) (builtins.attrNames config.sekkeizu.vms);
+              addresses = map (name: bridgeAddresses.${name}) (builtins.attrNames config.platform.vms);
             in
             lib.length addresses == lib.length (lib.unique addresses);
           message = "vfkit DHCP reservations must have distinct IPv4 addresses.";
@@ -123,7 +123,7 @@ in
             ExitTimeOut = 60;
           };
         }
-      ) config.sekkeizu.vms;
+      ) config.platform.vms;
     };
 
   perSystem =
@@ -159,10 +159,10 @@ in
                 let repo = ^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim
                 let state = "${stateDir name}"
                 let agent = $"gui/(^id -u | str trim)/${label name}"
-                let identity = $"($repo)/sekkeizu/hosts/${name}/secrets/identity.yaml"
+                let identity = $"($repo)/machines/${name}/secrets/identity.yaml"
 
                 if (^launchctl print $agent | complete).exit_code != 0 {
-                  die "agent ${label name} missing: declare sekkeizu.vms.${name} on this host, then switch"
+                  die "agent ${label name} missing: declare platform.vms.${name} on this host, then switch"
                 }
                 if ($"($state)/disk.raw" | path exists) and not $force {
                   die $"($state)/disk.raw already exists. --force overwrites it: all of the VM's data is lost"
@@ -217,7 +217,7 @@ in
                 # when kekkai or annai is broken. Built inside the VM, activated in a detached unit. Same
                 # root@ user for build and target so both share one ControlMaster connection
                 # (features/ssh-hosts.nix): one FIDO2 touch.
-                let host = $env.DEPLOY_HOST? | default "root@${name}.kekkai.uchi.${config.sekkeizu.domain}"
+                let host = $env.DEPLOY_HOST? | default "root@${name}.kekkai.uchi.${config.platform.domain}"
                 deploy $host $"($repo)#${name}" ...$args
               }
             ''

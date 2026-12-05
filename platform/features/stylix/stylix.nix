@@ -1,6 +1,6 @@
 # Stylix: one base16 palette, fonts and cursor applied to the whole Sway desktop (GTK, Qt, foot,
 # fuzzel, swaync, btop, LibreWolf, the console…). Its home-manager half is imported into every user
-# automatically and follows these values. Replaces kiso's `theme` (catppuccin/nix), which only
+# automatically and follows these values. Replaces `theme` (catppuccin/nix), which only
 # knows catppuccin flavors: a host importing this one must drop homeManager.theme, or both would
 # theme the same programs.
 { inputs, ... }:

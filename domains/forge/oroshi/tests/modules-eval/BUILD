@@ -1,4 +1,4 @@
-load("//dandori/rules:nix.bzl", "nix_test")
+load("//tooling/dandori/rules:nix.bzl", "nix_test")
 
 # The module's evaluations, generated files and refusals.
 nix_test(
@@ -6,7 +6,7 @@ nix_test(
     srcs = ["modules-eval.nix"],
     expr = "modules-eval.nix",
     deps = [
-        "//oroshi/nix/modules",
-        "//oroshi/oroshi-server",
+        "//domains/forge/oroshi/nix/modules",
+        "//domains/forge/oroshi/oroshi-server",
     ],
 )

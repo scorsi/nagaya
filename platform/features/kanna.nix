@@ -5,13 +5,13 @@
 #   kanna-dev  where the config is worked on: ~/.config/nvim links to the live clone in
 #              <reposDir>/kanna (Lua edits apply without a rebuild, lazy.nvim updates the clone's
 #              lockfile), plus the LSP servers and formatters.
-{ config, kisoInputs, ... }:
+{ config, inputs, ... }:
 let
-  inherit (config.kiso) reposDir;
+  inherit (config.platform) reposDir;
 in
 {
   flake.modules.homeManager.kanna = {
-    imports = [ kisoInputs.self.homeModules.kanna ];
+    imports = [ inputs.self.homeModules.kanna ];
   };
 
   flake.modules.homeManager.kanna-dev =

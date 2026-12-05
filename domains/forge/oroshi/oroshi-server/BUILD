@@ -1,11 +1,11 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 rust_binary(
     name = "oroshi-server",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
     deps = [
-        "//oroshi/oroshi-nix",
-        "//oroshi/oroshi-store",
+        "//domains/forge/oroshi/oroshi-nix",
+        "//domains/forge/oroshi/oroshi-store",
     ],
 )
 
@@ -15,7 +15,7 @@ rust_test(
     srcs = glob(["tests/**"]),
     deps = [
         ":oroshi-server",
-        "//oroshi/nix:example",
-        "//oroshi/oroshi-nix:fixtures",
+        "//domains/forge/oroshi/nix:example",
+        "//domains/forge/oroshi/oroshi-nix:fixtures",
     ],
 )

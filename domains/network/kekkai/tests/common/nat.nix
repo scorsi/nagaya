@@ -104,7 +104,7 @@ rec {
   };
 
   # The log and metric validators (0019), for the tests checking journals and expositions; they
-  # depend on //nisshi/nisshi and //masu/masu.
+  # depend on //domains/observability/nisshi/nisshi and //domains/observability/masu/masu.
   validators = {
     environment.systemPackages = [
       pkgs.nisshi

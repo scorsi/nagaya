@@ -1,6 +1,6 @@
 # yagura (櫓)
 
-> UI of the sekkeizu observability stack: node state, metrics ([masu](../masu)) and logs
+> UI of the homelab's observability stack: node state, metrics ([masu](../masu)) and logs
 > ([nisshi](../nisshi)) in one place, with views that cross signals.
 
 *物見櫓 (monomi-yagura): the watchtower, from which the whole quarter is seen at once.*

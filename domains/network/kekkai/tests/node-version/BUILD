@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 system_test(
     name = "node-version",
@@ -11,9 +11,9 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//kekkai:version",
-        "//kekkai/kekkai-cli",
-        "//kekkai/kekkai-node",
-        "//kekkai/nix/modules",
+        "//domains/network/kekkai:version",
+        "//domains/network/kekkai/kekkai-cli",
+        "//domains/network/kekkai/kekkai-node",
+        "//domains/network/kekkai/nix/modules",
     ],
 )

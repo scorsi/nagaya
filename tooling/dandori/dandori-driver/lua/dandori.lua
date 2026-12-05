@@ -12,7 +12,9 @@ local core = require("dandori.core")
 local M = {}
 
 ---@class WaitOptions
----@field timeout? number Seconds before giving up (default 300).
+---@field timeout? number Seconds before giving up (default 300). Named, so that the same options
+---travel from one function to the next as one type: spelled out at each end, the checker reports
+---them as different ones (an order-dependent false positive).
 
 local default_timeout = 300
 
@@ -132,7 +134,7 @@ end
 
 ---Runs command and fails the test unless it succeeds.
 ---@param command string
----@param opts? { timeout?: number } kills the command and fails the test past timeout seconds
+---@param opts? WaitOptions kills the command and fails the test past timeout seconds
 ---@return string output
 function Machine:succeed(command, opts)
   local status, out = self:execute(command, opts)
@@ -144,7 +146,7 @@ end
 
 ---Runs command and fails the test unless it fails.
 ---@param command string
----@param opts? { timeout?: number } kills the command and fails the test past timeout seconds
+---@param opts? WaitOptions kills the command and fails the test past timeout seconds
 ---@return string output
 function Machine:fail(command, opts)
   local status, out = self:execute(command, opts)

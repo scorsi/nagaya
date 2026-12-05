@@ -4,7 +4,7 @@
 {
   flake.modules.homeManager.kindle = {
     programs.ssh.settings.kindle-pw3 = {
-      HostName = config.sekkeizu.lanAddresses.kindle-pw3;
+      HostName = config.platform.lanAddresses.kindle-pw3;
       Port = 2222;
       User = "root";
       IdentityFile = "~/.ssh/kindle_ed25519";

@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 system_test(
     name = "rejected",
@@ -11,15 +11,15 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//hikyaku/hikyaku-agent",
-        "//hikyaku/hikyaku-testkit",
-        "//hikyaku/nix/modules",
-        "//hikyaku/tests/common",
-        "//masu/masu-cli",
-        "//masu/masu-store",
-        "//masu/nix/modules",
-        "//nisshi/nisshi-cli",
-        "//nisshi/nisshi-store",
-        "//nisshi/nix/modules",
+        "//domains/observability/hikyaku/hikyaku-agent",
+        "//domains/observability/hikyaku/hikyaku-testkit",
+        "//domains/observability/hikyaku/nix/modules",
+        "//domains/observability/hikyaku/tests/common",
+        "//domains/observability/masu/masu-cli",
+        "//domains/observability/masu/masu-store",
+        "//domains/observability/masu/nix/modules",
+        "//domains/observability/nisshi/nisshi-cli",
+        "//domains/observability/nisshi/nisshi-store",
+        "//domains/observability/nisshi/nix/modules",
     ],
 )

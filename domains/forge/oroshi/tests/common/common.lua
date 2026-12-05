@@ -79,7 +79,7 @@ function M.metric(m, url, series)
 end
 
 ---The units' journals pass nisshi's log schema and the exposition masu's convention (the
----validators are on the machine's PATH: the test's deps //nisshi/nisshi and //masu/masu).
+---validators are on the machine's PATH: the test's deps //domains/observability/nisshi/nisshi and //domains/observability/masu/masu).
 ---@param m Machine
 ---@param units string[]
 ---@param metrics string the exposition's URL

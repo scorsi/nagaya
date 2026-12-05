@@ -91,7 +91,7 @@ function M.jq_peer(key, condition)
 end
 
 ---A unit's journal passes nisshi's log schema v1 and its exposition masu's convention (ADR 0019).
----The machine has both validators (the test's deps //nisshi/nisshi and //masu/masu). An empty
+---The machine has both validators (the test's deps //domains/observability/nisshi/nisshi and //domains/observability/masu/masu). An empty
 ---journal passes: the caller first checks the events it expects are there.
 ---@param m Machine
 ---@param unit string the systemd unit, such as "kekkai-node"

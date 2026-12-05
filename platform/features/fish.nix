@@ -2,8 +2,8 @@
 # Typical example of the dendritic pattern: one feature, three classes, one file.
 { config, ... }:
 let
-  inherit (config.kiso) configDir;
-  owner = config.kiso.owner.name;
+  inherit (config.platform) configDir;
+  owner = config.platform.owner.name;
 in
 {
   flake.modules.darwin.fish =
@@ -18,7 +18,7 @@ in
         target=/run/current-system/sw/bin/fish
         current=$(dscl . -read /Users/${owner} UserShell | awk '{print $2}')
         if [ "$current" != "$target" ]; then
-          echo "kiso: shell de ${owner} -> $target"
+          echo "platform: shell de ${owner} -> $target"
           dscl . -create /Users/${owner} UserShell "$target"
         fi
       '';

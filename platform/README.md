@@ -1,15 +1,16 @@
-# sekkeizu (設計図)
+# platform
 
-Personal Nix flake for all my machines, built with [flake-parts](https://flake.parts/) and the
-[dendritic pattern](https://github.com/mightyiam/dendritic): every feature lives in its own file
-under `features/`, and contributes to as many of `darwin` / `nixos` / `homeManager` as it needs.
+The configuration of every machine of the homelab, built with [flake-parts](https://flake.parts/)
+and the [dendritic pattern](https://github.com/mightyiam/dendritic): every feature lives in its
+own file under `features/`, and contributes to as many of `darwin` / `nixos` / `homeManager` as it
+needs. The machines are in `machines/`, one directory each.
 
-The generic part (options `kiso.*`, shell, git, ssh, tmux, Nix itself, home-manager wiring, the
-flake plumbing) is [kiso](../kiso), a public flake-parts module imported with sekkeizu by the
-monorepo's root `flake.nix` (nagaya ADR 0003): hosts use its features by name like their own (`darwin.fish`, `homeManager.git`…).
-This repo keeps the machines, the services, the network, the secrets and the values; what must
-not be public (where the services live, public keys) sits in `private/` directories, encrypted in the
-repository with git-crypt (see [Encrypted trees](#encrypted-trees)).
+It was two directories, one for the machines and one for their common base; they are one
+(nagaya ADR 0002). A feature that is not about the homelab (the shell, git, ssh, tmux, Nix
+itself, home-manager wiring, the flake plumbing) names nothing of it and reads no value of it.
+The options are under `platform.*`. What must not be public (where the services live, public
+keys) sits in `private/` directories, encrypted in the repository with git-crypt (see
+[Encrypted trees](#encrypted-trees)).
 
 ## Hosts
 
@@ -24,14 +25,15 @@ repository with git-crypt (see [Encrypted trees](#encrypted-trees)).
 ## Layout
 
 ```
-hosts/<host>/     one directory per machine: default.nix (its identity + the features it imports),
+machines/<host>/   one directory per machine: default.nix (its identity + the features it imports),
                   secrets/ (sops), recovery.yaml (hashira)
 features/<f>      one file per feature, or a directory with its scripts, checks, private/ and
                   secrets/ (kekkai, annai, hanko, genkan, azukari, oroshi, kajiba, Sway…)
-hardware/         machine profiles (Latitude 7440, M75q, Vultr guest)
-shared/           the values of kiso's options (owner.nix), this repo's options (services,
+machines/hardware/
+                   machine profiles (Latitude 7440, M75q, Vultr guest)
+shared/           the values of the platform's options (owner.nix), the platform's options (services,
                   network, observability), private/ (where services live, public keys)
-flake/            this repo's apps (rekey-host, set-autologin-password, deploys) and checks
+flake/            the platform's apps (rekey-host, set-autologin-password, deploys) and checks
                   every private/ and secrets/ is git-crypt encrypted; secrets/ hold sops files
 infra/            OpenTofu: cloud resources and public DNS (see Infrastructure), secrets/tofu.yaml
 scripts/
@@ -44,12 +46,12 @@ Adding a feature never requires touching an existing file.
 
 ## Usage
 
-From the root of the monorepo (nagaya), whose flake exports sekkeizu's apps, checks and
+From the root of the monorepo (nagaya), whose flake exports the platform's apps, checks and
 configurations under their own names:
 
 ```bash
 nix run .#switch   # rebuild + diff against the current generation (sudo prompt included)
-nix run .#check     # build sekkeizu's checks (hosts of this system included), memory-capped; one: `nix build .#checks.<system>.<name>`
+nix run .#check     # build the platform's checks (hosts of this system included), memory-capped; one: `nix build .#checks.<system>.<name>`
 nix run .#fmt       # nix fmt (nixfmt-tree)
 nix run .#rekey-host -- <host> --public-key <verified-key.pub>  # new host key: update its recipient, including shared secrets
 nix run .#install-ishizue    # on jiban: build ishizue's disk image and start it (once)
@@ -61,7 +63,7 @@ nix develop          # shell with nixfmt, statix, deadnix, shellcheck, just, nvd
 
 Steps in execution order. Everything not listed here is declarative and comes back with the
 switch. The repo is private (SSH over FIDO2 key), so the bootstrap script cannot be
-fetched with `curl` from GitHub: bring `sekkeizu/scripts/bootstrap.sh` and `sekkeizu/scripts/bootstrap.nim` over,
+fetched with `curl` from GitHub: bring `platform/scripts/bootstrap.sh` and `platform/scripts/bootstrap.nim` over,
 side by side (AirDrop, `scp`, USB stick).
 
 1. **Before wiping**: everything pushed (the nagaya monorepo), and the password
@@ -103,11 +105,11 @@ side by side (AirDrop, `scp`, USB stick).
 A classic NixOS machine (own disk, own /nix/store, systemd-boot) booted in EFI mode by vfkit
 (Virtualization.framework). A LaunchAgent of the owner's session (`org.nixos.vm-ishizue`) starts
 it at login, i.e. at boot thanks to auto-login. vCPU, RAM, disk size and MAC are declared on the
-Mac side: `sekkeizu.vms.ishizue` in `hosts/jiban/default.nix`. Reachable over kekkai
+Mac side: `platform.vms.ishizue` in `machines/jiban/default.nix`. Reachable over kekkai
 (`ishizue.kekkai.uchi.<domain>`, used by deploys) and as `ishizue.local` from jiban
 (NAT bridge, the deploy fallback).
 
-The bridge address in `sekkeizu.bridgeAddresses` is reserved for the VM's MAC in
+The bridge address in `platform.bridgeAddresses` is reserved for the VM's MAC in
 `/etc/bootptab`, managed by `vfkit-host`. A fixed MAC alone does not reserve a DHCP address.
 After first installing or changing this reservation, reboot jiban before relying on it: this
 reloads bootpd and makes the guest obtain a new lease. Do not delete live DHCP leases or assign
@@ -128,7 +130,7 @@ State, in `~/.local/state/vm/ishizue/`:
 
 `/` is a 1 GB tmpfs, rebuilt empty at every boot. The disk (ext4, label `nixos`) is mounted on
 `/persist` and carries `/nix` (bind of `/persist/nix`) and everything declared to survive. Each
-feature adds its own state to `sekkeizu.persist.directories` / `.files` (the kajiba runner keeps
+feature adds its own state to `platform.persist.directories` / `.files` (the kajiba runner keeps
 its source cache…); `features/impermanence.nix` aggregates them (via
 [preservation](https://github.com/nix-community/preservation)) and keeps the machine-id, the
 uid/gid map, `/var/lib/systemd`, `/var/log` and the owner's whole home. The SSH host key lives
@@ -139,7 +141,7 @@ Anything installed by hand outside the declared paths is gone at the next reboot
 Day to day:
 
 - Deploy: `nix run .#deploy-ishizue` (`nixos-rebuild build` inside the VM; the profile and
-  `switch-to-configuration` then run in a transient `sekkeizu-switch-<time>` unit, so a dropped
+  `switch-to-configuration` then run in a transient `platform-switch-<time>` unit, so a dropped
   session cannot interrupt them: the app follows its journal, reconnects for up to 3 min and exits
   with its status). Connects as `root@` over kekkai (key-only, FIDO2 keys, allowed only from the
   Mac's NAT bridge and kekkai), one shared SSH connection: one touch per deploy. When
@@ -149,18 +151,18 @@ Day to day:
   `sudo bootctl set-oneshot nixos-generation-<n>.conf` in the VM, then reboot.
 - Restart: `launchctl kickstart -k gui/$(id -u)/org.nixos.vm-ishizue`. A clean poweroff of the
   guest stays stopped; start it again with `launchctl kickstart gui/$(id -u)/org.nixos.vm-ishizue`.
-- Resources: edit `sekkeizu.vms.ishizue`, switch jiban, restart the VM. A bigger `diskSize` only
+- Resources: edit `platform.vms.ishizue`, switch jiban, restart the VM. A bigger `diskSize` only
   applies to a new install.
 
 ### Installing it (first time, or `--force` to start over with an empty disk)
 
-1. **Linux builder**: uncomment `darwin.linux-builder` in `hosts/jiban/default.nix`, `nix run .#switch`.
+1. **Linux builder**: uncomment `darwin.linux-builder` in `machines/jiban/default.nix`, `nix run .#switch`.
 2. **Install**: `nix run .#install-ishizue` builds the disk image (~4 min), copies it sparse, grows
    it to `diskSize`, writes ishizue's identity into it and starts the VM. It refuses to overwrite
    an existing disk without `-- --force`. The builder's disk is 40 GB (sparse, recreated at each
    start).
 3. **First boot** (~15 s): the partition grows. The identity comes from
-   `hosts/ishizue/secrets/identity.yaml` (sops, admin key: SSH host key), written into
+   `machines/ishizue/secrets/identity.yaml` (sops, admin key: SSH host key), written into
    `/persist` offline with `debugfs` before the first boot: same host key (known_hosts, `.sops.yaml`
    unchanged, the secrets decrypt at once). Nothing else to do; go to 6.
 4. **Without `identity.yaml`** (a genuinely new machine): a new SSH host key is generated. Obtain
@@ -173,7 +175,7 @@ Day to day:
    The command updates tracked files selected by SOPS rules and restores their original ciphertext
    if an update fails. After an interrupted process, inspect `git diff` and rerun it to finish.
    To keep this new
-   identity for the next reinstall, store it in `hosts/ishizue/secrets/identity.yaml`
+   identity for the next reinstall, store it in `machines/ishizue/secrets/identity.yaml`
    (`ssh_host_ed25519_key`, `ssh_host_ed25519_key_pub`: the files under
    `/persist`, piped straight into `sops set --value-stdin`).
 6. **Deploy**: `nix run .#deploy-ishizue`, built inside the VM.
@@ -214,7 +216,7 @@ genkan's TLS ports all end in 443, the prefix gives the role:
 | Backups   | `https://azukari.uchi.<domain>:9443`   | genkan passthrough by SNI → azukari-server (hashira-01:5000), mTLS end to end |
 | Metrics, logs | `https://genkan.uchi.<domain>:9443`, TLS name `masu.internal` / `nisshi.internal` | genkan passthrough by SNI → masu / nisshi (hashira-01:9472, 9473), the nodes' hikyaku |
 
-Addresses are declared once, in `shared/private/endpoints.nix` (`sekkeizu.services.*`);
+Addresses are declared once, in `shared/private/endpoints.nix` (`platform.services.*`);
 genkan's sites, annai's records and Forgejo's `ROOT_URL` read them from there.
 
 **Public exposure**: only the résumé. Its public names (`rirekisho.public` in endpoints.nix:
@@ -241,7 +243,7 @@ never crosses kekkai. No git SSH on a public port.
   exported, so the last day lags until it closes). Retention runs dry (7-day keep, `enabled = false`).
   The store replicates the bucket every 6 h to two copies (azukari ADR 0008): `offsite`, the
   Storage Box's `backup` subaccount under `azukari/` (rsync over SSH, key `azukari-offsite-key` in
-  `hosts/hashira-01/secrets/azukari-offsite.yaml`, the box's host key pinned; the directory was made once with that
+  `machines/hashira-01/secrets/azukari-offsite.yaml`, the box's host key pinned; the directory was made once with that
   key from hashira-01, the owner having no SSH access to the box), and `local`, the USB disk 53RFWOD0T
   (`features/replica-disk/replica-disk.nix`, its own LUKS key, `/mnt/replica/53RFWOD0T/azukari`; a run is
   skipped while it is not mounted). Each copy is a restore source as it is. Each export is its own snapshot (azukari ADR 0030). Run one now: `systemctl start
@@ -253,7 +255,7 @@ never crosses kekkai. No git SSH on a public port.
   rsync): only the node's config and data key are needed. The former restic repository was deleted from the Storage Box
   (2026-10-30) once a restore from both copies was checked; the box's weekly snapshots (`.zfs/`) keep it
   for about 10 weeks, readable with `restic-password` and `backup-pull-key` from
-  `hosts/jiban/secrets/secrets.yaml`: drop both once the last snapshot holding it has expired.
+  `machines/jiban/secrets/secrets.yaml`: drop both once the last snapshot holding it has expired.
 - **Observability retention**: masu and nisshi keep 400 days of data, configured from
   `shared/retention-days.json`. The `masu-days` and `nisshi-days` exports mirror
   what the store holds: a day the store drops leaves the export too, and stays in earlier azukari
@@ -262,7 +264,7 @@ never crosses kekkai. No git SSH on a public port.
   never replaces it by itself (hanko ADR-0008), and earlier keys stay in earlier snapshots.
   On a replacement host, restore the key before enabling Hanko. On an existing host, first stop
   `hanko-node.timer`, `hanko-node-renew.service` and `hanko-node.service`. Select the key belonging to the account
-  URI pinned in `sekkeizu.acmeAccounts`, then install it
+  URI pinned in `platform.acmeAccounts`, then install it
   as `/var/lib/hanko/account.key`, owner and group
   `hanko`, mode `0600` (state directory `hanko:hanko`, mode `0751`). Do not overwrite an existing
   key without comparing it and keeping its backup. Start `hanko-node.timer` only after restoring the
@@ -286,25 +288,25 @@ never crosses kekkai. No git SSH on a public port.
    needs it; until then genkan runs and fails the handshakes (`certificate-not-ready`).
 2. **Deploy ishizue**: `nix run .#deploy-ishizue`.
 3. **Log in**: user = `owner.name`, password:
-   `sops -d --extract '["forgejo-admin-password"]' hosts/ishizue/secrets/secrets.yaml`
+   `sops -d --extract '["forgejo-admin-password"]' machines/ishizue/secrets/secrets.yaml`
    (the `forgejo-admin` unit resets the account to that password at each Forgejo start).
 
 ### Home of the repositories
 
 The repositories live on Forgejo (`origin`) and are push-mirrored to GitHub (the fallback) at every
 commit. Which repositories exist, their settings and their mirrors are declared in
-[koseki](../koseki) (OpenTofu): sekkeizu runs Forgejo, koseki says what is in it.
+[koseki](../domains/forge/koseki) (OpenTofu): the platform runs Forgejo, koseki says what is in it.
 
 - **Inputs**: the owner's products are directories of the monorepo, reached through its root
   flake and locked by its `flake.lock`: nothing is fetched from Forgejo or GitHub for them.
 - **Owner keys**: the `forgejo-admin` unit reconciles only the keys it manages (`sekkeizu:owner:`
   titles, or legacy keys adopted by exact title and content and recorded in Forgejo's state
   directory); a failed API request fails provisioning and is retried on the next run.
-- **`switch` as root**: kiso's `switch` fetches the inputs as the user (SSH agent, a touch) before
+- **`switch` as root**: the `switch` app fetches the inputs as the user (SSH agent, a touch) before
   `sudo darwin-rebuild`, which then finds them in the store.
 
 - **Mirror token**: kept in koseki; only its expiry date is declared here
-  (`features/github-mirror-token.nix`, `sekkeizu.expiringSecrets`): jiban notifies daily and
+  (`features/github-mirror-token.nix`, `platform.expiringSecrets`): jiban notifies daily and
   every switch warns from 30 days before.
 - **Verified commits**: each FIDO2 key must be verified once in Forgejo (Settings → SSH / GPG keys →
   Verify, then the `ssh-keygen -Y sign` command it shows, with that key plugged in). Forgejo only
@@ -318,10 +320,10 @@ stay sops files underneath: whatever Nix reads ends up in the world-readable sto
 holds values only, never a secret.
 
 - **Key**: one symmetric key, in the password manager (base64) and in sops
-  (`hosts/<host>/secrets/git-crypt-key`). From an unlocked clone:
-  `sops -d sekkeizu/hosts/jiban/secrets/git-crypt-key | base64`.
+  (`machines/<host>/secrets/git-crypt-key`). From an unlocked clone:
+  `sops -d machines/jiban/secrets/git-crypt-key | base64`.
 - **Unlock a clone**: `base64 -d > key`, `git-crypt unlock key`, delete `key`, then
-  `git config core.hooksPath sekkeizu/scripts/hooks` (the bootstrap does all of it with `--git-crypt-key`).
+  `git config core.hooksPath platform/scripts/hooks` (the bootstrap does all of it with `--git-crypt-key`).
 - **The leak to avoid**: in a clone that was never unlocked, git skips the filter and would commit a
   new file of these trees in clear. `scripts/hooks/pre-commit` refuses that commit.
 - A locked clone does not evaluate: the modules of the `private/` directories are ciphertext.
@@ -362,7 +364,7 @@ infra/
 
 - **Tooling**: the `infra` shell (OpenTofu behind a `tofu` wrapper, sops, the FIDO2 age plugin,
   `tofu-state-key`), loaded by direnv under `infra/` (`direnv allow infra` once), or
-  `nix develop ..#infra` from sekkeizu. Run tofu from a stack directory.
+  `nix develop ../..#infra` from platform. Run tofu from a stack directory.
 - **Providers**: exact versions in each stack, `.terraform.lock.hcl` committed with the hashes of
   `darwin_arm64`, `linux_amd64` and `linux_arm64`. After a version bump:
   `tofu providers lock -platform=darwin_arm64 -platform=linux_amd64 -platform=linux_arm64`.
@@ -398,7 +400,7 @@ infra/
    zone. Publish a DS only after every authoritative server serves a signed zone and its DNSKEY
    has been verified; [Porkbun's DNSSEC form](https://kb.porkbun.com/article/93-how-to-install-dnssec)
    publishes that DS, it does not sign annai's zones.
-7. **restic's password**: `restic-password` in `hosts/jiban/secrets/secrets.yaml` (already set; a new one
+7. **restic's password**: `restic-password` in `machines/jiban/secrets/secrets.yaml` (already set; a new one
    means a new repository). jiban's and azukari-server's keys reach the `backup` subaccount at apply (`terraform_data.backup_key`,
    the box's `install-ssh-key` over the subaccount's password), never through the box resource:
    changing its `ssh_keys` recreates the box, data included.
@@ -406,7 +408,7 @@ infra/
 ## Bootstrap
 
 ```bash
-./sekkeizu/scripts/bootstrap.sh --repo git@github.com:scorsi/nagaya.git --git-crypt-key <file>   # see --help
+./platform/scripts/bootstrap.sh --repo git@github.com:scorsi/nagaya.git --git-crypt-key <file>   # see --help
 ```
 
 Idempotent: on an already configured machine it skips what is done and ends with a switch.
@@ -415,15 +417,38 @@ The shell part only installs Nix; everything else is `scripts/bootstrap.nim`.
 ## Identity
 
 The only file meant to be edited per-user is [`shared/owner.nix`](shared/owner.nix):
-the values of kiso's options (account name, display name, email, the FIDO2 (YubiKey/Thetis) SSH
-keys used both to log in and to sign commits, where this repo is cloned, state versions).
+the values of the platform's options (`platform.*`: account name, display name, email, the FIDO2 (YubiKey/Thetis) SSH
+keys used both to log in and to sign commits, where the repository is cloned, state versions).
 
-To change kiso itself: edit `../kiso` and switch: the root flake imports it, no lock to update. kiso is public: nothing about these machines goes there.
+The features that are not about the homelab obey one rule, `CLAUDE.md` "Two kinds of
+features": nothing about these machines goes into them.
 
 ## Neovim: kanna
 
-The Neovim config is its own directory and flake, [kanna](../kanna), consumed as
-the input `kanna` (`path:../kanna`). Feature `kanna`: the config from the store, frozen with
-the commit. Feature `kanna-dev` (jiban): `~/.config/nvim` links to the directory in
-`~/repositories/nagaya/kanna` (`kiso.reposDir`), so Lua edits apply without a rebuild. Nix changes
-in kanna apply at the next switch.
+The Neovim config is a product of the monorepo, [kanna](../tooling/kanna), whose module the root
+flake exposes (`homeModules.kanna`). Feature `kanna`: the config from the store, frozen with the
+commit. Feature `kanna-dev` (jiban): `~/.config/nvim` links to the clone in
+`<reposDir>/kanna` (`platform.reposDir`), so Lua edits apply without a rebuild. Nix changes in
+kanna apply at the next switch.
+
+## Options and features
+
+| Option               | What it is                                                                  |
+| -------------------- | --------------------------------------------------------------------------- |
+| `platform.owner`     | the primary user: name, full name, email, FIDO2 SSH keys (login and commit signing) |
+| `platform.configDir` | where the repository is cloned, relative to home (`drs` rebuilds from there) |
+| `platform.reposDir`  | where clones of other repos live (`repositories` by default; kanna's live clone) |
+| `platform.stateVersions` | `darwin`, `nixos`, `homeManager` state versions                         |
+
+The features declare the other options (`platform.secrets`… is not one: `secrets` is the sops-nix
+wiring). The features of every machine:
+
+| Class       | Features                                                                         |
+| ----------- | -------------------------------------------------------------------------------- |
+| darwin      | `nix`, `owner`, `home-manager`, `fish`, `secrets`, `defaults`, `homebrew` (mechanism; lists per host) |
+| nixos       | `nix`, `owner`, `home-manager`, `fish`, `secrets`                                |
+| homeManager | `fish`, `nushell`, `git`, `ssh`, `cli`, `tmux`, `theme`, `pay-respects`, `kanna`, `kanna-dev` |
+
+`secrets` is only the sops-nix wiring (decrypt with the host's SSH key); the secrets and their
+`.sops.yaml` are this directory's. Per-host SSH settings (agent forwarding, shared connections)
+too: `programs.ssh.settings."<hosts>"` blocks in a feature.

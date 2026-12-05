@@ -1,6 +1,6 @@
 """Lua lints (ADR 0007): lua-language-server checks Lua files against dandori's library."""
 
-load("//dandori/rules:primitive.bzl", "target")
+load("//tooling/dandori/rules:primitive.bzl", "target")
 
 def lua_lint(name, srcs, deps = [], visibility = None):
     """Fails on any LuaLS warning in srcs, the Lua files of its `files` deps and dandori's.
@@ -12,8 +12,8 @@ def lua_lint(name, srcs, deps = [], visibility = None):
         kind = "lua_lint",
         srcs = srcs,
         # dandori's library, and the repository's .luarc.json, the editors' settings.
-        deps = deps + ["//:lint-config", "//dandori/dandori-driver:lua"],
+        deps = deps + ["//:lint-config", "//tooling/dandori/dandori-driver:lua"],
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:lua.nix",
+        builder = "//tooling/dandori/rules:lua.nix",
     )

@@ -1,4 +1,4 @@
-load("//dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:files.bzl", "files")
 
 # The NixOS module, for tests/modules-eval and the system tests.
 files(
@@ -6,7 +6,7 @@ files(
     srcs = glob(["*.nix"]),
     # hikyaku's system tests run a real store (M2).
     visibility = [
-        "//hikyaku/...",
-        "//nisshi/...",
+        "//domains/observability/hikyaku/...",
+        "//domains/observability/nisshi/...",
     ],
 )

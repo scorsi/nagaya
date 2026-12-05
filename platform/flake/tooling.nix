@@ -5,7 +5,7 @@
 {
   config,
   lib,
-  kisoInputs,
+  inputs,
   ...
 }:
 let
@@ -51,7 +51,7 @@ in
       # darwin-rebuild pinned to the flake's nix-darwin version: what a bootstrap script can run
       # for the very first switch, before darwin-rebuild is installed.
       packages = lib.optionalAttrs (lib.hasSuffix "darwin" system) {
-        inherit (kisoInputs.nix-darwin.packages.${system}) darwin-rebuild;
+        inherit (inputs.nix-darwin.packages.${system}) darwin-rebuild;
       };
     };
 }

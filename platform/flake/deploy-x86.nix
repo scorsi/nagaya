@@ -19,7 +19,7 @@
                 $env.PATH = $env.PATH | prepend ${pkgs.nixos-rebuild}/bin
                 let repo = ^${pkgs.git}/bin/git rev-parse --show-toplevel | str trim
                 # Same root@ for build and target: one ControlMaster connection (ssh-hosts.nix), one touch.
-                let host = $env.DEPLOY_HOST? | default "root@${name}.kekkai.uchi.${config.sekkeizu.domain}"
+                let host = $env.DEPLOY_HOST? | default "root@${name}.kekkai.uchi.${config.platform.domain}"
                 deploy $host $"($repo)#${name}" ...$args
               }
             ''

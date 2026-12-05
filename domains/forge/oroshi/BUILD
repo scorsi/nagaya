@@ -1,5 +1,5 @@
-load("//dandori/rules:files.bzl", "files")
-load("//dandori/rules:nix.bzl", "nix_fmt")
+load("//tooling/dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:nix.bzl", "nix_fmt")
 
 # The flake module's files, which no other target holds: `flake-fmt` checks them (nixfmt).
 nix_fmt(

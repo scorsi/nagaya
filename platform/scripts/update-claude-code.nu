@@ -3,8 +3,8 @@
 # nixpkgs.overlays override in features/claude-code/claude-code.nix (see that file) tracks upstream
 # instead of nixpkgs' lagging manifest.json. Pass a version to pin something other than latest.
 #
-#   nu sekkeizu/scripts/update-claude-code.nu
-#   nu sekkeizu/scripts/update-claude-code.nu 2.1.300
+#   nu platform/scripts/update-claude-code.nu
+#   nu platform/scripts/update-claude-code.nu 2.1.300
 #
 # Same source nixpkgs' own claude-code update.sh uses. Once nixpkgs' pinned manifest catches up
 # to (or passes) the version pinned here, drop the override in claude-code.nix and this file.
@@ -13,7 +13,7 @@ const base_url = "https://downloads.claude.ai/claude-code-releases"
 const manifest_path = "features/claude-code/claude-code-manifest.json"
 
 def main [version?: string] {
-  cd (git rev-parse --show-toplevel | str trim | path join sekkeizu)
+  cd (git rev-parse --show-toplevel | str trim | path join platform)
 
   let current = if ($manifest_path | path exists) { open $manifest_path | get version } else { null }
   let version = $version | default (http get --raw $"($base_url)/latest" | str trim)

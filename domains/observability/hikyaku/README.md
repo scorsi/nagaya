@@ -1,6 +1,6 @@
 # hikyaku (飛脚)
 
-> Node agent of the sekkeizu observability stack: scrapes local `/metrics`, reads local logs,
+> Node agent of the homelab's observability stack: scrapes local `/metrics`, reads local logs,
 > keeps everything on disk until it is delivered, pushes metrics to [masu](../masu) and logs to
 > [nisshi](../nisshi). Rust.
 
@@ -39,7 +39,7 @@ Storing history (masu, nisshi), checking that nodes are alive, alerting, host me
 
 ## Testing
 
-`dandori test //hikyaku/...` from the monorepo's root runs everything: the unit tests and the
+`dandori test //domains/observability/hikyaku/...` from the monorepo's root runs everything: the unit tests and the
 stores' fixtures, clippy and the formatters, the configuration fixtures and module evaluations
 (`tests/config-fixtures`, `tests/modules-eval`), and the system tests (`tests/<test>/`, Lua scripts over NixOS machines,
 nspawn containers or VMs). Before `cargo`, `dandori gen` links the stores' generated protos. The

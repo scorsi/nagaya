@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 system_test(
     name = "nat-direct",
@@ -11,12 +11,12 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//kekkai/kekkai-cli",
-        "//kekkai/kekkai-lighthouse",
-        "//kekkai/kekkai-node",
-        "//kekkai/nix/modules",
-        "//kekkai/tests/common",
-        "//masu/masu-cli",
-        "//nisshi/nisshi-cli",
+        "//domains/network/kekkai/kekkai-cli",
+        "//domains/network/kekkai/kekkai-lighthouse",
+        "//domains/network/kekkai/kekkai-node",
+        "//domains/network/kekkai/nix/modules",
+        "//domains/network/kekkai/tests/common",
+        "//domains/observability/masu/masu-cli",
+        "//domains/observability/nisshi/nisshi-cli",
     ],
 )

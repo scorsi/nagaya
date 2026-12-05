@@ -1,10 +1,10 @@
-load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_library", "rust_test")
 
-# The ingestion API's code comes from //nisshi/proto:proto-rust.
+# The ingestion API's code comes from //domains/observability/nisshi/proto:proto-rust.
 rust_library(
     name = "nisshi-core",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
-    deps = ["//nisshi/proto:proto-rust"],
+    deps = ["//domains/observability/nisshi/proto:proto-rust"],
 )
 
 # Its unit tests and tests/fixtures.rs: every fixture line through the validator, every
@@ -14,7 +14,7 @@ rust_test(
     srcs = glob(["tests/**"]),
     deps = [
         ":nisshi-core",
-        "//nisshi/docs:log-schema",
-        "//nisshi/fixtures:logs",
+        "//domains/observability/nisshi/docs:log-schema",
+        "//domains/observability/nisshi/fixtures:logs",
     ],
 )

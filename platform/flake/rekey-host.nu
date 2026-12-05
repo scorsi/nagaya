@@ -11,7 +11,7 @@ def main [host: string, --public-key: path] {
   if not ($pub | str starts-with "ssh-ed25519 ") { error make { msg: "expected an ed25519 host public key" } }
   let age = $pub | ^ssh-to-age | str trim
 
-  if not (".sops.yaml" | path exists) { error make { msg: "run from the directory holding .sops.yaml (sekkeizu/)" } }
+  if not (".sops.yaml" | path exists) { error make { msg: "run from the repository's root, which holds .sops.yaml" } }
   let config = open --raw .sops.yaml
   let anchor = '(?m)^  - &' + $host + ' (?<recipient>age1[0-9a-z]+)'
   let matches = $config | parse --regex $anchor

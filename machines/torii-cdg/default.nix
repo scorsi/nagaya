@@ -4,7 +4,7 @@
 { config, inputs, ... }:
 let
   inherit (config.flake.modules) nixos;
-  inherit (config.kiso) stateVersions;
+  inherit (config.platform) stateVersions;
   hostName = "torii-cdg";
 in
 {

@@ -1,4 +1,4 @@
-load("//dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:files.bzl", "files")
 
 # The repository's format and lint settings, shared by every product: each fmt and lint target
 # depends on them (dandori/rules), and editors read the same files. rustfmt finds rustfmt.toml by

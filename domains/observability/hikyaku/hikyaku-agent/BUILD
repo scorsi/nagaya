@@ -1,14 +1,14 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 # The agent, binary `hikyaku`; it includes the stores' generated ingestion code (pb.rs).
 rust_binary(
     name = "hikyaku-agent",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
-    # sekkeizu's hosts and the other products' system tests run it.
+    # The platform's hosts and the other products' system tests run it.
     visibility = ["public"],
     deps = [
-        "//masu/proto:ingest-rust",
-        "//nisshi/proto:proto-rust",
+        "//domains/observability/masu/proto:ingest-rust",
+        "//domains/observability/nisshi/proto:proto-rust",
     ],
 )
 
@@ -18,8 +18,8 @@ rust_test(
     srcs = glob(["tests/**"]),
     deps = [
         ":hikyaku-agent",
-        "//hikyaku/fixtures:config",
-        "//masu/fixtures",
-        "//nisshi/fixtures:logs",
+        "//domains/observability/hikyaku/fixtures:config",
+        "//domains/observability/masu/fixtures",
+        "//domains/observability/nisshi/fixtures:logs",
     ],
 )

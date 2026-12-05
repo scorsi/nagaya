@@ -1,4 +1,4 @@
-# nisshi built by crane from the repository's Cargo workspace (../../nix/cargo-workspace.nix):
+# nisshi built by crane from the repository's Cargo workspace (../../../../tooling/nix/cargo-workspace.nix):
 # the data CLI `nisshi` and the datastore `nisshi-store` (ADR 0016) in one package.
 {
   lib,
@@ -8,7 +8,7 @@
   craneLib,
 }:
 let
-  workspace = import ../../nix/cargo-workspace.nix {
+  workspace = import ../../../../tooling/nix/cargo-workspace.nix {
     inherit
       lib
       craneLib

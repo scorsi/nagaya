@@ -2,7 +2,7 @@
 # What nix-darwin doesn't cover: `system.defaults.CustomUserPreferences`.
 { config, ... }:
 let
-  owner = config.kiso.owner.name;
+  owner = config.platform.owner.name;
 in
 {
   flake.modules.darwin.defaults = {
@@ -12,7 +12,7 @@ in
     system.activationScripts.postActivation.text = ''
       plist=/Users/${owner}/Library/Preferences/com.apple.symbolichotkeys.plist
       if [ "$(sudo -u ${owner} /usr/libexec/PlistBuddy -c 'Print :AppleSymbolicHotKeys:60:enabled' "$plist" 2>/dev/null)" = true ]; then
-        echo "kiso: raccourci Ctrl+Espace (source de saisie) désactivé"
+        echo "platform: raccourci Ctrl+Espace (source de saisie) désactivé"
         sudo -u ${owner} /usr/libexec/PlistBuddy -c 'Set :AppleSymbolicHotKeys:60:enabled false' "$plist"
         sudo -u ${owner} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
       fi

@@ -1,4 +1,4 @@
-load("//dandori/rules:go.bzl", "go_binary", "go_test")
+load("//tooling/dandori/rules:go.bzl", "go_binary", "go_test")
 
 go_binary(
     name = "dandori",
@@ -7,10 +7,10 @@ go_binary(
         exclude = ["*_test.go"],
     ),
     deps = [
-        "//dandori:mod",
-        "//dandori/dandori-graph",
-        "//dandori/dandori-nixgen",
-        "//dandori/dandori-rust",
+        "//tooling/dandori:mod",
+        "//tooling/dandori/dandori-graph",
+        "//tooling/dandori/dandori-nixgen",
+        "//tooling/dandori/dandori-rust",
     ],
 )
 
@@ -19,9 +19,9 @@ go_test(
     srcs = glob(["*.go"]),
     tools = ["git"],
     deps = [
-        "//dandori:mod",
-        "//dandori/dandori-graph",
-        "//dandori/dandori-nixgen",
-        "//dandori/dandori-rust",
+        "//tooling/dandori:mod",
+        "//tooling/dandori/dandori-graph",
+        "//tooling/dandori/dandori-nixgen",
+        "//tooling/dandori/dandori-rust",
     ],
 )

@@ -1,6 +1,6 @@
 # nenpyo (年表)
 
-> Event store of the sekkeizu observability stack: derives dated events (boots, unit failures,
+> Event store of the homelab's observability stack: derives dated events (boots, unit failures,
 > restarts, OOM kills, agent gaps, deploys) from the logs held by [nisshi](../nisshi), keeps
 > them in an open format and answers range queries on them fast. Rust.
 

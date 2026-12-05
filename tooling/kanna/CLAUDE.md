@@ -18,9 +18,9 @@ Guidance for Claude Code when working in this repo. See [README.md](README.md) f
 - `lazy-lock.json` is committed on purpose — it pins plugin versions. Don't hand-edit it; let
   lazy.nvim regenerate it (`:Lazy update`) when actually bumping versions.
 
-## This repo and sekkeizu
+## This directory and the platform
 
-sekkeizu imports this directory's module from the monorepo's root flake (`homeModules.kanna`, no lock of its own: the monorepo's root `flake.lock`). On jiban, `~/.config/nvim` links to this directory
+The platform imports this directory's module from the monorepo's root flake (`homeModules.kanna`, no lock of its own: the monorepo's root `flake.lock`). On jiban, `~/.config/nvim` links to this directory
 (`~/repositories/nagaya/kanna`, `programs.kanna.devPath`): Lua edits are live, Nix edits need a
 switch from the monorepo's root (README, "Changing things").
 

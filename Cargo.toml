@@ -3,29 +3,29 @@
 [workspace]
 resolver = "3"
 members = [
-    "hikyaku/hikyaku-agent",
-    "hikyaku/hikyaku-testkit",
-    "kekkai/kekkai-cli",
-    "kekkai/kekkai-control",
-    "kekkai/kekkai-core",
-    "kekkai/kekkai-fuzz",
-    "kekkai/kekkai-io",
-    "kekkai/kekkai-lighthouse",
-    "kekkai/kekkai-node",
-    "kekkai/kekkai-relay",
-    "kekkai/kekkai-testkit",
-    "masu/masu-cli",
-    "masu/masu-core",
-    "masu/masu-query",
-    "masu/masu-store",
-    "masu/masu-testkit",
-    "nisshi/nisshi-cli",
-    "nisshi/nisshi-core",
-    "nisshi/nisshi-store",
-    "nisshi/nisshi-testkit",
-    "oroshi/oroshi-nix",
-    "oroshi/oroshi-server",
-    "oroshi/oroshi-store",
+    "domains/observability/hikyaku/hikyaku-agent",
+    "domains/observability/hikyaku/hikyaku-testkit",
+    "domains/network/kekkai/kekkai-cli",
+    "domains/network/kekkai/kekkai-control",
+    "domains/network/kekkai/kekkai-core",
+    "domains/network/kekkai/kekkai-fuzz",
+    "domains/network/kekkai/kekkai-io",
+    "domains/network/kekkai/kekkai-lighthouse",
+    "domains/network/kekkai/kekkai-node",
+    "domains/network/kekkai/kekkai-relay",
+    "domains/network/kekkai/kekkai-testkit",
+    "domains/observability/masu/masu-cli",
+    "domains/observability/masu/masu-core",
+    "domains/observability/masu/masu-query",
+    "domains/observability/masu/masu-store",
+    "domains/observability/masu/masu-testkit",
+    "domains/observability/nisshi/nisshi-cli",
+    "domains/observability/nisshi/nisshi-core",
+    "domains/observability/nisshi/nisshi-store",
+    "domains/observability/nisshi/nisshi-testkit",
+    "domains/forge/oroshi/oroshi-nix",
+    "domains/forge/oroshi/oroshi-server",
+    "domains/forge/oroshi/oroshi-store",
 ]
 
 [workspace.package]
@@ -34,8 +34,8 @@ edition = "2024"
 # Shared declarations, not a license: each product's direct dependencies stay limited by its own
 # ADR (hikyaku 0002, kekkai 0028/0029, masu 0002, nisshi 0015, oroshi's).
 [workspace.dependencies]
-masu-core = { path = "masu/masu-core" }
-nisshi-core = { path = "nisshi/nisshi-core" }
+masu-core = { path = "domains/observability/masu/masu-core" }
+nisshi-core = { path = "domains/observability/nisshi/nisshi-core" }
 hyper = { version = "1", features = ["server", "http1", "client"] }
 hyper-util = { version = "0.1", features = ["tokio"] }
 prost = "0.14"

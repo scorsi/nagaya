@@ -3,4 +3,4 @@
 # A feature keeps its own secrets/ and private/; a host its secrets/ and recovery.yaml.
 **/secrets/** filter=git-crypt diff=git-crypt
 **/private/** filter=git-crypt diff=git-crypt
-hosts/*/recovery.yaml filter=git-crypt diff=git-crypt
+machines/*/recovery.yaml filter=git-crypt diff=git-crypt

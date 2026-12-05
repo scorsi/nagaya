@@ -16,7 +16,7 @@ def target(name, kind, srcs = [], deps = [], visibility = None, inputs = [], bui
       visibility: None for the product (//<product>/...), else a list of "public", "//<dir>"
         or "//<dir>/...".
       inputs: root flake inputs the target uses, such as "nixpkgs".
-      builder: label of the .nix file making the derivation, such as "//dandori/rules:go.nix".
+      builder: label of the .nix file making the derivation, such as "//tooling/dandori/rules:go.nix".
       attrs: values for the builder: strings, numbers, booleans, None, lists and dicts.
     """
     fail("dandori's builtin, never called")

@@ -80,6 +80,10 @@ func TestDrvName(t *testing.T) {
 		{"kekkaix", "kekkaix-a", "kekkaix-a"},
 		{"kekkai/x", "kekkaix", "kekkai-kekkaix"},
 		{"", "top", "top"},
+		{"tooling/dandori/dandori-graph", "dandori-graph", "dandori-graph"},
+		{"domains/observability/hikyaku/tests/basic", "basic", "hikyaku-basic"},
+		{"domains/network/kekkai/kekkai-core", "kekkai-core", "kekkai-core"},
+		{"libraries/nuri", "nuri", "nuri"},
 	} {
 		if got := drvName(tc.pkg, tc.name); got != tc.want {
 			t.Errorf("drvName(%q, %q) = %q, want %q", tc.pkg, tc.name, got, tc.want)

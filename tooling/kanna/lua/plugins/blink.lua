@@ -29,7 +29,7 @@ return {
         sources = {
             default = { "lsp", "path", "snippets", "buffer" },
         },
-        -- "rust" needs cargo/rustc on PATH at first install (sekkeizu provides
+        -- "rust" needs cargo/rustc on PATH at first install (the platform provides
         -- them); falls back cleanly to "lua" otherwise, just slower matching.
         fuzzy = { implementation = "rust" },
     },

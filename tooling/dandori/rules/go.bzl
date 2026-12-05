@@ -4,7 +4,7 @@ Every Go target depends on its module's go_module, which brings go.mod, go.sum a
 third-party modules.
 """
 
-load("//dandori/rules:primitive.bzl", "glob", "target")
+load("//tooling/dandori/rules:primitive.bzl", "glob", "target")
 
 def go_fmt(name, srcs, deps = [], visibility = None):
     """Makes `<name>-fmt`, gofmt in check mode, when srcs hold .go files."""
@@ -18,7 +18,7 @@ def go_fmt(name, srcs, deps = [], visibility = None):
         deps = deps + ["//:lint-config"],
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:sh.nix",
+        builder = "//tooling/dandori/rules:sh.nix",
         attrs = {
             "command": "out=$(find . -name '*.go' -print0 | xargs -0 gofmt -l); [ -z \"$out\" ] || { echo \"not gofmt-ed: $out\"; exit 1; }",
             # dandori fmt, on the listed files ("$@").
@@ -37,7 +37,7 @@ def _go(kind, name, srcs, deps, visibility, attrs = {}):
         deps = deps,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:go.nix",
+        builder = "//tooling/dandori/rules:go.nix",
         attrs = attrs,
     )
 

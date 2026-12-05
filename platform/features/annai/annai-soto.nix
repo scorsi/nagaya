@@ -1,6 +1,6 @@
 # annai `soto` (docs/migration.md, step 2): the public authoritative nameservers ns1 and ns2 of the
 # apex zones, both on this one host until a second torii exists (accepted in migration.md). The
-# records are `sekkeizu.publicZones`, the dns stack's (infra/stacks/dns) at Porkbun; this adds SOA,
+# records are `platform.publicZones`, the dns stack's (infra/stacks/dns) at Porkbun; this adds SOA,
 # NS, the glue and CAA. Unsigned: no DNSSEC, never a DS at the registry (annai ADR 0009).
 {
   config,
@@ -9,7 +9,7 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     acmeAccounts
     domain
     publicAddresses
@@ -29,7 +29,7 @@ in
         a = [ address.ipv4 ];
         aaaa = [ address.ipv6 ];
       };
-      # RFC 8657: only DNS-01 (hanko), the only issuance path, pinned to `sekkeizu.acmeAccounts`.
+      # RFC 8657: only DNS-01 (hanko), the only issuance path, pinned to `platform.acmeAccounts`.
       caaValues =
         let
           base = "letsencrypt.org; validationmethods=dns-01";

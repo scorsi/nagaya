@@ -1,4 +1,4 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 # The fuzz targets and the library replaying the committed corpus (ADR 0020).
 rust_binary(
@@ -8,8 +8,8 @@ rust_binary(
         "fuzz_targets/*.rs",
     ]),
     deps = [
-        "//kekkai/kekkai-core",
-        "//kekkai/kekkai-io",
+        "//domains/network/kekkai/kekkai-core",
+        "//domains/network/kekkai/kekkai-io",
     ],
 )
 

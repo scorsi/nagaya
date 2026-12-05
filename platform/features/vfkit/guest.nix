@@ -45,7 +45,7 @@
       # Discards reach the Mac's sparse disk image: freed blocks stop taking space there.
       services.fstrim.enable = true;
 
-      # The guest's RAM is fixed and small (sekkeizu.vms.<vm>.memory): compressed swap in RAM absorbs
+      # The guest's RAM is fixed and small (platform.vms.<vm>.memory): compressed swap in RAM absorbs
       # peaks (a nix evaluation, nixosTest VMs) instead of the OOM killer, without touching the Mac's disk.
       zramSwap.enable = true;
 

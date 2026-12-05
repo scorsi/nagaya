@@ -1,4 +1,4 @@
-load("//dandori/rules:nix.bzl", "nix_test")
+load("//tooling/dandori/rules:nix.bzl", "nix_test")
 
 # The real binary on every service-line fixture: verdict and reason.
 nix_test(
@@ -6,7 +6,7 @@ nix_test(
     srcs = ["fixtures-cli.nix"],
     expr = "fixtures-cli.nix",
     deps = [
-        "//nisshi/fixtures:logs",
-        "//nisshi/nisshi-cli",
+        "//domains/observability/nisshi/fixtures:logs",
+        "//domains/observability/nisshi/nisshi-cli",
     ],
 )

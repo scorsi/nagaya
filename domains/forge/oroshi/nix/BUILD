@@ -1,4 +1,4 @@
-load("//dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:files.bzl", "files")
 
 # The documented configuration, shipped in the package, which the server's tests parse.
 files(

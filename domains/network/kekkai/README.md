@@ -24,7 +24,7 @@ From the root of the monorepo, whose flake exports kekkai's outputs (`kekkai-*`)
 
 ```sh
 nix develop .#kekkai                             # Rust, buf, protoc, cargo-fuzz, nushell
-dandori test //kekkai/...                        # every check: dandori targets (system tests: Linux only)
+dandori test //domains/network/kekkai/...                        # every check: dandori targets (system tests: Linux only)
 nix build .#kekkai-node .#kekkai-lighthouse .#kekkai-relay .#kekkai
 ```
 

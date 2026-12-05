@@ -6,7 +6,7 @@ let
   inherit (lib) mkOption types;
 in
 {
-  options.sekkeizu = {
+  options.platform = {
     domain = mkOption {
       type = types.str;
       description = "The owner's primary domain; the internal zone is `uchi.<domain>` (annai ADR 0005).";
@@ -17,7 +17,7 @@ in
       default = { };
       description = ''
         IPv4 address of each VM on vfkit's NAT bridge, by host name. Reserved for the VM's MAC
-        (`sekkeizu.vms.<name>.mac`) in macOS's /etc/bootptab by vfkit-host; independent of DHCP leases.
+        (`platform.vms.<name>.mac`) in macOS's /etc/bootptab by vfkit-host; independent of DHCP leases.
       '';
     };
 

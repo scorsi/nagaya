@@ -1,8 +1,8 @@
 # Headless NixOS server: key-only SSH for the owner, the NixOS twin of features/server/darwin.nix.
 { config, lib, ... }:
 let
-  inherit (config.kiso) owner;
-  inherit (config.sekkeizu) kekkai;
+  inherit (config.platform) owner;
+  inherit (config.platform) kekkai;
 in
 {
   flake.modules.nixos.server = {

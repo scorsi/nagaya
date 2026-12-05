@@ -3,7 +3,7 @@
 # makes `nix.gc`, `nix.optimise`, and later `nix.linux-builder` available.
 { config, ... }:
 let
-  owner = config.kiso.owner.name;
+  owner = config.platform.owner.name;
 
   settings = {
     experimental-features = [

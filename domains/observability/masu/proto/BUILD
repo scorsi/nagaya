@@ -1,4 +1,4 @@
-load("//dandori/rules:proto.bzl", "proto_library")
+load("//tooling/dandori/rules:proto.bzl", "proto_library")
 
 # The ingestion document (ADR 0003), a public contract: hikyaku pushes with it, without the
 # query document's google.protobuf imports (and so without prost-types). `bytes` fields decode as

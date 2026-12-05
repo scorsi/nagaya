@@ -11,7 +11,7 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     domain
     genkanHosts
     genkanServicesPort
@@ -93,7 +93,7 @@ in
       # The nodes ask Quad9, not annai (annai.nix); hikyaku tries each address in turn.
       networking.hosts = lib.genAttrs genkanAddresses (_: [ genkan ]);
       # journald stays the logs' second buffer (/var/log is persistent); the spool must survive too.
-      sekkeizu.persist.directories = [
+      platform.persist.directories = [
         {
           directory = "/var/lib/hikyaku";
           user = "hikyaku";

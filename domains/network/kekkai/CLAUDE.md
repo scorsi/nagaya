@@ -6,7 +6,7 @@ is the plan: its acceptance criteria are the definition of done for a milestone.
 ## Conventions
 
 - One version (`VERSION` at kekkai's root) across the Cargo workspace, the `kekkai` CLI
-  included, enforced by the `//kekkai/tests/versions` target (0024).
+  included, enforced by the `//domains/network/kekkai/tests/versions` target (0024).
 - `proto/` is the only place `.proto` contracts live. After editing: `cd proto && buf lint`.
   Generated Rust is not committed (0023): `dandori gen` (from the root) generates it into
   `proto/dandori-out/`, before cargo builds kekkai-control; a contract change needs a hand-written

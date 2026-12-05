@@ -1,6 +1,6 @@
 //! Every line of nisshi's fixtures/logs/ and masu's fixtures/records/ through hikyaku's
 //! validators: same verdict, same reason (ADR 0008). The fixtures are read at their repository
-//! paths, beside this crate (dandori: //nisshi/fixtures:logs, //masu:fixtures).
+//! paths, beside this crate (dandori: //domains/observability/nisshi/fixtures:logs, //domains/observability/masu:fixtures).
 
 use serde_json::Value;
 use std::path::PathBuf;

@@ -138,13 +138,13 @@ func TestStarFiles(t *testing.T) {
 
 	// The primitive's stubs never run: loading them gives the builtins.
 	g := mustRepo(t, map[string]string{
-		"dandori/rules/primitive.bzl": `fail("ran")`,
-		"rules/p.bzl":                 "load(\"//dandori/rules:primitive.bzl\", \"glob\", \"target\")\ndef p(name):\n    target(name = name, kind = \"k\", srcs = glob([\"*.go\"]))",
-		"x/BUILD":                     "load(\"//rules:p.bzl\", \"p\")\np(\"t\")",
-		"x/a.go":                      "",
+		"tooling/dandori/rules/primitive.bzl": `fail("ran")`,
+		"rules/p.bzl":                         "load(\"//tooling/dandori/rules:primitive.bzl\", \"glob\", \"target\")\ndef p(name):\n    target(name = name, kind = \"k\", srcs = glob([\"*.go\"]))",
+		"x/BUILD":                             "load(\"//rules:p.bzl\", \"p\")\np(\"t\")",
+		"x/a.go":                              "",
 	})
 	equal(t, g.Targets["//x:t"].Srcs, []string{"x/a.go"})
-	equal(t, g.Targets["//x:t"].Loads, []string{"rules/p.bzl", "dandori/rules/primitive.bzl"})
+	equal(t, g.Targets["//x:t"].Loads, []string{"rules/p.bzl", "tooling/dandori/rules/primitive.bzl"})
 
 	// Loads are transitive.
 	g = mustRepo(t, map[string]string{
@@ -178,18 +178,19 @@ func TestVisibility(t *testing.T) {
 func TestDefaultVisibility(t *testing.T) {
 	// A product under a group (domains/, libraries/, tooling/) is the directory below it, so two
 	// products of one domain do not see each other by default; elsewhere it is the top-level one.
+	// The visibility is a label prefix: the product's directory.
 	for _, c := range []struct{ pkg, product string }{
-		{"domains/network/kekkai/proto", "kekkai"},
-		{"domains/observability/hikyaku/tests/common", "hikyaku"},
-		{"libraries/nuri", "nuri"},
-		{"tooling/dandori/rules", "dandori"},
-		{"tooling/nix", "nix"},
+		{"domains/network/kekkai/proto", "domains/network/kekkai"},
+		{"domains/observability/hikyaku/tests/common", "domains/observability/hikyaku"},
+		{"libraries/nuri", "libraries/nuri"},
+		{"tooling/dandori/rules", "tooling/dandori"},
+		{"tooling/nix", "tooling/nix"},
 		{"kajiba/kajiba-core", "kajiba"},
 		{"q", "q"},
 		{"", ""},
 	} {
-		if got := product(c.pkg); got != c.product {
-			t.Errorf("product(%q) = %q, want %q", c.pkg, got, c.product)
+		if got := Product(c.pkg); got != c.product {
+			t.Errorf("Product(%q) = %q, want %q", c.pkg, got, c.product)
 		}
 	}
 	g := mustRepo(t, map[string]string{
@@ -197,8 +198,8 @@ func TestDefaultVisibility(t *testing.T) {
 		"domains/network/hanko/BUILD":  `target(name = "h", kind = "k")`,
 		"kajiba/BUILD":                 `target(name = "j", kind = "k")`,
 	})
-	equal(t, g.Targets["//domains/network/kekkai:k"].Visibility, []string{"//kekkai/..."})
-	equal(t, g.Targets["//domains/network/hanko:h"].Visibility, []string{"//hanko/..."})
+	equal(t, g.Targets["//domains/network/kekkai:k"].Visibility, []string{"//domains/network/kekkai/..."})
+	equal(t, g.Targets["//domains/network/hanko:h"].Visibility, []string{"//domains/network/hanko/..."})
 	equal(t, g.Targets["//kajiba:j"].Visibility, []string{"//kajiba/..."})
 	_, err := repo(t, map[string]string{
 		"domains/network/kekkai/BUILD": `target(name = "kekkai", kind = "k")`,

@@ -1,4 +1,4 @@
-# kiso's `nixos-<host>` checks without what changes on every commit: the git revision and the
+# The `nixos-<host>` checks without what changes on every commit: the git revision and the
 # zones' serials (`lastModified`, features/annai). A host's check then follows its system only;
 # the nixosConfigurations that get deployed keep both.
 { config, lib, ... }:

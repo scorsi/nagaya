@@ -2,8 +2,8 @@
 # ishizue keep their direct path over vfkit's NAT bridge with static endpoints; torii-cdg, the
 # public gate, is a node too and carries the lighthouse and relay (feature `kekkai-gate`) that
 # every node uses.
-# Keys: secrets/<host>/kekkai.yaml (private), sekkeizu.kekkai.nodes.<host>.publicKey, and the
-# lighthouse's and relay's own keys in sekkeizu.kekkai (kekkai ADR 0005, 0017).
+# Keys: secrets/<host>/kekkai.yaml (private), platform.kekkai.nodes.<host>.publicKey, and the
+# lighthouse's and relay's own keys in platform.kekkai (kekkai ADR 0005, 0017).
 {
   config,
   inputs,
@@ -11,14 +11,14 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     bridgeAddresses
     genkanRelayPort
     genkanServicesPort
     kekkai
     publicAddresses
     ;
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
 
   gate = "torii-cdg";
   hashira = [
@@ -195,9 +195,9 @@ let
 in
 {
   # Read only when used (shared/private.nix).
-  sekkeizu.kekkai =
+  platform.kekkai =
     let
-      v = (import ./private/kekkai.nix).sekkeizu.kekkai;
+      v = (import ./private/kekkai.nix).platform.kekkai;
     in
     {
       inherit (v)

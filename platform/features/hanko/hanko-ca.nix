@@ -4,7 +4,7 @@
 # hanko reloads nothing. The CA key is in ishizue's sops file, the CA certificate (public) here.
 { config, inputs, ... }:
 let
-  inherit (config.sekkeizu) domain kekkai;
+  inherit (config.platform) domain kekkai;
   trustDomain = "uchi.${domain}";
   caHost = "ishizue";
   port = 4900;

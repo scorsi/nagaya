@@ -5,13 +5,13 @@
 #    including its config files. Removing an app = removing its line.
 #  - The lists themselves (`homebrew.casks`, `.brews`, `.masApps`) are per host: set them in the
 #    consuming flake, e.g. `homebrew.casks = [ "utm" ];`.
-{ config, kisoInputs, ... }:
+{ config, inputs, ... }:
 let
-  owner = config.kiso.owner.name;
+  owner = config.platform.owner.name;
 in
 {
   flake.modules.darwin.homebrew = {
-    imports = [ kisoInputs.nix-homebrew.darwinModules.nix-homebrew ];
+    imports = [ inputs.nix-homebrew.darwinModules.nix-homebrew ];
 
     nix-homebrew = {
       enable = true;

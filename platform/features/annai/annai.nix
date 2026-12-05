@@ -12,7 +12,7 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     domain
     bridgeAddresses
     genkanHosts

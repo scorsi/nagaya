@@ -1,4 +1,4 @@
-load("//dandori/rules:nix.bzl", "nix_test")
+load("//tooling/dandori/rules:nix.bzl", "nix_test")
 
 # `masu validate --metrics` accepts every valid exposition fixture.
 nix_test(
@@ -6,7 +6,7 @@ nix_test(
     srcs = ["validate-metrics.nix"],
     expr = "validate-metrics.nix",
     deps = [
-        "//masu/fixtures",
-        "//masu/masu-cli",
+        "//domains/observability/masu/fixtures",
+        "//domains/observability/masu/masu-cli",
     ],
 )

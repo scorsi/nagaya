@@ -1,6 +1,6 @@
 """Shell tests: a command over a tree of declared files, for checks no language rule covers."""
 
-load("//dandori/rules:primitive.bzl", "target")
+load("//tooling/dandori/rules:primitive.bzl", "target")
 
 def sh_test(name, srcs, command, deps = [], tools = [], visibility = None):
     """Runs command with bash -euo pipefail, from the root of a tree laid out as the repository.
@@ -15,6 +15,6 @@ def sh_test(name, srcs, command, deps = [], tools = [], visibility = None):
         deps = deps,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:sh.nix",
+        builder = "//tooling/dandori/rules:sh.nix",
         attrs = {"command": command, "tools": tools},
     )

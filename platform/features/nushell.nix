@@ -15,7 +15,7 @@
       };
       shellAliases = {
         g = "git";
-        drs = "sudo darwin-rebuild switch --flake ~/${config.kiso.configDir}";
+        drs = "sudo darwin-rebuild switch --flake ~/${config.platform.configDir}";
       };
     };
 

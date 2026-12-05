@@ -22,13 +22,13 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     domain
     genkanHosts
     kekkai
     services
     ;
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
   trustDomain = "uchi.${domain}";
   host = "hashira-01";
   address = kekkai.nodes.${host}.ipv4;
@@ -203,7 +203,7 @@ in
         }) repos;
       };
 
-      sekkeizu.persist.directories =
+      platform.persist.directories =
         map
           (directory: {
             inherit directory;
@@ -266,7 +266,7 @@ in
       ]);
 
       # Its source cache, kept to spare a full fetch after a reboot.
-      sekkeizu.persist.directories = [
+      platform.persist.directories = [
         {
           directory = runner.stateDir;
           user = "kajiba-runner";

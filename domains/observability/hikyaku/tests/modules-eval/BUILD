@@ -1,4 +1,4 @@
-load("//dandori/rules:nix.bzl", "nix_test")
+load("//tooling/dandori/rules:nix.bzl", "nix_test")
 
 # Both modules evaluate, the rendered TOML passes `hikyaku check` (ADR 0007).
 nix_test(
@@ -6,7 +6,7 @@ nix_test(
     srcs = ["modules-eval.nix"],
     expr = "modules-eval.nix",
     deps = [
-        "//hikyaku/hikyaku-agent",
-        "//hikyaku/nix/modules",
+        "//domains/observability/hikyaku/hikyaku-agent",
+        "//domains/observability/hikyaku/nix/modules",
     ],
 )

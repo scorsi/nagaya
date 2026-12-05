@@ -1,6 +1,6 @@
 # masu (枡)
 
-> Metric store of the sekkeizu observability stack: receives scrapes from
+> Metric store of the homelab's observability stack: receives scrapes from
 > [hikyaku](../hikyaku), archives them raw and losslessly today, becomes the time-series engine
 > later. Owns the metric naming convention. Rust.
 

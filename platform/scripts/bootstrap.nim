@@ -125,7 +125,7 @@ proc main() =
   else:
     die "no flake in " & dir & ": pass --repo <url> or copy the repo over (e.g. scp -r from the laptop)"
 
-  # sekkeizu's secrets/ and private/ trees are git-crypt encrypted (.gitattributes): unlock before anything
+  # The platform's secrets/ and private/ trees are git-crypt encrypted (the root .gitattributes): unlock before anything
   # evaluates the flake. The filters call git-crypt by name, not by this store path, so a GC can't
   # break them (the home profile has it after the switch); the hook refuses to commit them in clear.
   let gitCrypt = capture(nix("build", "--no-link", "--print-out-paths", "nixpkgs#git-crypt"))
@@ -145,7 +145,7 @@ proc main() =
                          ("filter.git-crypt.required", "true"),
                          ("diff.git-crypt.textconv", "git-crypt diff")]:
       sh ["git", "-C", dir, "config", key, value]
-  sh ["git", "-C", dir, "config", "core.hooksPath", "sekkeizu/scripts/hooks"]
+  sh ["git", "-C", dir, "config", "core.hooksPath", "platform/scripts/hooks"]
 
   # Nix only sees files tracked by git: an unadded file = "doesn't exist".
   for line in capture(["git", "-C", dir, "status", "--porcelain"]).output.splitLines:
@@ -168,7 +168,7 @@ proc main() =
     die "evaluation failed: no host '" & host & "' or a Nix error (see above)"
   let me = $getpwuid(geteuid()).pw_name
   if configured.output != me:
-    die "kiso.owner.name = '" & configured.output & "' but you are '" & me & "': fix sekkeizu/shared/owner.nix"
+    die "platform.owner.name = '" & configured.output & "' but you are '" & me & "': fix platform/shared/owner.nix"
 
   # ─── 4. /etc files nix-darwin refuses to overwrite ───────────────────
   # nix-darwin aborts if it finds these files unmanaged by it: rename them once.

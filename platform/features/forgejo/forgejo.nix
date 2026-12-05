@@ -9,8 +9,8 @@
 # Secrets (secrets/<host>/secrets.yaml): forgejo-admin-password.
 { config, ... }:
 let
-  inherit (config.kiso) owner;
-  inherit (config.sekkeizu) services;
+  inherit (config.platform) owner;
+  inherit (config.platform) services;
   web = services.forgejo;
   ssh = services.forgejo-ssh;
   internalPort = 3000;
@@ -148,7 +148,7 @@ in
         };
       };
 
-      sekkeizu.persist.directories = [
+      platform.persist.directories = [
         {
           directory = cfg.stateDir;
           user = cfg.user;

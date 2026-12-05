@@ -1,11 +1,11 @@
-load("//dandori/rules:rust.bzl", "rust_binary", "rust_test")
+load("//tooling/dandori/rules:rust.bzl", "rust_binary", "rust_test")
 
 rust_binary(
     name = "kekkai-cli",
     srcs = ["Cargo.toml"] + glob(["src/**/*.rs"]),
     deps = [
-        "//kekkai/kekkai-control",
-        "//kekkai/kekkai-core",
+        "//domains/network/kekkai/kekkai-control",
+        "//domains/network/kekkai/kekkai-core",
     ],
 )
 
@@ -17,6 +17,6 @@ rust_test(
     ]),
     deps = [
         ":kekkai-cli",
-        "//kekkai/docs/spec/vectors",
+        "//domains/network/kekkai/docs/spec/vectors",
     ],
 )

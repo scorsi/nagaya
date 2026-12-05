@@ -7,7 +7,7 @@
   ...
 }:
 let
-  inherit (config.sekkeizu) kekkai observability;
+  inherit (config.platform) kekkai observability;
   store = observability.stores.masu;
   address = kekkai.nodes.${store.host}.ipv4;
   port = 9482;

@@ -1,6 +1,6 @@
 # nisshi (日誌)
 
-> Log store of the sekkeizu observability stack: receives logs from [hikyaku](../hikyaku),
+> Log store of the homelab's observability stack: receives logs from [hikyaku](../hikyaku),
 > keeps them losslessly as hash-chained NDJSON segments, owns the common log schema. Rust.
 
 *日誌 (nisshi): the logbook, written day after day and never rewritten.*
@@ -61,7 +61,7 @@ domains or addresses of any deployment.
 
 ## Testing
 
-nisshi's checks are dandori targets (`dandori test //nisshi/...` from the monorepo's root): the
+nisshi's checks are dandori targets (`dandori test //domains/observability/nisshi/...` from the monorepo's root): the
 Rust tests, clippy, rustfmt and nixfmt, buf, the fixtures, the schema and the module
 evaluation; the system tests (`tests/`: delivery, fixtures, seal) boot NixOS VMs
 and need KVM. They drive `nisshi.service` with `nisshi-testpush` (`nisshi-testkit/`, test-only,

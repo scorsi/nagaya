@@ -5,7 +5,7 @@ crates come from Cargo.lock, never from BUILD files. Data a crate reads outside 
 (protos, test vectors) comes from `files` targets in its deps.
 """
 
-load("//dandori/rules:primitive.bzl", "target")
+load("//tooling/dandori/rules:primitive.bzl", "target")
 
 def rust_fmt(name, srcs, deps = [], visibility = None):
     """Makes `<name>-fmt`, rustfmt in check mode, when srcs hold .rs files.
@@ -23,7 +23,7 @@ def rust_fmt(name, srcs, deps = [], visibility = None):
         deps = deps + ["//:lint-config"],
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:sh.nix",
+        builder = "//tooling/dandori/rules:sh.nix",
         attrs = {
             # rustfmt's style edition is treefmt-nix's default, which the products' treefmt used.
             "command": "find . -name '*.rs' -print0 | xargs -0 rustfmt --check --edition 2024",
@@ -44,7 +44,7 @@ def _rust(kind, name, srcs, deps, visibility, tools, crate):
         deps = deps,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:rust.nix",
+        builder = "//tooling/dandori/rules:rust.nix",
         attrs = {"crate": crate, "tools": tools},
     )
     # clippy over the same crate, with --deny warnings (its tests too, as --all-targets); the
@@ -56,7 +56,7 @@ def _rust(kind, name, srcs, deps, visibility, tools, crate):
         deps = deps + ["//:lint-config"],
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:rust.nix",
+        builder = "//tooling/dandori/rules:rust.nix",
         attrs = {"crate": crate, "of": kind, "tools": tools},
     )
 
@@ -89,5 +89,5 @@ def cargo_versions_test(name, deps, visibility = None):
         deps = deps,
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:versions.nix",
+        builder = "//tooling/dandori/rules:versions.nix",
     )

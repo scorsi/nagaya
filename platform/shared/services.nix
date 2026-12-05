@@ -61,7 +61,7 @@ let
     };
 in
 {
-  options.sekkeizu = {
+  options.platform = {
     services = mkOption {
       type = types.attrsOf (types.submodule endpoint);
       default = { };

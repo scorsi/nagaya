@@ -26,7 +26,7 @@ let
   inherit (lib) mkOption types;
 in
 {
-  options.sekkeizu.observability = {
+  options.platform.observability = {
     stores = mkOption {
       description = "The two stores, by name: host they run on, ingestion port, and the name their certificate carries.";
       type = types.attrsOf (

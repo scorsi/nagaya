@@ -5,8 +5,8 @@
 # and finishes with a `darwin-rebuild switch`.
 #
 # Usage (bootstrap.nim must sit next to this file):
-#   ./sekkeizu/scripts/bootstrap.sh                # host jiban, monorepo in ~/repositories/nagaya
-#   ./sekkeizu/scripts/bootstrap.sh --host jiban --dir ~/repositories/nagaya --repo git@github.com:scorsi/nagaya.git \
+#   ./platform/scripts/bootstrap.sh                # host jiban, monorepo in ~/repositories/nagaya
+#   ./platform/scripts/bootstrap.sh --host jiban --dir ~/repositories/nagaya --repo git@github.com:scorsi/nagaya.git \
 #     --git-crypt-key <file>                       # the repo's key (password manager, base64 -d)
 #
 # Steps: Nix (official installer) → the rest in bootstrap.nim: Command Line Tools → repo (nixpkgs

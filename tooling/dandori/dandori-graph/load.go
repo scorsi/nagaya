@@ -30,7 +30,7 @@ type Target struct {
 
 // Primitive declares target() and glob() for the tooling (starpls): loading it gives dandori's
 // builtins, its stub bodies never run. They are predeclared as well.
-const Primitive = "dandori/rules/primitive.bzl"
+const Primitive = "tooling/dandori/rules/primitive.bzl"
 
 // Graph is every target of the repository.
 type Graph struct {
@@ -244,7 +244,7 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 		t.Attrs = v.(map[string]any)
 	}
 	if visibility == starlark.None {
-		t.Visibility = []string{"//" + product(bf.pkg) + "/..."}
+		t.Visibility = []string{"//" + Product(bf.pkg) + "/..."}
 	} else if v, ok := visibility.(*starlark.List); !ok {
 		return nil, fmt.Errorf("%s: visibility: want a list", t.Label)
 	} else if t.Visibility, err = stringList(v); err != nil {
@@ -263,11 +263,12 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 // domain; under any other directory, the product is the top-level one.
 var groups = map[string]int{"domains": 2, "libraries": 1, "tooling": 1}
 
-// product returns the directory whose targets a package's are visible to by default.
-func product(pkg string) string {
+// Product returns the directory of the package's product, as a label prefix
+// (//domains/network/kekkai): the targets of a package are visible to those under it by default.
+func Product(pkg string) string {
 	parts := strings.Split(pkg, "/")
 	if n, ok := groups[parts[0]]; ok && len(parts) > n && parts[n] != "" {
-		return parts[n]
+		return strings.Join(parts[:n+1], "/")
 	}
 	return parts[0]
 }

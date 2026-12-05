@@ -1,5 +1,5 @@
-load("//dandori/rules:files.bzl", "files")
-load("//dandori/rules:rust.bzl", "rust_library", "rust_test")
+load("//tooling/dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:rust.bzl", "rust_library", "rust_test")
 
 rust_library(
     name = "oroshi-nix",

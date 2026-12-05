@@ -1,10 +1,10 @@
-# Reminders for sekkeizu.expiringSecrets, on jiban because it is the machine with a screen: a daily
+# Reminders for platform.expiringSecrets, on jiban because it is the machine with a screen: a daily
 # LaunchAgent posts a notification from `days` days before the date (and every day once expired),
 # and every switch prints the same warning. Nix itself can't do it at evaluation: no clock in a
 # pure flake.
 { config, lib, ... }:
 let
-  secrets = config.sekkeizu.expiringSecrets;
+  secrets = config.platform.expiringSecrets;
   days = 30;
 in
 {

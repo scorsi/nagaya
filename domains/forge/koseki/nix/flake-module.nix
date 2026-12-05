@@ -6,7 +6,7 @@
       # External key provider of OpenTofu's state encryption (encryption.tf): hands the state
       # passphrase from sops straight to tofu, so it never sits in the environment or on disk.
       # Protocol: a header line, then the keys as JSON; "null" on stdin means nothing to decrypt.
-      # Same as sekkeizu's (modules/flake/infra.nix), reading this repo's secrets file.
+      # Same as the platform's (platform/flake/infra.nix), reading this repo's secrets file.
       tofuStateKey = pkgs.writeShellApplication {
         name = "tofu-state-key";
         runtimeInputs = with pkgs; [

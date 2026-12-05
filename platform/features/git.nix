@@ -1,12 +1,12 @@
-# git: identity from kiso.owner, SSH-signed commits, delta diffs.
+# git: identity from platform.owner, SSH-signed commits, delta diffs.
 #
 # Signing: git signs with the FIDO2 key of the device actually plugged in (one per model in
-# kiso.owner.sshKeys), detected via fido2-token (aaguid) rather than SSH agent order.
+# platform.owner.sshKeys), detected via fido2-token (aaguid) rather than SSH agent order.
 # On a remote machine, the agent of the machine you come from arrives via `ssh -A`.
 # The public keys must be added to the forge (GitHub…) as "Signing keys".
 { config, ... }:
 let
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
 in
 {
   flake.modules.homeManager.git =

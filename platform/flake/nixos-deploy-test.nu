@@ -59,8 +59,8 @@ def main [] {
   assert equal (open --raw reconnect/sshopts | str trim) "-o ControlPath=/tmp/cm-test"
   assert equal (open --raw reconnect/rebuild | str trim) "build --flake .#host --build-host root@host --target-host root@host --show-trace"
   let calls = open --raw reconnect/calls | lines
-  assert ($calls.0 =~ '^/bin/sh -s -- sekkeizu-switch-\d{8}-\d{6} /nix/store/abc-nixos-system$')
-  assert ($calls.1 =~ '^/bin/sh -s -- sekkeizu-switch-\d{8}-\d{6}$')
+  assert ($calls.0 =~ '^/bin/sh -s -- platform-switch-\d{8}-\d{6} /nix/store/abc-nixos-system$')
+  assert ($calls.1 =~ '^/bin/sh -s -- platform-switch-\d{8}-\d{6}$')
   assert equal $calls.1 $calls.2
   assert equal (open --raw reconnect/stdin-1) $deploy_launch
   assert equal (open --raw reconnect/stdin-2) $deploy_wait
@@ -70,7 +70,7 @@ def main [] {
   let r = do $deploy [root@host '.#host' --rollback]
   assert equal $r.exit_code 0 $r.stderr
   assert (not ("rollback/rebuild" | path exists))
-  assert ((open --raw rollback/calls | lines).0 =~ '^/bin/sh -s -- sekkeizu-switch-\d{8}-\d{6} ?$')
+  assert ((open --raw rollback/calls | lines).0 =~ '^/bin/sh -s -- platform-switch-\d{8}-\d{6} ?$')
 
   # Launch failure: no wait.
   $env.FAKE = scenario launch-failed [255]

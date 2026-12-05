@@ -1,8 +1,8 @@
 # SSH client settings for this repo's machines; the client itself (nixpkgs' OpenSSH with FIDO2
-# support, the agent) is kiso's `ssh` feature.
+# support, the agent) is the `ssh` feature.
 { config, ... }:
 let
-  kekkaiName = host: "${host}.kekkai.uchi.${config.sekkeizu.domain}";
+  kekkaiName = host: "${host}.kekkai.uchi.${config.platform.domain}";
 in
 {
   flake.modules.homeManager.ssh-hosts = {

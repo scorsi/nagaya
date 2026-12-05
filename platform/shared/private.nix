@@ -10,21 +10,21 @@ let
       m = import file;
     in
     if builtins.isFunction m then m args else m;
-  endpoints = (value ./private/endpoints.nix).sekkeizu;
+  endpoints = (value ./private/endpoints.nix).platform;
   keys = value ./private/keys.nix;
-  public = (value ./private/public.nix).sekkeizu;
-  observability = (value ./private/observability.nix).sekkeizu;
+  public = (value ./private/public.nix).platform;
+  observability = (value ./private/observability.nix).platform;
 in
 {
-  kiso.owner.sshKeys = keys.kiso.owner.sshKeys;
-  sekkeizu = {
+  platform.owner.sshKeys = keys.platform.owner.sshKeys;
+  platform = {
     inherit (endpoints)
       bridgeAddresses
       domain
       lanAddresses
       services
       ;
-    inherit (keys.sekkeizu) azukariOffsiteKey backupPullKey;
+    inherit (keys.platform) azukariOffsiteKey backupPullKey;
     inherit (public) acmeAccounts publicAddresses publicZones;
     observability = { inherit (observability.observability) agents stores tokenHashes; };
   };

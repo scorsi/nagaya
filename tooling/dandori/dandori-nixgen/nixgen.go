@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"maps"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -107,10 +108,15 @@ func Generate(g *graph.Graph, cargo map[string]string) []byte {
 }
 
 // drvName names a derivation as the root flake names a product's outputs: prefixed by the
-// product, unless the target's name already starts with it.
+// product's name (the last directory of the product's, ADR 0002), unless the target's name
+// already starts with it.
 func drvName(pkg, name string) string {
-	product, _, _ := strings.Cut(pkg, "/")
-	if product == "" || name == product || strings.HasPrefix(name, product+"-") {
+	dir := graph.Product(pkg)
+	if dir == "" {
+		return name
+	}
+	product := path.Base(dir)
+	if name == product || strings.HasPrefix(name, product+"-") {
 		return name
 	}
 	return product + "-" + name

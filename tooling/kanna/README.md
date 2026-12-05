@@ -1,8 +1,8 @@
 # kanna (鉋)
 
 The plane: my Neovim and its Lua config ([lazy.nvim](https://github.com/folke/lazy.nvim)), as a
-Nix flake. Consumed by [sekkeizu](../sekkeizu) as a `path:../kanna` input, and usable
-on its own:
+Nix flake. Its module is exposed by the monorepo's root flake (`homeModules.kanna`), for the
+platform's `kanna` feature. Usable on its own:
 
 ```bash
 nix run github:scorsi/kanna            # Neovim on this config, nothing to install
@@ -49,7 +49,7 @@ The update checker is off in both: plugins only move when the lock does.
 ## Changing things
 
 - **Lua** (on a machine with `devPath`, e.g. jiban): edit the clone, restart Neovim. No rebuild.
-- **Nix** (`flake.nix`, `nix/`): sekkeizu reads this directory as is; from the monorepo's root:
+- **Nix** (`nix/`): the platform reads this directory as is; from the monorepo's root:
   ```bash
   nix run .#switch
   ```

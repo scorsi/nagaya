@@ -3,7 +3,7 @@
 { config, inputs, ... }:
 let
   inherit (config.flake.modules) darwin homeManager;
-  inherit (config.kiso) owner stateVersions;
+  inherit (config.platform) owner stateVersions;
   hostName = "jiban";
 in
 {
@@ -75,13 +75,13 @@ in
         system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
         system.stateVersion = stateVersions.darwin;
 
-        # GUI apps of this Mac (Homebrew casks; the mechanism is kiso's `homebrew` feature).
+        # GUI apps of this Mac (Homebrew casks; the mechanism is the `homebrew` feature's).
         homebrew.casks = [ "calibre" ];
 
         sops.defaultSopsFile = ./secrets/secrets.yaml;
         sops.secrets.kcpassword.sopsFile = ./secrets/kcpassword;
 
-        sekkeizu.vms.ishizue = {
+        platform.vms.ishizue = {
           # Modest while jiban is still the dev machine; ~8 vCPU / 11-12 GB once it's a pure server.
           # Takes effect at the VM's next start.
           vcpu = 4;

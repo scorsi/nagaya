@@ -5,7 +5,7 @@
 # journald reader.
 { config, inputs, ... }:
 let
-  inherit (config.sekkeizu) domain publicAddresses;
+  inherit (config.platform) domain publicAddresses;
   soto = publicAddresses.torii-cdg;
 in
 {
@@ -55,7 +55,7 @@ in
 
       # CAA pins this account's URI: restoring its key preserves that identity. azukari backs the key
       # up (backup/azukari.nix, export `hanko-account`).
-      sekkeizu.persist.directories = [
+      platform.persist.directories = [
         {
           directory = "/var/lib/hanko";
           user = "hanko";

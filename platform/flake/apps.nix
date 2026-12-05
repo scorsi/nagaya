@@ -1,17 +1,17 @@
 # Flake apps, via `nix run .#<name>` in the consuming flake:
 #   switch [flags] → rebuild this Mac (its host name) + diff generations (sudo asked by darwin-rebuild)
-#   check [flags]  → nix flake check, on every system; with `kiso.checkOwnChecksOnly`, builds only
+#   check [flags]  → nix flake check, on every system; with `platform.checkOwnChecksOnly`, builds only
 #                    this flake's checks (the hosts of the current system included), memory-capped
 # Extra flags (e.g. `--override-input <input> path:…`) are passed to the Nix commands.
 #   fmt    → nix fmt
 {
   config,
   lib,
-  kisoInputs,
+  inputs,
   ...
 }:
 let
-  inherit (config.kiso) checkOwnChecksOnly;
+  inherit (config.platform) checkOwnChecksOnly;
 in
 {
   perSystem =
@@ -41,7 +41,7 @@ in
                 echo "Journal : $log"
 
                 sudo ${
-                  kisoInputs.nix-darwin.packages.${system}.darwin-rebuild
+                  inputs.nix-darwin.packages.${system}.darwin-rebuild
                 }/bin/darwin-rebuild switch --flake "$repo#$host" "$@" 2>&1 | tee "$log"
 
                 after=$(readlink -f /run/current-system)

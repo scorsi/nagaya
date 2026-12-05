@@ -4,7 +4,7 @@
 # removed: the directory waits for kajiba's CI to publish into it.
 { config, lib, ... }:
 let
-  inherit (config.sekkeizu) genkanRelayPort kekkai services;
+  inherit (config.platform) genkanRelayPort kekkai services;
   rirekisho = services.rirekisho;
   dir = "/var/lib/rirekisho";
 in
@@ -24,7 +24,7 @@ in
     };
 
   flake.modules.nixos.rirekisho = {
-    sekkeizu.persist.directories = [
+    platform.persist.directories = [
       {
         directory = dir;
         mode = "0755";

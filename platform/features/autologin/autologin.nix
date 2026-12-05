@@ -7,7 +7,7 @@
 # is locked; launchd daemons (sshd, kekkai) and SSH logins are unaffected.
 { config, lib, ... }:
 let
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
 in
 {
   flake.modules.darwin.autologin =

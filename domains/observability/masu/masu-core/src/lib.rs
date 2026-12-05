@@ -15,7 +15,7 @@ pub mod store;
 pub mod time;
 
 /// The ingestion and query documents (ADRs 0003/0013), generated from `proto/masu/v1/` by
-/// dandori's `//masu/proto:ingest-rust` and `:query-rust` (one library each, the same package)
+/// dandori's `//domains/observability/masu/proto:ingest-rust` and `:query-rust` (one library each, the same package)
 /// and linked into `proto/dandori-out/` by `dandori gen`.
 pub mod pb {
     include!("../../proto/dandori-out/ingest-rust/masu/v1/masu.v1.rs");

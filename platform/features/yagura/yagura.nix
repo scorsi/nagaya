@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     kekkai
     observability
     services
@@ -59,7 +59,7 @@ in
         }) (lib.attrValues observability.stores)
       );
 
-      sekkeizu.persist.directories = [
+      platform.persist.directories = [
         {
           directory = cfg.dataDir;
           user = "yagura";

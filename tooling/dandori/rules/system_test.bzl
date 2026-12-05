@@ -7,9 +7,9 @@ module>; }`; its pkgs has the deps' Rust binaries under their crate names, as th
 modules expect them (`mkPackageOption pkgs "kekkai-node"`).
 """
 
-load("//dandori/rules:lua.bzl", "lua_lint")
-load("//dandori/rules:nix.bzl", "nix_fmt")
-load("//dandori/rules:primitive.bzl", "target")
+load("//tooling/dandori/rules:lua.bzl", "lua_lint")
+load("//tooling/dandori/rules:nix.bzl", "nix_fmt")
+load("//tooling/dandori/rules:primitive.bzl", "target")
 
 def system_test(name, srcs, script, machines, backend, data = None, deps = [], visibility = None):
     """backend: "nspawn" (containers, the build needs uid-range) or "vm" (QEMU, kvm), always
@@ -36,9 +36,9 @@ def system_test(name, srcs, script, machines, backend, data = None, deps = [], v
         name = name,
         kind = "system_test",
         srcs = srcs,
-        deps = deps + ["//dandori/dandori-driver", ":" + name + "-lint"],
+        deps = deps + ["//tooling/dandori/dandori-driver", ":" + name + "-lint"],
         visibility = visibility,
         inputs = ["nixpkgs"],
-        builder = "//dandori/rules:system_test.nix",
+        builder = "//tooling/dandori/rules:system_test.nix",
         attrs = {"backend": backend, "data": data, "machines": machines, "script": script},
     )

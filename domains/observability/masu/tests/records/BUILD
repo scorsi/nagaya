@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 system_test(
     name = "records",
@@ -12,12 +12,12 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//masu/fixtures",
-        "//masu/masu-cli",
-        "//masu/masu-query",
-        "//masu/masu-store",
-        "//masu/masu-testkit",
-        "//masu/nix/modules",
-        "//masu/tests/common",
+        "//domains/observability/masu/fixtures",
+        "//domains/observability/masu/masu-cli",
+        "//domains/observability/masu/masu-query",
+        "//domains/observability/masu/masu-store",
+        "//domains/observability/masu/masu-testkit",
+        "//domains/observability/masu/nix/modules",
+        "//domains/observability/masu/tests/common",
     ],
 )

@@ -35,7 +35,7 @@ in
       packages.dandori = pkgs.callPackage ./package.nix { inherit src; };
 
       # The package's check phase runs `go vet` and `go test`. `graph` loads dandori's own BUILD
-      # files, as //dandori in a repository of its own, and checks they are formatted.
+      # files, as //tooling/dandori in a repository of its own, and checks they are formatted.
       checks = {
         dandori = self.packages.${pkgs.stdenv.hostPlatform.system}.dandori;
         dandori-graph =
@@ -47,12 +47,12 @@ in
               ];
             }
             ''
-              mkdir -p repo/dandori && cd repo
-              cp -r ${graphSrc}/. dandori/ && chmod -R u+w dandori
+              mkdir -p repo/tooling/dandori && cd repo
+              cp -r ${graphSrc}/. tooling/dandori/ && chmod -R u+w tooling/dandori
               git init -q && git add -A
               dandori fmt --check
-              [ "$(dandori query deps //dandori/dandori-cli:dandori | tr '\n' ' ')" = "//dandori/dandori-graph:dandori-graph //dandori/dandori-nixgen:dandori-nixgen //dandori/dandori-rust:dandori-rust //dandori:mod " ]
-              [ "$(dandori query owner dandori/dandori-graph/load.go | tr '\n' ' ')" = "//dandori/dandori-graph:dandori-graph //dandori/dandori-graph:dandori-graph-fmt " ]
+              [ "$(dandori query deps //tooling/dandori/dandori-cli:dandori | tr '\n' ' ')" = "//tooling/dandori/dandori-graph:dandori-graph //tooling/dandori/dandori-nixgen:dandori-nixgen //tooling/dandori/dandori-rust:dandori-rust //tooling/dandori:mod " ]
+              [ "$(dandori query owner tooling/dandori/dandori-graph/load.go | tr '\n' ' ')" = "//tooling/dandori/dandori-graph:dandori-graph //tooling/dandori/dandori-graph:dandori-graph-fmt " ]
               touch $out
             '';
       };

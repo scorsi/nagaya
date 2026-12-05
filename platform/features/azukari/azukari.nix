@@ -28,17 +28,17 @@
   ...
 }:
 let
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     domain
     genkanHosts
     genkanServicesPort
     kekkai
     services
     ;
-  inherit (config.kiso) owner;
+  inherit (config.platform) owner;
   trustDomain = "uchi.${domain}";
   storeHost = "hashira-01";
-  box = config.sekkeizu.services.backup-offsite;
+  box = config.platform.services.backup-offsite;
   # A subaccount's login is the first label of its host name (u<id>-sub<n>.your-storagebox.de).
   boxLogin = builtins.head (builtins.split "\\." box.host);
   # After kekkai (4800-4802) and hanko-ca (4900); kekkai.nix opens it to the genkan hosts.

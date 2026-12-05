@@ -34,7 +34,7 @@ Guidance for Claude Code when working in this repo. See [README.md](README.md) f
    build time from `RIREKISHO_EMAIL` and `RIREKISHO_PHONE` (`src/lib/contact.ts`); without a
    variable its line is simply left out. Never commit them, never put them in a Nix derivation (the
    store is world-readable): `nix/package.nix` deliberately doesn't read them; the former CI read them from
-   a sops file on the host (sekkeizu, `features/rirekisho/`; locally:
+   a sops file on the host (the platform, `platform/features/rirekisho/`; locally:
    `sops exec-env`). The history was rewritten to remove both; keep it that way.
 2. **Where the site lives is decided at build time**: `RIREKISHO_BASE` (base path, default `/`)
    and `RIREKISHO_SITE` (public URL, `astro.config.mjs`). The PDF's "online version" QR code is
@@ -122,7 +122,7 @@ vermilion (朱) accent. Refine it; don't reinvent it.
 - `nix/package.nix` builds `dist/` without the PDFs (printing needs a browser: `pnpm pdf` runs
   outside the sandbox).
 - Deployment: the Forgejo workflow that copied `dist/` into `/var/lib/rirekisho` is gone; nothing
-  publishes there until kajiba's CI does (sekkeizu, `features/rirekisho/rirekisho.nix`). A public front (own domain, VPS) comes
+  publishes there until kajiba's CI does (the platform, `platform/features/rirekisho/rirekisho.nix`). A public front (own domain, VPS) comes
   later; `RIREKISHO_SITE`, hence the QR code, waits for it.
 - After any change to `pnpm-lock.yaml`, refresh `pnpmDeps.hash`: set it to `""`, `nix build .#rirekisho` (from the monorepo's root), copy
   the hash from the error.

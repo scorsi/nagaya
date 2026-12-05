@@ -1,12 +1,12 @@
 # Flake-level options, shared by every feature and every host.
-# Each file under modules/ reads `config.kiso.*` in its closure, then injects
+# Each file under modules/ reads `config.platform.*` in its closure, then injects
 # it into its darwin / nixos / homeManager pieces.
 { lib, ... }:
 let
   inherit (lib) mkOption types;
 in
 {
-  options.kiso = {
+  options.platform = {
     owner = mkOption {
       description = "Primary user, identical on every machine.";
       type = types.submodule {

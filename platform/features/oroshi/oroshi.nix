@@ -19,7 +19,7 @@
 }:
 let
   inherit (lib) mkOption types;
-  inherit (config.sekkeizu)
+  inherit (config.platform)
     genkanHosts
     kekkai
     oroshi
@@ -49,10 +49,10 @@ let
 in
 {
   # Read only when used (shared/private.nix).
-  config.sekkeizu.oroshi = {
-    inherit ((import ./private/oroshi.nix).sekkeizu.oroshi) publicKeys tokenHashes;
+  config.platform.oroshi = {
+    inherit ((import ./private/oroshi.nix).platform.oroshi) publicKeys tokenHashes;
   };
-  options.sekkeizu.oroshi = {
+  options.platform.oroshi = {
     publicKeys = mkOption {
       type = types.attrsOf types.str;
       description = "Nix signing public keys of oroshi's uploaders, by host.";

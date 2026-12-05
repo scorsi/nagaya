@@ -1,4 +1,4 @@
-load("//dandori/rules:nix.bzl", "nix_test")
+load("//tooling/dandori/rules:nix.bzl", "nix_test")
 
 # The module evaluates in a NixOS system.
 nix_test(
@@ -6,8 +6,8 @@ nix_test(
     srcs = ["modules-eval.nix"],
     expr = "modules-eval.nix",
     deps = [
-        "//nisshi/nisshi-cli",
-        "//nisshi/nisshi-store",
-        "//nisshi/nix/modules",
+        "//domains/observability/nisshi/nisshi-cli",
+        "//domains/observability/nisshi/nisshi-store",
+        "//domains/observability/nisshi/nix/modules",
     ],
 )

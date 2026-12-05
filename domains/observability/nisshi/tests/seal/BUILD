@@ -1,4 +1,4 @@
-load("//dandori/rules:system_test.bzl", "system_test")
+load("//tooling/dandori/rules:system_test.bzl", "system_test")
 
 system_test(
     name = "seal",
@@ -10,12 +10,12 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//nisshi/fixtures:delivery",
-        "//nisshi/fixtures:logs",
-        "//nisshi/nisshi-cli",
-        "//nisshi/nisshi-store",
-        "//nisshi/nisshi-testkit",
-        "//nisshi/nix/modules",
-        "//nisshi/tests/common",
+        "//domains/observability/nisshi/fixtures:delivery",
+        "//domains/observability/nisshi/fixtures:logs",
+        "//domains/observability/nisshi/nisshi-cli",
+        "//domains/observability/nisshi/nisshi-store",
+        "//domains/observability/nisshi/nisshi-testkit",
+        "//domains/observability/nisshi/nix/modules",
+        "//domains/observability/nisshi/tests/common",
     ],
 )

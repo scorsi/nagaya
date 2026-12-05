@@ -1,4 +1,4 @@
-load("//dandori/rules:files.bzl", "files")
+load("//tooling/dandori/rules:files.bzl", "files")
 
 # The published rules (ADR 0009), read by masu-core's tests; delivery/ mirrors nisshi's.
 files(
