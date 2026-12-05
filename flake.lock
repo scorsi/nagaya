@@ -121,22 +121,6 @@
         "type": "github"
       }
     },
-    "dandori": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./dandori",
-        "type": "path"
-      },
-      "original": {
-        "path": "./dandori",
-        "type": "path"
-      },
-      "parent": []
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -498,7 +482,6 @@
       "inputs": {
         "catppuccin": "catppuccin",
         "crane": "crane",
-        "dandori": "dandori",
         "disko": "disko",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",

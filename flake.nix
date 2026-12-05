@@ -67,10 +67,6 @@
         crane.follows = "crane";
       };
     };
-    dandori = {
-      url = "path:./dandori";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     rirekisho = {
       url = "path:./rirekisho";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -133,6 +129,7 @@
         imports = [
           ./annai/nix/flake-module.nix
           ./azukari/nix/flake-module.nix
+          ./dandori/nix/flake-module.nix
           ./genkan/nix/flake-module.nix
           ./hanko/nix/flake-module.nix
           ./kanna/nix/flake-module.nix
