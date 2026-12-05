@@ -53,8 +53,7 @@ Every product follows one layout:
 
 ## Amendment — 2026-12-05: domains, platform and machines
 
-Proposed. The points listed under "To decide" are settled before anything moves; the mapping
-table is then read as final.
+Accepted — 2026-12-05.
 
 ### Context
 
@@ -98,8 +97,13 @@ docs/  flake.nix  BUILD  WORKSPACE  Cargo.toml  Cargo.lock  .gitattributes  .sop
   declare), `platform/infra/` the OpenTofu stacks, `platform/scripts/` the bootstrap and the git
   hooks. `platform/` is configuration, not tests: sekkeizu's checks stay where they are defined
   today, under `platform/flake/`, and keep their names in the root flake.
-- **Options keep their namespace**: the features still read `config.kiso.*`. Renaming it reaches
-  every host file and jiban, which cannot be evaluated on the machine doing this.
+- **The two configurations merge, and their names go**. kiso's options (`owner`, `configDir`,
+  `reposDir`, `stateVersions`…) and sekkeizu's (`persist`, `vms`, `observability`, `oroshi`…) were
+  two namespaces, `kiso.*` and `sekkeizu.*`; they become one, `platform.*`, declared by the
+  features that use them and read by the hosts. `kisoInputs`, kiso's closure over the consuming
+  flake's inputs, becomes `inputs`: there is one flake. Neither name is left in a file of the tree.
+  Two kinds of text keep theirs: a product's dated ADRs and commit messages, which record what
+  was, and the names of the GitHub repositories that were (`github.com/scorsi/sekkeizu`).
 - **BUILD labels follow the path**: `//domains/network/kekkai/proto`, `//tooling/dandori/rules:go.nix`.
   dandori's default visibility, "the product", becomes the directory under `domains/<domain>/`,
   and the top-level directory under `libraries/` and `tooling/`. dandori accepts both layouts, so
@@ -129,7 +133,7 @@ gives a directory: its content keeps its relative paths.
 | `kiso/modules/meta/options.nix` | `platform/shared/options.nix` |
 | `kiso/.gitignore` | `platform/.gitignore`, merged with sekkeizu's |
 | `kiso/README.md`, `kiso/CLAUDE.md` | merged into `platform/README.md`, `platform/CLAUDE.md` |
-| `kiso/flake-module.nix` | deleted: its two imports go to the root `flake.nix` |
+| `kiso/flake-module.nix` | `platform/flake-module.nix`, deleted next (its two imports go to the root `flake.nix`) |
 | `sekkeizu/features/*` | `platform/features/*` (unchanged below) |
 | `sekkeizu/flake/*` | `platform/flake/*`, but `apps.nix` becomes `apps-hosts.nix` |
 | `sekkeizu/shared/*` | `platform/shared/*` (`private/` and `secrets/` included) |
@@ -167,8 +171,11 @@ Only paths move in the history. The files below change content, in one commit af
   `shared/`.
 - `core.hooksPath` in each clone (`platform/scripts/hooks`), and the paths the hook, the bootstrap
   and the deployment scripts print or read.
-- `kisoInputs` becomes `inputs` in the nine files of kiso (there is one flake now); `../kiso`,
-  `../sekkeizu` and `../kanna` where they are named in files and comments.
+- `kiso.*` and `sekkeizu.*` become `platform.*` wherever they are read or declared, the encrypted
+  `private/` files included (they are edited in an unlocked clone, and committed encrypted again);
+  `kisoInputs` becomes `inputs`; the identifiers named after sekkeizu at runtime follow
+  (`sekkeizu-switch-<date>`, `/run/sekkeizu-deploy`, the provision units of forgejo's test).
+- `../kiso`, `../sekkeizu` and `../kanna` where they are named in files and comments.
 - The `CLAUDE.md` and `README.md` files: the root's, `platform/`'s (sekkeizu's, with kiso's merged
   in) and each product's, where they name a path.
 
@@ -179,11 +186,12 @@ directory keeps working (`..` is its domain or group), and is left as is.
 ### History
 
 The paths are renamed over the whole history in one `git filter-repo` pass, on a fresh clone with a
-`git bundle` saved first. The rules above are one-to-one renames but four: in the history kiso's
+`git bundle` saved first. The rules above are one-to-one renames but three: in the history kiso's
 `README.md`, `CLAUDE.md` and `.gitignore` are renamed apart (`platform/README-kiso.md`…) and
-`kiso/flake-module.nix` is left out; the commit that follows merges the three and changes the files
-listed above. What proves the rewrite: the set of blobs is the same before and after (git-crypt
-files stay ciphertext), every commit is still there, merges included.
+`kiso/flake-module.nix` lands as `platform/flake-module.nix`; the commit that follows merges the
+three, deletes the module and changes the files listed above. What proves the rewrite: the set of
+blobs is the same before and after (git-crypt files stay ciphertext), every commit is still there,
+merges included.
 
 ### Consequences
 
@@ -196,12 +204,5 @@ files stay ciphertext), every commit is still there, merges included.
 - jiban and ishizue are not evaluated by the machine that makes the change (ADR 0003): their
   files move with the others and are verified at their next switch.
 - Every clone sets `core.hooksPath` again once; the root's `.git-crypt` status is unchanged.
-
-### To decide
-
-1. `tooling/nix/cargo-workspace.nix` (the rule above) or `tooling/cargo-workspace.nix`.
-2. kiso's `flake/apps.nix` keeps its name, sekkeizu's becomes `apps-hosts.nix` (the rule above).
-3. kiso's `meta/options.nix` goes to `platform/shared/options.nix`, next to the values that set
-   the options (the rule above), or to `platform/flake/`.
-4. The `kiso.*` namespace of the options stays.
-5. dandori's change (the default visibility, both layouts) is committed before the rewrite.
+- The rewrite keeps the commit messages: scopes such as `feat(sekkeizu)` name what the directory
+  was at the time.
