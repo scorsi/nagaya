@@ -175,6 +175,38 @@ func TestVisibility(t *testing.T) {
 	wantErr(t, err, "//p/a:a: //p/lib:lib is not visible from //p/a")
 }
 
+func TestDefaultVisibility(t *testing.T) {
+	// A product under a group (domains/, libraries/, tooling/) is the directory below it, so two
+	// products of one domain do not see each other by default; elsewhere it is the top-level one.
+	for _, c := range []struct{ pkg, product string }{
+		{"domains/network/kekkai/proto", "kekkai"},
+		{"domains/observability/hikyaku/tests/common", "hikyaku"},
+		{"libraries/nuri", "nuri"},
+		{"tooling/dandori/rules", "dandori"},
+		{"tooling/nix", "nix"},
+		{"kajiba/kajiba-core", "kajiba"},
+		{"q", "q"},
+		{"", ""},
+	} {
+		if got := product(c.pkg); got != c.product {
+			t.Errorf("product(%q) = %q, want %q", c.pkg, got, c.product)
+		}
+	}
+	g := mustRepo(t, map[string]string{
+		"domains/network/kekkai/BUILD": `target(name = "k", kind = "k")`,
+		"domains/network/hanko/BUILD":  `target(name = "h", kind = "k")`,
+		"kajiba/BUILD":                 `target(name = "j", kind = "k")`,
+	})
+	equal(t, g.Targets["//domains/network/kekkai:k"].Visibility, []string{"//kekkai/..."})
+	equal(t, g.Targets["//domains/network/hanko:h"].Visibility, []string{"//hanko/..."})
+	equal(t, g.Targets["//kajiba:j"].Visibility, []string{"//kajiba/..."})
+	_, err := repo(t, map[string]string{
+		"domains/network/kekkai/BUILD": `target(name = "kekkai", kind = "k")`,
+		"domains/network/hanko/BUILD":  `target(name = "h", kind = "k", deps = ["//domains/network/kekkai"])`,
+	})
+	wantErr(t, err, "is not visible")
+}
+
 func TestGlob(t *testing.T) {
 	g := mustRepo(t, map[string]string{
 		"x/BUILD":           `target(name = "all", kind = "k", srcs = glob(["**/*.go"], exclude = ["**/gen_*"]))`,

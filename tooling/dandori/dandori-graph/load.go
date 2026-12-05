@@ -244,8 +244,7 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 		t.Attrs = v.(map[string]any)
 	}
 	if visibility == starlark.None {
-		// The default is the product: the target's top-level directory.
-		t.Visibility = []string{"//" + strings.Split(bf.pkg, "/")[0] + "/..."}
+		t.Visibility = []string{"//" + product(bf.pkg) + "/..."}
 	} else if v, ok := visibility.(*starlark.List); !ok {
 		return nil, fmt.Errorf("%s: visibility: want a list", t.Label)
 	} else if t.Visibility, err = stringList(v); err != nil {
@@ -258,6 +257,19 @@ func (l *loader) target(th *starlark.Thread, b *starlark.Builtin, args starlark.
 	}
 	l.g.Targets[t.Label] = t
 	return starlark.None, nil
+}
+
+// groups hold products one level down (nagaya ADR 0002), domains/ one level further down, by
+// domain; under any other directory, the product is the top-level one.
+var groups = map[string]int{"domains": 2, "libraries": 1, "tooling": 1}
+
+// product returns the directory whose targets a package's are visible to by default.
+func product(pkg string) string {
+	parts := strings.Split(pkg, "/")
+	if n, ok := groups[parts[0]]; ok && len(parts) > n && parts[n] != "" {
+		return parts[n]
+	}
+	return parts[0]
 }
 
 func (l *loader) glob(th *starlark.Thread, b *starlark.Builtin, args starlark.Tuple, kwargs []starlark.Tuple) (starlark.Value, error) {

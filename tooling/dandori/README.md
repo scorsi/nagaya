@@ -20,7 +20,9 @@ dandori gen [//<dir>/... | <label>]...             # build generated code and li
 
 A target is `//<dir>:<name>`, `:<name>` in the same file, `//<dir>` when the name is the
 directory's. Rules live in [rules/](rules) and end in the primitive, declared for editors
-in [rules/primitive.bzl](rules/primitive.bzl) (ADR 0010; the root `WORKSPACE` is only for starpls):
+in [rules/primitive.bzl](rules/primitive.bzl) (ADR 0010; the root `WORKSPACE` is only for starpls).
+A product is the directory under `domains/<domain>/`, `libraries/` and `tooling/`, the top-level
+directory anywhere else: it is what a target is visible to by default.
 
 ```python
 target(
