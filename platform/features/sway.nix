@@ -289,7 +289,7 @@
             }
             // lib.optionalAttrs (xkb.variant != "") { xkb_variant = xkb.variant; };
             "type:touchpad" = {
-              tap = "enabled";
+              tap = "disabled";
               natural_scroll = "enabled";
               dwt = "enabled";
               middle_emulation = "enabled";
