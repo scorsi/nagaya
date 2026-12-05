@@ -566,6 +566,7 @@
             modules = [
               "cpu"
               "memory"
+              "disk"
               "custom/gpu"
             ];
           };
@@ -609,6 +610,13 @@
           memory = {
             interval = 5;
             format = "${glyph "efc5"}${gap}{percentage}%";
+            tooltip-format = "{used:0.1f} / {total:0.1f} GiB";
+            on-click = "foot -e btop";
+          };
+          disk = {
+            interval = 30;
+            format = "${glyph "f0a0"}${gap}{percentage_used}%";
+            unit = "GiB";
             tooltip-format = "{used:0.1f} / {total:0.1f} GiB";
             on-click = "foot -e btop";
           };
@@ -817,7 +825,7 @@
           }
 
           /* The mini top: a little more air. */
-          #cpu, #memory, #custom-gpu { padding: 0 12px; }
+          #cpu, #memory, #disk, #custom-gpu { padding: 0 12px; }
 
           #idle_inhibitor.activated { color: @yellow; }
           #network.disconnected,
