@@ -53,7 +53,7 @@ in
       kekkaiNode = config.services.kekkai-node.enable or false;
     in
     {
-      imports = [ inputs.annai.nixosModules.default ];
+      imports = [ inputs.self.nixosModules.annai ];
 
       services.annai = {
         enable = true;
@@ -133,7 +133,7 @@ in
     };
 
   flake.modules.nixos.annai-resolver = {
-    imports = [ inputs.annai.nixosModules.resolver ];
+    imports = [ inputs.self.nixosModules.annai-resolver ];
     # Device activation alone does not start a newly installed service on an already active link.
     systemd.services.annai-resolver.wantedBy = [ "multi-user.target" ];
     services.annai.resolver = {
@@ -145,7 +145,7 @@ in
   };
 
   flake.modules.darwin.annai = {
-    imports = [ inputs.annai.darwinModules.resolver ];
+    imports = [ inputs.self.darwinModules.annai-resolver ];
 
     services.annai.resolver = {
       enable = true;

@@ -23,8 +23,8 @@ in
 
     package = mkOption {
       type = types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      defaultText = lib.literalExpression "annai.packages.\${system}.default";
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.annai;
+      defaultText = lib.literalExpression "annai.packages.\${system}.annai";
       description = "The annai package.";
     };
 

@@ -15,7 +15,7 @@ pkgs.testers.runNixOSTest {
       { lib, ... }:
       {
         imports = [
-          self.nixosModules.default
+          self.nixosModules.annai
           ./example.nix
         ];
         # Eight 255-byte strings: over 1232 bytes, so UDP answers are truncated and TCP is needed.
@@ -46,7 +46,7 @@ pkgs.testers.runNixOSTest {
     client =
       { nodes, ... }:
       {
-        imports = [ self.nixosModules.resolver ];
+        imports = [ self.nixosModules.annai-resolver ];
         environment.systemPackages = [ pkgs.dig ];
         services.annai.resolver = {
           enable = true;

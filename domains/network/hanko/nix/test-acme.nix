@@ -9,7 +9,6 @@
 # Every line both units wrote passes `nisshi validate --logs` (ADR 0007).
 {
   self,
-  annai,
   nisshi,
   pkgs,
 }:
@@ -42,7 +41,7 @@ let
   soto =
     { nodes, ... }:
     {
-      imports = [ annai.nixosModules.default ];
+      imports = [ self.nixosModules.annai ];
       services.annai = {
         enable = true;
         mode = "soto";

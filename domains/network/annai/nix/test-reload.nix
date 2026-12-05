@@ -18,7 +18,7 @@ pkgs.testers.runNixOSTest {
 
   nodes.soto = {
     imports = [
-      self.nixosModules.default
+      self.nixosModules.annai
       ./example-soto.nix
     ];
     # A copied root-only file (mode set), as a sops secret is: the script can overwrite it.

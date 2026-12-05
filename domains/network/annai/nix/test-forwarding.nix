@@ -16,7 +16,7 @@ pkgs.testers.runNixOSTest {
     soto =
       { lib, ... }:
       {
-        imports = [ self.nixosModules.default ];
+        imports = [ self.nixosModules.annai ];
         services.annai = {
           enable = true;
           mode = "soto";
@@ -48,7 +48,7 @@ pkgs.testers.runNixOSTest {
       { nodes, ... }:
       {
         imports = [
-          self.nixosModules.default
+          self.nixosModules.annai
           ./example.nix
         ];
         services.annai.forwarding = {
@@ -68,7 +68,7 @@ pkgs.testers.runNixOSTest {
     client =
       { nodes, ... }:
       {
-        imports = [ self.nixosModules.resolver ];
+        imports = [ self.nixosModules.annai-resolver ];
         environment.systemPackages = [ pkgs.dig ];
         services.annai.resolver = {
           enable = true;

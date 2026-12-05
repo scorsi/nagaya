@@ -188,7 +188,7 @@ in
         });
         hanko-acme = import ./test-acme.nix {
           inherit self pkgs;
-          inherit (inputs) annai nisshi;
+          inherit (inputs) nisshi;
         };
         hanko-internal = import ./test-internal.nix {
           inherit self pkgs;

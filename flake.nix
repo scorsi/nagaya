@@ -67,15 +67,6 @@
         crane.follows = "crane";
       };
     };
-    annai = {
-      url = "path:./annai";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        zig2nix.follows = "zig2nix";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
-      };
-    };
     dandori = {
       url = "path:./dandori";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -152,6 +143,7 @@
         # dissolution into platform/ and machines/. private/ directories (git-crypt encrypted) are
         # skipped: their values are read only when used (sekkeizu/shared/private.nix).
         imports = [
+          ./annai/nix/flake-module.nix
           ./azukari/nix/flake-module.nix
           ./genkan/nix/flake-module.nix
           ./hanko/nix/flake-module.nix

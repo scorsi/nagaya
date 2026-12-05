@@ -17,7 +17,7 @@ pkgs.testers.runNixOSTest {
   nodes = {
     soto = {
       imports = [
-        self.nixosModules.default
+        self.nixosModules.annai
         ./example-soto.nix
       ];
       # Short enough to watch a record expire; the deployment keeps the default hour.
