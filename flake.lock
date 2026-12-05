@@ -446,22 +446,6 @@
         "type": "github"
       }
     },
-    "rirekisho": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./rirekisho",
-        "type": "path"
-      },
-      "original": {
-        "path": "./rirekisho",
-        "type": "path"
-      },
-      "parent": []
-    },
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
@@ -477,7 +461,6 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "preservation": "preservation",
-        "rirekisho": "rirekisho",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix",

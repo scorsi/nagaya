@@ -67,10 +67,6 @@
         crane.follows = "crane";
       };
     };
-    rirekisho = {
-      url = "path:./rirekisho";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   # One flake (ADR 0003): each product's outputs come from its `nix/flake-module.nix`, a
@@ -135,6 +131,7 @@
           ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
+          ./rirekisho/nix/flake-module.nix
           ./shiori/nix/flake-module.nix
           ./yagura/nix/flake-module.nix
           (import ./kiso/flake-module.nix inputs)
