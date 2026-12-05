@@ -129,6 +129,6 @@ pkgs.testers.runNixOSTest {
         restorer.succeed("${nu} tampered")
 
     store.fail("systemctl is-active azukari-server.service")
-    restorer.succeed("${nisshi.lib.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
+    restorer.succeed("${nisshi.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
   '';
 }

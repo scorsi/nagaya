@@ -14,7 +14,7 @@
 }:
 let
   inherit (pkgs) lib;
-  validateLogs = nisshi.lib.validateLogs.${pkgs.stdenv.hostPlatform.system};
+  validateLogs = nisshi.validateLogs.${pkgs.stdenv.hostPlatform.system};
   secret = "c2VjcmV0LXNlY3JldC1zZWNyZXQtc2VjcmV0LXNlY3JldC0xMjM0";
   # One key file in hanko's `<name>:<base64>` format, read by both products (annai accepts it).
   tsigKey = pkgs.writeText "hanko-tsig" "hanko:${secret}\n";

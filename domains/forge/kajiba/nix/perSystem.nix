@@ -216,7 +216,8 @@
           let
             testLib = import ./tests/lib.nix {
               inherit pkgs;
-              inherit (inputs) nisshi;
+              # nisshi's `lib`, from the root flake now.
+              nisshi = inputs.self.lib.nisshi;
               # masu's `lib`, from the root flake now.
               masu = inputs.self.lib.masu;
             };

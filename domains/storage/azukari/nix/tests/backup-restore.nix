@@ -167,9 +167,9 @@ pkgs.testers.runNixOSTest {
     # Node logs (the unit's journal, the CLI's stderr) pass the log schema; then the store's.
     node_a.succeed("journalctl --sync; journalctl _SYSTEMD_UNIT=azukari-backup-data.service"
                    " _SYSTEMD_UNIT=azukari-backup-alice.service -o cat"
-                   " | ${nisshi.lib.validateLogs.${system}} validate --logs")
+                   " | ${nisshi.validateLogs.${system}} validate --logs")
     for m in (node_a, restorer):
-        m.succeed("${nisshi.lib.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
+        m.succeed("${nisshi.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
     ${t.validate "store"}
   '';
 }

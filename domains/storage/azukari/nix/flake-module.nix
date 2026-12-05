@@ -377,56 +377,64 @@
         azukari-rights = import ./tests/rights.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-bucket-mount = import ./tests/bucket-mount.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-svid-reload = import ./tests/svid-reload.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-backup-restore = import ./tests/backup-restore.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-retention = import ./tests/retention.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-replication = import ./tests/replication.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-restore-from-dir = import ./tests/restore-from-dir.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };
         azukari-exports = import ./tests/exports.nix {
           self = inputs.self;
           inherit pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
           # masu's `lib`, from the root flake now.
           masu = inputs.self.lib.masu;
         };

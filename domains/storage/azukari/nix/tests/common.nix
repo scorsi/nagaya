@@ -121,7 +121,7 @@ in
   # the log schema, its /metrics the metric convention (ADR 0009).
   validate = m: ''
     ${m}.succeed("journalctl --sync; journalctl _SYSTEMD_UNIT=azukari-server.service -o cat"
-                 " | ${nisshi.lib.validateLogs.${system}} validate --logs")
+                 " | ${nisshi.validateLogs.${system}} validate --logs")
     ${m}.succeed("${masu.validateMetrics.${system}} validate --metrics http://${metrics}/metrics")
   '';
 }

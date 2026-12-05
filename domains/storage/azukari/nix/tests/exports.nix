@@ -127,8 +127,8 @@ pkgs.testers.runNixOSTest {
 
     machine.succeed("journalctl --sync; journalctl _SYSTEMD_UNIT=azukari-backup-fast.service"
                     " _SYSTEMD_UNIT=azukari-backup-slow.service -o cat"
-                    " | ${nisshi.lib.validateLogs.${system}} validate --logs")
-    machine.succeed("${nisshi.lib.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
+                    " | ${nisshi.validateLogs.${system}} validate --logs")
+    machine.succeed("${nisshi.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
     ${t.validate "machine"}
   '';
 }

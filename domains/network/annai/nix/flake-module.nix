@@ -139,7 +139,7 @@ in
               }
               ''
                 grep -q '"event":"config-invalid"' $failed/testBuildFailure.log
-                ${inputs.nisshi.lib.validateLogs.${system}} validate --logs < $failed/testBuildFailure.log
+                ${inputs.self.lib.nisshi.validateLogs.${system}} validate --logs < $failed/testBuildFailure.log
                 touch $out
               '';
           module-metrics-assertion =
@@ -170,7 +170,7 @@ in
           let
             # nisshi's and masu's validators (ADR 0011): every test checks annai's real output.
             validate = {
-              logs = inputs.nisshi.lib.validateLogs.${system};
+              logs = inputs.self.lib.nisshi.validateLogs.${system};
               metrics = inputs.self.lib.masu.validateMetrics.${system};
             };
           in

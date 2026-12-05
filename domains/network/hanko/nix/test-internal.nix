@@ -15,7 +15,7 @@
 }:
 let
   inherit (pkgs) lib;
-  validateLogs = nisshi.lib.validateLogs.${pkgs.stdenv.hostPlatform.system};
+  validateLogs = nisshi.validateLogs.${pkgs.stdenv.hostPlatform.system};
   python = pkgs.python3.interpreter;
   svc = ./test-svc.py;
   id = host: "spiffe://uchi.example.org/${host}/svc";

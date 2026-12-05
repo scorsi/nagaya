@@ -54,7 +54,7 @@ pkgs.testers.runNixOSTest {
     imports = [
       self.nixosModules.yagura
       self.nixosModules.masu
-      nisshi.nixosModules.default
+      self.nixosModules.nisshi
     ];
     virtualisation.memorySize = 2048;
     virtualisation.cores = 2;
@@ -112,7 +112,7 @@ pkgs.testers.runNixOSTest {
         machine.wait_for_open_port(port)
 
     with subtest("genuine pushes and reader status through both real stores"):
-        for store, proto in [("masu", "${masu.proto}"), ("nisshi", "${nisshi.lib.proto}")]:
+        for store, proto in [("masu", "${masu.proto}"), ("nisshi", "${nisshi.proto}")]:
             for node, paused in [("node-a", "true"), ("node-b", "false")]:
                 machine.succeed(f"python3 ${./push.py} {store} {node} {paused} {proto} ${certs}/ca.pem")
             port = 9472 if store == "masu" else 9473
@@ -148,7 +148,7 @@ pkgs.testers.runNixOSTest {
           self.packages.${pkgs.stdenv.hostPlatform.system}.masu
         }/bin/masu-store verify --root /var/lib/masu")
         machine.succeed("${
-          nisshi.packages.${pkgs.stdenv.hostPlatform.system}.nisshi
+          self.packages.${pkgs.stdenv.hostPlatform.system}.nisshi
         }/bin/nisshi verify /var/lib/nisshi")
   '';
 }

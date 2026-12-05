@@ -38,7 +38,6 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
   works from this directory for the edit loop, after `dandori gen` (from the root), which links the
   protos' generated Rust into `proto/dandori-out/` (never committed), where nisshi-core
   includes it.
-- Format with `nix run ..#nisshi-fmt` from this directory (treefmt), checked by dandori's `-fmt`
-  targets.
+- Format with `dandori fmt` (`--check` to verify), checked by dandori's `-fmt` targets.
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

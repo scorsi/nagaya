@@ -13,7 +13,7 @@ in
 
 
   def validate_log_output(machine, command):
-      pipeline = f"{command} | ${nisshi.lib.validateLogs.${system}} validate --logs"
+      pipeline = f"{command} | ${nisshi.validateLogs.${system}} validate --logs"
       machine.succeed(f"bash -o pipefail -c {shlex.quote(pipeline)}")
 
 

@@ -188,11 +188,13 @@ in
         });
         hanko-acme = import ./test-acme.nix {
           inherit self pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
         };
         hanko-internal = import ./test-internal.nix {
           inherit self pkgs;
-          inherit (inputs) nisshi;
+          # nisshi's `lib`, from the root flake now.
+          nisshi = inputs.self.lib.nisshi;
         };
       };
       devShells.hanko = pkgs.mkShellNoCC {

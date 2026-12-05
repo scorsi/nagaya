@@ -49,15 +49,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nisshi = {
-      url = "path:./nisshi";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        crane.follows = "crane";
-      };
-    };
   };
 
   # One flake (ADR 0003): each product's outputs come from its `nix/flake-module.nix`, a
@@ -122,6 +113,7 @@
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
+          ./nisshi/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
           ./rirekisho/nix/flake-module.nix
           ./shiori/nix/flake-module.nix

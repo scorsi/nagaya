@@ -125,8 +125,8 @@ pkgs.testers.runNixOSTest {
         machine.succeed("${nu} schedule")
 
     machine.succeed("journalctl --sync; journalctl _SYSTEMD_UNIT=race-backup.service -o cat"
-                    " | ${nisshi.lib.validateLogs.${system}} validate --logs")
-    machine.succeed("${nisshi.lib.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
+                    " | ${nisshi.validateLogs.${system}} validate --logs")
+    machine.succeed("${nisshi.validateLogs.${system}} validate --logs < /var/log/azukari-cli.log")
     ${t.validate "machine"}
   '';
 }

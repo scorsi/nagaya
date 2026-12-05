@@ -14,7 +14,7 @@ self:
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
-  validateLogs = nisshi.lib.validateLogs.${system};
+  validateLogs = nisshi.validateLogs.${system};
   validateMetrics = masu.validateMetrics.${system};
   metrics = "127.0.0.1:9101";
 
