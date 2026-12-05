@@ -654,31 +654,6 @@
       },
       "parent": []
     },
-    "oroshi": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "path": "./oroshi",
-        "type": "path"
-      },
-      "original": {
-        "path": "./oroshi",
-        "type": "path"
-      },
-      "parent": []
-    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -734,7 +709,6 @@
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nuri": "nuri",
-        "oroshi": "oroshi",
         "preservation": "preservation",
         "rirekisho": "rirekisho",
         "shiori": "shiori",

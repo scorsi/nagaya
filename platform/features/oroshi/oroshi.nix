@@ -69,7 +69,7 @@ in
       lib.mkDefault "http://${bridge}";
 
     nixos.oroshi = {
-      imports = [ inputs.oroshi.nixosModules.default ];
+      imports = [ inputs.self.nixosModules.oroshi ];
 
       services.oroshi = {
         enable = true;
