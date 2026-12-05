@@ -138,11 +138,11 @@ in
   flake.modules.nixos.kajiba =
     { config, pkgs, ... }:
     let
-      packages = inputs.kajiba.packages.${pkgs.stdenv.hostPlatform.system};
+      packages = inputs.self.packages.${pkgs.stdenv.hostPlatform.system};
       server = config.services.kajiba-server;
     in
     {
-      imports = [ inputs.kajiba.nixosModules.server ];
+      imports = [ inputs.self.nixosModules.kajiba-server ];
 
       # The module generates a host key when none is there; on the tmpfs root that would be a new one
       # at every boot. Read by sshd as root.
@@ -246,11 +246,11 @@ in
       self = runnerHosts.${host};
     in
     {
-      imports = [ inputs.kajiba.nixosModules.runner ];
+      imports = [ inputs.self.nixosModules.kajiba-runner ];
 
       services.kajiba-runner = {
         enable = true;
-        package = inputs.kajiba.packages.${pkgs.stdenv.hostPlatform.system}.kajiba-runner;
+        package = inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.kajiba-runner;
         name = host;
         url = services.kajiba-runners.url;
         inherit (self) tags maxJobs;

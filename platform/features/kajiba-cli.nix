@@ -4,6 +4,6 @@
   flake.modules.homeManager.kajiba-cli =
     { pkgs, ... }:
     {
-      home.packages = [ inputs.kajiba.packages.${pkgs.stdenv.hostPlatform.system}.kajiba-cli ];
+      home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.kajiba-cli ];
     };
 }

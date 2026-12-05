@@ -2,9 +2,9 @@
 {
   flake = {
     nixosModules = {
-      server = ./nixosModules/server.nix;
-      runner = ./nixosModules/runner.nix;
+      kajiba-server = ./nixosModules/server.nix;
+      kajiba-runner = ./nixosModules/runner.nix;
     };
-    darwinModules.runner = ./darwinModules/runner.nix;
+    darwinModules.kajiba-runner = ./darwinModules/runner.nix;
   };
 }

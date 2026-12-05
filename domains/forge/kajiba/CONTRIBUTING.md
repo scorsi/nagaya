@@ -53,7 +53,6 @@ sees one origin (ADRs 0006, 0102):
 
 ```sh
 nix build ..#checks.x86_64-linux.kajiba-cargo-test   # one check of `kajiba-*`; nixosTests: Linux only
-nix run ..#kajiba-fmt                                # format (treefmt); checked by kajiba-treefmt
 ```
 
 The checks are partial on `aarch64-darwin`: the `nixosTest` integration
@@ -114,8 +113,7 @@ bash nix/checks/proto-generated-test.sh "$PWD/nix/checks/proto-generated.sh"
 `buf-breaking` compares `proto/` with the last release's `proto/`, pinned as
 the `proto-baseline` flake input (ADR 0101). Until the first release there is
 no such input: the check passes and prints `no release baseline`. With each
-release, declare the input in the monorepo's root `flake.nix` (kajiba's follows it,
-like its other inputs), pointed at this repository at the release tag, then
+release, declare the input in the monorepo's root `flake.nix` (kajiba reads it there), pointed at this repository at the release tag, then
 `nix flake update proto-baseline` from the root:
 
 ```nix

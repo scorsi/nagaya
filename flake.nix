@@ -84,17 +84,6 @@
         nisshi.follows = "nisshi";
       };
     };
-    kajiba = {
-      url = "path:./kajiba";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        crane.follows = "crane";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
-      };
-    };
     dandori = {
       url = "path:./dandori";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -174,6 +163,7 @@
           ./azukari/nix/flake-module.nix
           ./genkan/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
+          ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
           ./yagura/nix/flake-module.nix

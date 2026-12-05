@@ -50,7 +50,7 @@ The frozen NixOS option surface and unit contracts are documented in
 
 ## NixOS deployment
 
-Import `kajiba.nixosModules.server` from the kajiba flake in the deployment
+Import `kajiba.nixosModules.kajiba-server` from the root flake in the deployment
 configuration and set `services.kajiba-server.package`,
 `services.kajiba-git.package` and `services.kajiba-server.ui.package` to
 `kajiba.packages.${pkgs.stdenv.hostPlatform.system}.{kajiba-server,kajiba-git,kajiba-ui}`

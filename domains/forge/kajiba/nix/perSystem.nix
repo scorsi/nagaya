@@ -1,4 +1,4 @@
-# Packages, devShell, checks and formatter for every system (0015).
+# Packages, devShell, checks and the treefmt check for every system (0015).
 { inputs, ... }:
 {
   perSystem =
@@ -15,11 +15,32 @@
         inherit pkgs lib craneLib;
       };
       inherit (builds) commonCargoArgs cargoArtifacts;
+      # The root exposes each check as `kajiba-<name>`; the packages already are named so.
+      prefix = lib.mapAttrs' (name: value: lib.nameValuePair "kajiba-${name}" value);
+      # kajiba alone, not the flake's source: the whole repository, so the check would follow every
+      # commit. Built here: flake-parts holds one treefmt per flake.
+      treefmt = inputs.treefmt-nix.lib.evalModule pkgs {
+        projectRootFile = "VERSION";
+        programs = {
+          rustfmt.enable = true;
+          prettier.enable = true;
+          nixfmt.enable = true;
+        };
+        settings.excludes = [
+          "kajiba-ui/src/lib/gen/**"
+          "kajiba-ui/build/**"
+          "kajiba-ui/.svelte-kit/**"
+          "node_modules/**"
+          "target/**"
+          "Cargo.lock"
+          "pnpm-lock.yaml"
+        ];
+      };
     in
     {
       packages = builds.packages;
 
-      apps.e2e = {
+      apps.kajiba-e2e = {
         type = "app";
         program = lib.getExe (
           pkgs.callPackage ./apps/e2e.nix {
@@ -34,7 +55,7 @@
         meta.description = "Playwright e2e suite against both daemons (CI job e2e)";
       };
 
-      devShells.default = pkgs.mkShellNoCC {
+      devShells.kajiba = pkgs.mkShellNoCC {
         packages = with pkgs; [
           cargo
           rustc
@@ -64,7 +85,8 @@
           kajiba-cli
           kajiba-ui
           ;
-
+      }
+      // prefix {
         package-source-isolation = import ./checks/package-source-isolation.nix {
           inherit pkgs lib craneLib;
           inherit (builds) packages cargoArtifacts;
@@ -177,163 +199,149 @@
           }' ${commonCargoArgs.version}
           touch $out
         '';
-      }
-      // import ./checks/module.nix {
-        inherit inputs pkgs system;
-        kajibaServerPackage = config.packages.kajiba-server;
-        kajibaGitPackage = config.packages.kajiba-git;
-        kajibaRunnerPackage = config.packages.kajiba-runner;
-        kajibaUiPackage = config.packages.kajiba-ui;
-      }
-      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (
-        let
-          testLib = import ./tests/lib.nix {
-            inherit pkgs;
-            inherit (inputs) nisshi masu;
-          };
-        in
-        {
-          nixos-cli = import ./tests/cli.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ci-admission = import ./tests/ci-admission.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ci-pipeline = import ./tests/ci-pipeline.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ops-dump = import ./tests/ops-dump.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ops-gc = import ./tests/ops-gc.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ops-timers = import ./tests/ops-timers.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ops = import ./tests/ops.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ops-restore = import ./tests/ops-restore.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ci-recovery = import ./tests/ci-recovery.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-ci-worktree = import ./tests/ci-worktree.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaRunnerPackage = config.packages.kajiba-runner;
-            kajibaCliPackage = config.packages.kajiba-cli;
-          };
-          nixos-server-lifecycle = import ./tests/server-lifecycle.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-            kajibaUiPackage = config.packages.kajiba-ui;
-          };
-          nixos-server-config = import ./tests/server-config.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-server-observability = import ./tests/server-observability.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-server-enroll = import ./tests/server-enroll.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-ssh-transport = import ./tests/ssh-transport.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-git-ssh = import ./tests/git-ssh.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-git-ssh-recovery = import ./tests/git-ssh-recovery.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-git-http = import ./tests/git-http.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-import-recovery = import ./tests/import-recovery.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-          nixos-repo-lifecycle = import ./tests/repo-lifecycle.nix {
-            inherit pkgs testLib;
-            kajibaServerPackage = config.packages.kajiba-server;
-            kajibaGitPackage = config.packages.kajiba-git;
-          };
-        }
-      );
 
-      treefmt = {
-        projectRootFile = "flake.nix";
-        # kajiba alone, not `self`: the whole repository, so the check would follow every commit.
-        projectRoot = ../.;
-        programs = {
-          rustfmt.enable = true;
-          prettier.enable = true;
-          nixfmt.enable = true;
-        };
-        settings.excludes = [
-          "kajiba-ui/src/lib/gen/**"
-          "kajiba-ui/build/**"
-          "kajiba-ui/.svelte-kit/**"
-          "node_modules/**"
-          "target/**"
-          "Cargo.lock"
-          "pnpm-lock.yaml"
-        ];
-      };
+        treefmt = treefmt.config.build.check ../.;
+      }
+      // prefix (
+        import ./checks/module.nix {
+          inherit inputs pkgs system;
+          kajibaServerPackage = config.packages.kajiba-server;
+          kajibaGitPackage = config.packages.kajiba-git;
+          kajibaRunnerPackage = config.packages.kajiba-runner;
+          kajibaUiPackage = config.packages.kajiba-ui;
+        }
+      )
+      // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux (
+        prefix (
+          let
+            testLib = import ./tests/lib.nix {
+              inherit pkgs;
+              inherit (inputs) nisshi masu;
+            };
+          in
+          {
+            nixos-cli = import ./tests/cli.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ci-admission = import ./tests/ci-admission.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ci-pipeline = import ./tests/ci-pipeline.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ops-dump = import ./tests/ops-dump.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ops-gc = import ./tests/ops-gc.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ops-timers = import ./tests/ops-timers.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ops = import ./tests/ops.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ops-restore = import ./tests/ops-restore.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ci-recovery = import ./tests/ci-recovery.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-ci-worktree = import ./tests/ci-worktree.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaRunnerPackage = config.packages.kajiba-runner;
+              kajibaCliPackage = config.packages.kajiba-cli;
+            };
+            nixos-server-lifecycle = import ./tests/server-lifecycle.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+              kajibaUiPackage = config.packages.kajiba-ui;
+            };
+            nixos-server-config = import ./tests/server-config.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-server-observability = import ./tests/server-observability.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-server-enroll = import ./tests/server-enroll.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-ssh-transport = import ./tests/ssh-transport.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-git-ssh = import ./tests/git-ssh.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-git-ssh-recovery = import ./tests/git-ssh-recovery.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-git-http = import ./tests/git-http.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-import-recovery = import ./tests/import-recovery.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+            nixos-repo-lifecycle = import ./tests/repo-lifecycle.nix {
+              inherit pkgs testLib;
+              kajibaServerPackage = config.packages.kajiba-server;
+              kajibaGitPackage = config.packages.kajiba-git;
+            };
+          }
+        )
+      );
     };
 }

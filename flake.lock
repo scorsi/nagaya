@@ -348,37 +348,6 @@
         "type": "github"
       }
     },
-    "kajiba": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "masu": [
-          "masu"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "path": "./kajiba",
-        "type": "path"
-      },
-      "original": {
-        "path": "./kajiba",
-        "type": "path"
-      },
-      "parent": []
-    },
     "kanna": {
       "inputs": {
         "nixpkgs": [
@@ -615,7 +584,6 @@
         "hanko": "hanko",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "kajiba": "kajiba",
         "kanna": "kanna",
         "koseki": "koseki",
         "masu": "masu",
