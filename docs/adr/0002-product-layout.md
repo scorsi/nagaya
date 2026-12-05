@@ -106,8 +106,9 @@ docs/  flake.nix  BUILD  WORKSPACE  Cargo.toml  Cargo.lock  .gitattributes  .sop
   was, and the names of the GitHub repositories that were (`github.com/scorsi/sekkeizu`).
 - **BUILD labels follow the path**: `//domains/network/kekkai/proto`, `//tooling/dandori/rules:go.nix`.
   dandori's default visibility, "the product", becomes the directory under `domains/<domain>/`,
-  and the top-level directory under `libraries/` and `tooling/`. dandori accepts both layouts, so
-  that its change lands before the history is rewritten.
+  and the top-level directory under `libraries/` and `tooling`. dandori finds its primitive under
+  `tooling/dandori/rules/` and names a derivation after its product's directory: it works from the
+  commit that rewrites the paths, not before.
 - **Go module paths do not change** (`github.com/scorsi/<product>` is declared in each `go.mod`),
   nor do the binaries, packages, modules and output names (ADR 0002, ADR 0003).
 
