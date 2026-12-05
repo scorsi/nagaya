@@ -17,7 +17,7 @@ in
       imports = [
         {
           key = "hanko/node";
-          imports = [ inputs.hanko.nixosModules.default ];
+          imports = [ inputs.self.nixosModules.hanko ];
         }
       ];
 

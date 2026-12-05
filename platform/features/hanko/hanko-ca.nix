@@ -35,7 +35,7 @@ in
   flake.modules.nixos.hanko-ca =
     { config, lib, ... }:
     {
-      imports = [ inputs.hanko.nixosModules.ca ];
+      imports = [ inputs.self.nixosModules.hanko-ca ];
 
       sops.secrets.hanko-ca-key = {
         owner = "hanko-ca";
@@ -67,7 +67,7 @@ in
       imports = [
         {
           key = "hanko/node";
-          imports = [ inputs.hanko.nixosModules.default ];
+          imports = [ inputs.self.nixosModules.hanko ];
         }
       ];
 

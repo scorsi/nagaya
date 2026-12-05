@@ -100,7 +100,7 @@ pkgs.testers.runNixOSTest {
     hanko =
       { nodes, ... }:
       {
-        imports = [ self.nixosModules.default ];
+        imports = [ self.nixosModules.hanko ];
         security.pki.certificateFiles = [ nodes.acme.test-support.acme.caCert ];
         environment.systemPackages = [
           pkgs.openssl

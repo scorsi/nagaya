@@ -290,28 +290,6 @@
         "type": "github"
       }
     },
-    "hanko": {
-      "inputs": {
-        "annai": [
-          "annai"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./hanko",
-        "type": "path"
-      },
-      "original": {
-        "path": "./hanko",
-        "type": "path"
-      },
-      "parent": []
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -581,7 +559,6 @@
         "dandori": "dandori",
         "disko": "disko",
         "flake-parts": "flake-parts",
-        "hanko": "hanko",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "kanna": "kanna",

@@ -76,14 +76,6 @@
         nisshi.follows = "nisshi";
       };
     };
-    hanko = {
-      url = "path:./hanko";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        annai.follows = "annai";
-        nisshi.follows = "nisshi";
-      };
-    };
     dandori = {
       url = "path:./dandori";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -162,6 +154,7 @@
         imports = [
           ./azukari/nix/flake-module.nix
           ./genkan/nix/flake-module.nix
+          ./hanko/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix

@@ -37,7 +37,7 @@ let
     name: peer:
     { nodes, ... }:
     {
-      imports = [ self.nixosModules.default ];
+      imports = [ self.nixosModules.hanko ];
       environment.systemPackages = [ pkgs.openssl ];
       services.hanko-node = {
         enable = true;
@@ -74,7 +74,7 @@ pkgs.testers.runNixOSTest {
     ca =
       { nodes, ... }:
       {
-        imports = [ self.nixosModules.ca ];
+        imports = [ self.nixosModules.hanko-ca ];
         services.hanko-ca = {
           enable = true;
           keyFile = "${caMaterial}/ca.key";
