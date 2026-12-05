@@ -102,17 +102,6 @@
         nisshi.follows = "nisshi";
       };
     };
-    hikyaku = {
-      url = "path:./hikyaku";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        crane.follows = "crane";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
-      };
-    };
     kajiba = {
       url = "path:./kajiba";
       inputs = {
@@ -208,6 +197,7 @@
         # dissolution into platform/ and machines/. private/ directories (git-crypt encrypted) are
         # skipped: their values are read only when used (sekkeizu/shared/private.nix).
         imports = [
+          ./hikyaku/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
           (import ./kiso/flake-module.nix inputs)
@@ -219,11 +209,26 @@
             ./sekkeizu/flake
           ])
         ];
-        flake = {
+        config.flake = {
           packages = perSystem products "packages";
           checks = perSystem products "checks";
           devShells = perSystem products "devShells";
           apps = lib.recursiveUpdate (perSystem products "apps") (perSystem formatters "apps");
+        };
+
+        # flake-parts declares `flake.nixosModules` but not `flake.darwinModules`: declared here,
+        # the same way, so that the products' modules merge into it.
+        options.flake.darwinModules = lib.mkOption {
+          type = lib.types.lazyAttrsOf lib.types.deferredModule;
+          default = { };
+          apply = lib.mapAttrs (
+            name: module: {
+              _class = "darwin";
+              _file = "flake.darwinModules.${name}";
+              imports = [ module ];
+            }
+          );
+          description = "nix-darwin modules.";
         };
       }
     );

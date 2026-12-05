@@ -362,37 +362,6 @@
       },
       "parent": []
     },
-    "hikyaku": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "masu": [
-          "masu"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "path": "./hikyaku",
-        "type": "path"
-      },
-      "original": {
-        "path": "./hikyaku",
-        "type": "path"
-      },
-      "parent": []
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -696,7 +665,6 @@
         "flake-parts": "flake-parts",
         "genkan": "genkan",
         "hanko": "hanko",
-        "hikyaku": "hikyaku",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "kajiba": "kajiba",

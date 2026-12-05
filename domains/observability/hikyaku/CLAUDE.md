@@ -20,7 +20,7 @@ to bump.
 ## Conventions
 
 - Crates limited to ADR 0002; any other crate is an ADR. No async runtime.
-- Check from the monorepo's root with `dandori test //hikyaku/...`; format with `dandori fmt`, or
-  `nix run ..#hikyaku-fmt` from this directory (treefmt). No Python in the tests (`hikyaku-testkit`).
+- Check from the monorepo's root with `dandori test //hikyaku/...`; format with `dandori fmt`
+  (`--check` to verify). No Python in the tests (`hikyaku-testkit`).
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

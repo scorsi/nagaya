@@ -1,4 +1,4 @@
-# darwinModules.default (ADR 0007): hikyaku as a LaunchDaemon (root, or the account `user`
+# darwinModules.hikyaku (ADR 0007): hikyaku as a LaunchDaemon (root, or the account `user`
 # names), no journald, declared log files instead, credentials read from the given paths, the
 # spool at /var/lib/hikyaku.
 self:

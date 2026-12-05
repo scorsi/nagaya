@@ -1,4 +1,4 @@
-# nixosModules.default (ADR 0007): hikyaku as a hardened systemd service, static user, the
+# nixosModules.hikyaku (ADR 0007): hikyaku as a hardened systemd service, static user, the
 # spool at /var/lib/hikyaku (StateDirectory), credentials through LoadCredential, nothing
 # listening outside loopback.
 self:

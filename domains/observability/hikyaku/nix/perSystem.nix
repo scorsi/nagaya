@@ -1,4 +1,4 @@
-# Packages, devShell and formatter for every system; the checks are dandori targets (BUILD).
+# Packages and devShell for every system; the checks and formatting are dandori targets (BUILD).
 { inputs, ... }:
 {
   perSystem =
@@ -9,13 +9,10 @@
       };
     in
     {
-      packages = {
-        inherit hikyaku;
-        default = hikyaku;
-      };
+      packages = { inherit hikyaku; };
 
       # cargo needs `dandori gen` first (the stores' generated protos, src/pb.rs).
-      devShells.default = pkgs.mkShellNoCC {
+      devShells.hikyaku = pkgs.mkShellNoCC {
         packages = with pkgs; [
           cargo
           rustc
@@ -23,22 +20,6 @@
           clippy
           rustfmt
           jq
-        ];
-      };
-
-      # Checked by dandori's -fmt targets, not by a flake check.
-      treefmt = {
-        flakeCheck = false;
-        projectRootFile = "flake.nix";
-        # hikyaku alone, not `self`: the whole repository.
-        projectRoot = ../.;
-        programs = {
-          rustfmt.enable = true;
-          nixfmt.enable = true;
-        };
-        settings.excludes = [
-          "target/**"
-          "fixtures/**"
         ];
       };
     };
