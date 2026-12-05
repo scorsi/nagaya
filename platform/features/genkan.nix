@@ -66,7 +66,7 @@ in
   flake.modules.nixos.genkan =
     { config, ... }:
     {
-      imports = [ inputs.genkan.nixosModules.default ];
+      imports = [ inputs.self.nixosModules.genkan ];
 
       # A site without `listeners` would land on every TLS listener, `services` included, and never on
       # a PROXY one (`relay`): web sites stay on the web port and the relay unless they name others.
@@ -120,7 +120,7 @@ in
     };
 
   flake.modules.nixos.genkan-edge = {
-    imports = [ inputs.genkan.nixosModules.default ];
+    imports = [ inputs.self.nixosModules.genkan ];
 
     services.genkan = {
       enable = true;

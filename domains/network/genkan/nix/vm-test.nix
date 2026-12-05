@@ -70,7 +70,7 @@ pkgs.testers.runNixOSTest {
   name = "genkan";
 
   nodes.machine = {
-    imports = [ self.nixosModules.default ];
+    imports = [ self.nixosModules.genkan ];
 
     systemd.services.backend = {
       wantedBy = [ "multi-user.target" ];
@@ -219,7 +219,7 @@ pkgs.testers.runNixOSTest {
     with subtest("metrics pass the metric convention and count requests"):
         machine.succeed("${validateMetrics} validate --metrics http://${metrics}/metrics")
         out = scrape()
-        assert 'genkan_build_info{version="${self.packages.${system}.default.version}"} 1' in out, out
+        assert 'genkan_build_info{version="${self.packages.${system}.genkan.version}"} 1' in out, out
         assert 'genkan_tls_handshake_errors_total{listener="default"} ' in out, out
         assert 'genkan_certificate_expiry_timestamp_seconds{certificate="test"} ' in out, out
         before = requests_total("app.test")

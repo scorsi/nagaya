@@ -301,28 +301,6 @@
         "type": "github"
       }
     },
-    "genkan": {
-      "inputs": {
-        "masu": [
-          "masu"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./genkan",
-        "type": "path"
-      },
-      "original": {
-        "path": "./genkan",
-        "type": "path"
-      },
-      "parent": []
-    },
     "gnome-shell": {
       "flake": false,
       "locked": {
@@ -663,7 +641,6 @@
         "dandori": "dandori",
         "disko": "disko",
         "flake-parts": "flake-parts",
-        "genkan": "genkan",
         "hanko": "hanko",
         "home-manager": "home-manager",
         "import-tree": "import-tree",

@@ -123,8 +123,8 @@ in
 
     package = mkOption {
       type = types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      defaultText = lib.literalExpression "genkan.packages.\${system}.default";
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.genkan;
+      defaultText = lib.literalExpression "genkan.packages.\${system}.genkan";
       description = "The genkan package.";
     };
 

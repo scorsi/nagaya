@@ -91,7 +91,7 @@ pkgs.testers.runNixOSTest (
     };
 
     nodes.edge = {
-      imports = [ self.nixosModules.default ];
+      imports = [ self.nixosModules.genkan ];
       networking.firewall.allowedTCPPorts = [
         80
         443
@@ -129,7 +129,7 @@ pkgs.testers.runNixOSTest (
     };
 
     nodes.homelab = {
-      imports = [ self.nixosModules.default ];
+      imports = [ self.nixosModules.genkan ];
       networking.firewall.allowedTCPPorts = [
         443
         2222

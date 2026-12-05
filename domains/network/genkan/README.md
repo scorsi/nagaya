@@ -24,7 +24,7 @@ the plan in [`docs/milestones.md`](docs/milestones.md), the config reference in 
 
 ## Building
 
-Nix flake: package, `nixosModules.default`, devShell, checks (`genkan-*` in
+Nix flake: package, `nixosModules.genkan`, devShell, checks (`genkan-*` in
 the monorepo's root flake, one `nix build .#checks.<system>.<name>` at a time) run
 `go vet` and the unit tests, and on Linux build the validated
 config of [`nix/example.nix`](nix/example.nix), check that a typo in it

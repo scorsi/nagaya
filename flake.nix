@@ -86,14 +86,6 @@
         nisshi.follows = "nisshi";
       };
     };
-    genkan = {
-      url = "path:./genkan";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
-      };
-    };
     hanko = {
       url = "path:./hanko";
       inputs = {
@@ -189,6 +181,7 @@
         # dissolution into platform/ and machines/. private/ directories (git-crypt encrypted) are
         # skipped: their values are read only when used (sekkeizu/shared/private.nix).
         imports = [
+          ./genkan/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
