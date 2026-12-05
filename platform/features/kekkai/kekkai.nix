@@ -195,7 +195,19 @@ let
 in
 {
   # Read only when used (shared/private.nix).
-  sekkeizu.kekkai = (import ./private/kekkai.nix).sekkeizu.kekkai;
+  sekkeizu.kekkai =
+    let
+      v = (import ./private/kekkai.nix).sekkeizu.kekkai;
+    in
+    {
+      inherit (v)
+        ipv4Prefix
+        ipv6Prefix
+        lighthousePublicKey
+        relayPublicKey
+        nodes
+        ;
+    };
   flake.modules.nixos.kekkai =
     { config, lib, ... }:
     let

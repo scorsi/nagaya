@@ -49,7 +49,9 @@ let
 in
 {
   # Read only when used (shared/private.nix).
-  config.sekkeizu.oroshi = (import ./private/oroshi.nix).sekkeizu.oroshi;
+  config.sekkeizu.oroshi = {
+    inherit ((import ./private/oroshi.nix).sekkeizu.oroshi) publicKeys tokenHashes;
+  };
   options.sekkeizu.oroshi = {
     publicKeys = mkOption {
       type = types.attrsOf types.str;

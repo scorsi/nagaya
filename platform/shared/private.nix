@@ -1,6 +1,7 @@
 # The values of shared/private/ (git-crypt encrypted), each file read only when one of its options
 # is: the root flake's import-tree skips private/, so everything but the hosts evaluates without
-# the key. A private file is a module; a new option it sets must be added here.
+# the key. Wired option by option: the module system reads a value set on a group of options to
+# dispatch it. A private file is a module; a new option it sets must be added here.
 args:
 let
   value =
@@ -25,6 +26,6 @@ in
       ;
     inherit (keys.sekkeizu) azukariOffsiteKey backupPullKey;
     inherit (public) acmeAccounts publicAddresses publicZones;
-    inherit (observability) observability;
+    observability = { inherit (observability.observability) agents stores tokenHashes; };
   };
 }
