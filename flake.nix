@@ -124,15 +124,6 @@
         nisshi.follows = "nisshi";
       };
     };
-    kekkai = {
-      url = "path:./kekkai";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        crane.follows = "crane";
-      };
-    };
     oroshi = {
       url = "path:./oroshi";
       inputs = {
@@ -226,6 +217,7 @@
         # dissolution into platform/ and machines/. private/ directories (git-crypt encrypted) are
         # skipped: their values are read only when used (sekkeizu/shared/private.nix).
         imports = [
+          ./kekkai/nix/flake-module.nix
           (import ./kiso/flake-module.nix inputs)
           (inputs.import-tree.filterNot (lib.hasInfix "/private/") [
             ./sekkeizu/features

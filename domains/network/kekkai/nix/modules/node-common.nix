@@ -1,4 +1,4 @@
-# Options shared by nixosModules.node and darwinModules.node (0016, 0022): they mirror the
+# Options shared by nixosModules.kekkai-node and darwinModules.kekkai-node (0016, 0022): they mirror the
 # node file one to one, and the module writes only what differs from the daemon's defaults.
 {
   config,

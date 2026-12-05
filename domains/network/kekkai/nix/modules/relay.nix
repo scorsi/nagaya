@@ -1,4 +1,4 @@
-# nixosModules.relay (0014, 0016, 0018, 0022, 0031): kekkai-relay as a hardened,
+# nixosModules.kekkai-relay (0014, 0016, 0018, 0022, 0031): kekkai-relay as a hardened,
 # unprivileged systemd service with a Nix-generated /etc/kekkai/relay.toml. It forwards
 # opaque payloads between the listed nodes, holds nothing on disk and logs aggregate
 # counters only. Opening its UDP port in the host firewall is the deployment's choice

@@ -1,5 +1,5 @@
-# darwinModules.node (0016, 0018, 0022): kekkai-node as a LaunchDaemon with the same options
-# as nixosModules.node and a Nix-generated /etc/kekkai/node.toml. The daemon runs as root
+# darwinModules.kekkai-node (0016, 0018, 0022): kekkai-node as a LaunchDaemon with the same options
+# as nixosModules.kekkai-node and a Nix-generated /etc/kekkai/node.toml. The daemon runs as root
 # because utun requires it (0018, documented risk); its stderr goes to a file launchd opens.
 # The kernel names the overlay interface `utunN` (first free unit, logged at start): the name
 # is not stable, so nothing should be pointed at it.

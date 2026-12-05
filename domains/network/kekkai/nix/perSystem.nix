@@ -1,4 +1,5 @@
-# Packages, devShell and formatter for every system (0022); the checks are dandori targets.
+# Packages, devShell and the fuzz app for every system (0022); the checks and formatting are
+# dandori targets.
 { inputs, ... }:
 {
   perSystem =
@@ -9,6 +10,11 @@
       ...
     }:
     let
+      # Not `_module.args.pkgs`: the root flake's perSystem is shared by every product.
+      kpkgs = import inputs.nixpkgs {
+        inherit system;
+        overlays = [ inputs.self.overlays.kekkai ];
+      };
       # `nix run ..#kekkai-fuzz -- <target> <seconds>` (ADR 0020): fuzzing by hand, from kekkai's root,
       # with the devShell's stable toolchain, hence no sanitizer; findings land in fuzz/corpus.
       fuzz = pkgs.writeShellApplication {
@@ -28,13 +34,8 @@
       };
     in
     {
-      _module.args.pkgs = import inputs.nixpkgs {
-        inherit system;
-        overlays = [ inputs.self.overlays.default ];
-      };
-
       packages = {
-        inherit (pkgs)
+        inherit (kpkgs)
           kekkai-node
           kekkai-lighthouse
           kekkai-relay
@@ -42,13 +43,13 @@
           ;
       };
 
-      apps.fuzz = {
+      apps.kekkai-fuzz = {
         type = "app";
         program = lib.getExe fuzz;
         meta.description = "cargo fuzz run <target> <seconds> on the parsers (ADR 0020)";
       };
 
-      devShells.default = pkgs.mkShellNoCC {
+      devShells.kekkai = pkgs.mkShellNoCC {
         packages = with pkgs; [
           cargo
           rustc
@@ -59,23 +60,6 @@
           buf
           protobuf
           nushell
-        ];
-      };
-
-      # Checked by dandori's -fmt targets, not by a flake check.
-      treefmt = {
-        flakeCheck = false;
-        projectRootFile = "flake.nix";
-        # kekkai alone, not `self`: the whole repository, so the check would follow every commit.
-        projectRoot = ../.;
-        programs = {
-          rustfmt.enable = true;
-          nixfmt.enable = true;
-        };
-        settings.excludes = [
-          "target/**"
-          "Cargo.lock"
-          "LICENSE"
         ];
       };
     };

@@ -1,4 +1,4 @@
-# nixosModules.node (0016, 0018, 0022): kekkai-node as a hardened systemd service with a
+# nixosModules.kekkai-node (0016, 0018, 0022): kekkai-node as a hardened systemd service with a
 # Nix-generated /etc/kekkai/node.toml. Deployment-agnostic: no host name, range or suffix.
 # The overlay interface is always `kekkai0` (point annai's resolver module at it, 0010).
 {

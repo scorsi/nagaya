@@ -8,11 +8,11 @@ files(
     visibility = ["//kekkai/tests/..."],
 )
 
-# The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).
+# The flake module's files, which no other target holds: `flake-fmt` checks them (nixfmt).
 nix_fmt(
     name = "flake",
     srcs = [
-        "flake.nix",
+        "nix/flake-module.nix",
         "nix/modules.nix",
         "nix/overlay.nix",
         "nix/packages/rust-bin.nix",

@@ -13,6 +13,6 @@ is the plan: its acceptance criteria are the definition of done for a milestone.
   `status --json` fixture under `kekkai-cli/testdata/status/` (0033).
 - Crate names are fixed (`kekkai-core`, `kekkai-io`, `kekkai-control`); no new top-level crate
   without an ADR (0023). `kekkai-core` has no async runtime and no socket type (0004).
-- Format with `nix run ..#kekkai-fmt` from this directory (treefmt), checked by dandori's `-fmt` targets.
+- Format with `dandori fmt` (`--check` to verify), checked by dandori's `-fmt` targets.
 - Public repository: no host names, domains, address ranges or keys of any deployment (0025).
 - Code, comments, docs and commits in English.

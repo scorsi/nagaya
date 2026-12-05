@@ -4,10 +4,10 @@
 {
   flake = {
     nixosModules = {
-      node = ./modules/node.nix;
-      lighthouse = ./modules/lighthouse.nix;
-      relay = ./modules/relay.nix;
+      kekkai-node = ./modules/node.nix;
+      kekkai-lighthouse = ./modules/lighthouse.nix;
+      kekkai-relay = ./modules/relay.nix;
     };
-    darwinModules.node = ./modules/darwin-node.nix;
+    darwinModules.kekkai-node = ./modules/darwin-node.nix;
   };
 }

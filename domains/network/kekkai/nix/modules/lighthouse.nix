@@ -1,4 +1,4 @@
-# nixosModules.lighthouse (0012, 0016, 0018, 0022): kekkai-lighthouse as a hardened,
+# nixosModules.kekkai-lighthouse (0012, 0016, 0018, 0022): kekkai-lighthouse as a hardened,
 # unprivileged systemd service with a Nix-generated /etc/kekkai/lighthouse.toml. It holds
 # registrations in memory only and logs aggregate counters only. Opening its UDP port in the
 # host firewall is the deployment's choice (Internet exposure waits for review gate 2, 0021).

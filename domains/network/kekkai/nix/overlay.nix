@@ -1,7 +1,7 @@
-# overlays.default (0022): the packages, so modules can use `mkPackageOption pkgs`.
+# overlays.kekkai (0022): the packages, so modules can use `mkPackageOption pkgs`.
 { inputs, ... }:
 {
-  flake.overlays.default =
+  flake.overlays.kekkai =
     final: _prev:
     let
       craneLib = inputs.crane.mkLib final;

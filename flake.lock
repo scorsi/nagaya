@@ -476,31 +476,6 @@
       },
       "parent": []
     },
-    "kekkai": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "path": "./kekkai",
-        "type": "path"
-      },
-      "original": {
-        "path": "./kekkai",
-        "type": "path"
-      },
-      "parent": []
-    },
     "koseki": {
       "inputs": {
         "nixpkgs": [
@@ -751,7 +726,6 @@
         "import-tree": "import-tree",
         "kajiba": "kajiba",
         "kanna": "kanna",
-        "kekkai": "kekkai",
         "koseki": "koseki",
         "masu": "masu",
         "nisshi": "nisshi",
