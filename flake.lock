@@ -25,34 +25,6 @@
       },
       "parent": []
     },
-    "azukari": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "masu": [
-          "masu"
-        ],
-        "nisshi": [
-          "nisshi"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "path": "./azukari",
-        "type": "path"
-      },
-      "original": {
-        "path": "./azukari",
-        "type": "path"
-      },
-      "parent": []
-    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -635,7 +607,6 @@
     "root": {
       "inputs": {
         "annai": "annai",
-        "azukari": "azukari",
         "catppuccin": "catppuccin",
         "crane": "crane",
         "dandori": "dandori",

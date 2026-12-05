@@ -84,7 +84,7 @@ in
       '';
     in
     {
-      imports = [ inputs.azukari.nixosModules.azukari-server ];
+      imports = [ inputs.self.nixosModules.azukari-server ];
 
       users.users.${owner.name}.extraGroups = [ "azukari-admin" ];
 
@@ -186,7 +186,7 @@ in
       );
     in
     {
-      imports = [ inputs.azukari.nixosModules.azukari-backup ];
+      imports = [ inputs.self.nixosModules.azukari-backup ];
 
       sops.secrets.azukari-data-key = {
         sopsFile = ./secrets/${host}/azukari.yaml;
