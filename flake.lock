@@ -285,22 +285,6 @@
         "type": "github"
       }
     },
-    "koseki": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./koseki",
-        "type": "path"
-      },
-      "original": {
-        "path": "./koseki",
-        "type": "path"
-      },
-      "parent": []
-    },
     "masu": {
       "inputs": {
         "crane": [
@@ -486,7 +470,6 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "koseki": "koseki",
         "masu": "masu",
         "nisshi": "nisshi",
         "nix-darwin": "nix-darwin",

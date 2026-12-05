@@ -71,10 +71,6 @@
       url = "path:./rirekisho";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    koseki = {
-      url = "path:./koseki";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   # One flake (ADR 0003): each product's outputs come from its `nix/flake-module.nix`, a
@@ -133,6 +129,7 @@
           ./genkan/nix/flake-module.nix
           ./hanko/nix/flake-module.nix
           ./kanna/nix/flake-module.nix
+          ./koseki/nix/flake-module.nix
           ./nuri/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix
