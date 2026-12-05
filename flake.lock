@@ -546,28 +546,11 @@
         "nuri": "nuri",
         "preservation": "preservation",
         "rirekisho": "rirekisho",
-        "shiori": "shiori",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "treefmt-nix": "treefmt-nix",
         "zig2nix": "zig2nix"
       }
-    },
-    "shiori": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./shiori",
-        "type": "path"
-      },
-      "original": {
-        "path": "./shiori",
-        "type": "path"
-      },
-      "parent": []
     },
     "sops-nix": {
       "inputs": {

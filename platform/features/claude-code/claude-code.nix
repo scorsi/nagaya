@@ -57,7 +57,7 @@ in
       settingsFile = "${config.programs.claude-code.configDir}/settings.json";
     in
     {
-      imports = [ inputs.shiori.homeModules.shiori ];
+      imports = [ inputs.self.homeModules.shiori ];
 
       programs.claude-code.enable = true;
       programs.shiori = {

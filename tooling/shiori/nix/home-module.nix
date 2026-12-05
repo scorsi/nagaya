@@ -29,7 +29,7 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.shiori;
       defaultText = lib.literalExpression "shiori.packages.\${system}.default";
       description = "The shiori package.";
     };

@@ -54,7 +54,7 @@ inputs.shiori = {
 Then import its module in your home configuration:
 
 ```nix
-imports = [ inputs.shiori.homeModules.shiori ];
+imports = [ inputs.nagaya.homeModules.shiori ]; # the monorepo's flake
 programs.shiori = {
   enable = true;
   preset = "nerd-font"; # "plain" by default
@@ -252,14 +252,14 @@ nix run ..#shiori-lock   # from shiori/
 This reuses the dev shell's `nim_lk` OpenSSL wrapper and replaces `lock.json` only after successful
 generation and JSON validation. Do not invoke the unwrapped Nim HTTPS tools on macOS.
 
-| Flake output | Contents |
+| Output of the monorepo's flake | Contents |
 | --- | --- |
-| `packages.default`, `packages.shiori` | Release binary, unit tests, snapshots and installed-binary checks; `presets` passthru points at the preset directory. |
-| `homeModules.shiori`, `homeModules.default` | home-manager module; `homeManagerModules` is an alias. |
-| `overlays.default` | Adds `shiori`. |
+| `packages.shiori` | Release binary, unit tests, snapshots and installed-binary checks; `presets` passthru points at the preset directory. |
+| `homeModules.shiori` | home-manager module. |
+| `overlays.shiori` | Adds `shiori`. |
 | `checks` | Package tests, formatting, and home-manager evaluation with local option stubs plus an activation merge check. |
-| `apps.bench`, `apps.lock` | Performance budget and dependency lock generation. |
-| `devShells.default` | Nim, wrapped `nim_lk`, hyperfine, jq and nixfmt. |
+| `apps.shiori-bench`, `apps.shiori-lock` | Performance budget and dependency lock generation. |
+| `devShells.shiori` | Nim, wrapped `nim_lk`, hyperfine, jq and nixfmt. |
 | `formatter` | nixfmt via nixfmt-tree. |
 
 Outputs are declared for `aarch64-darwin`, `x86_64-darwin`, `x86_64-linux` and `aarch64-linux`.

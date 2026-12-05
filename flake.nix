@@ -75,10 +75,6 @@
       url = "path:./kanna";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    shiori = {
-      url = "path:./shiori";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nuri = {
       url = "path:./nuri";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -151,6 +147,7 @@
           ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
+          ./shiori/nix/flake-module.nix
           ./yagura/nix/flake-module.nix
           (import ./kiso/flake-module.nix inputs)
           (inputs.import-tree.filterNot (lib.hasInfix "/private/") [
@@ -181,6 +178,20 @@
             }
           );
           description = "nix-darwin modules.";
+        };
+
+        # The same for `flake.homeModules`.
+        options.flake.homeModules = lib.mkOption {
+          type = lib.types.lazyAttrsOf lib.types.deferredModule;
+          default = { };
+          apply = lib.mapAttrs (
+            name: module: {
+              _class = "homeManager";
+              _file = "flake.homeModules.${name}";
+              imports = [ module ];
+            }
+          );
+          description = "home-manager modules.";
         };
       }
     );
