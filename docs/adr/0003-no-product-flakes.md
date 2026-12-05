@@ -64,3 +64,27 @@ that break whenever a product moves, which the reorganization into domains will 
 - The root `CLAUDE.md` Nix section loses its sub-flake rules (`follows`, stray `flake.lock`,
   `"${masu}/…"`); the products' `CLAUDE.md` and READMEs drop `nix develop`/`nix run` from their
   directory and the `github:scorsi/<p>` URLs.
+
+## Amendment — 2026-12-05: the conversion, as made
+
+Every product is converted, one commit each, consumers first. What the verification of each step
+showed, and what was decided then:
+
+- **The hosts are not all unchanged.** A product that was a plain flake (yagura, hanko, shiori,
+  kanna) now exposes its modules through flake-parts, which wraps each in one more `import`: the
+  order of the same-priority list definitions it contributes moves (its package in
+  `environment.systemPackages`, in `home-manager-path`), so the drvPaths of the hosts that use it
+  change once. The derivations are the same; the order in a list is not. Accepted as equivalent.
+- **The outputs follow the root's `systems`.** A product that exposed outputs on a system the root
+  does not build loses them there: shiori's on `x86_64-darwin`.
+- **No formatter app.** The apps `<p>-fmt` are removed for every product: dandori formats the
+  products it covers, and will format the others. The checks `<p>-treefmt` that existed stay
+  (azukari, kajiba), built by the product's module with `treefmt-nix.lib.evalModule` until dandori
+  covers them.
+- **Options the root declares.** flake-parts declares `flake.nixosModules` but neither
+  `flake.darwinModules`, `flake.homeModules` nor `flake.lib`: the root `flake.nix` declares them,
+  the first two as `lazyAttrsOf deferredModule` with the class set, so that the products'
+  definitions merge.
+- **Not evaluated.** jiban (darwin) and ishizue (aarch64-linux) cannot be evaluated on the machine
+  that made the conversion: their derivations, in particular the nix-darwin and home-manager
+  modules, are unverified by it.

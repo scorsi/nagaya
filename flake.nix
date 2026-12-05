@@ -1,8 +1,7 @@
 {
   description = "nagaya (長屋) — the homelab's monorepo: every product, and sekkeizu which deploys them";
 
-  # One lock for the whole repository: every external input is declared here once, and every
-  # sub-flake follows it; the sub-flakes reach each other by relative path. Inputs can't be
+  # One lock for the whole repository: every external input is declared here once. Inputs can't be
   # computed, hence the repetition below.
   inputs = {
     # One nixpkgs for the whole repo: the -darwin branch has an up-to-date macOS binary cache.
@@ -51,51 +50,13 @@
 
   };
 
-  # One flake (ADR 0003): each product's outputs come from its `nix/flake-module.nix`, a
-  # flake-parts module imported below; the products not converted yet are still sub-flakes, whose
-  # outputs are merged in under the same names.
+  # One flake (ADR 0003): every output comes from a module imported below, one per product
+  # (`<p>/nix/flake-module.nix`), sekkeizu and kiso until their dissolution into platform/ and
+  # machines/. A product reaches another through `inputs.self`.
   outputs =
     inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs; } (
       { lib, ... }:
-      let
-        # The sub-flakes: the inputs named after a directory of this repository.
-        products = lib.filterAttrs (name: _: builtins.pathExists ./${name}/flake.nix) inputs;
-        # `kekkai`'s `default` becomes `kekkai`, `node` becomes `kekkai-node`.
-        rename =
-          product: name:
-          if lib.hasPrefix product name then
-            name
-          else if name == "default" then
-            product
-          else
-            "${product}-${name}";
-        perSystem =
-          flakes: attr:
-          lib.zipAttrsWith (_: lib.foldl' (a: b: a // b) { }) (
-            lib.mapAttrsToList (
-              product: flake:
-              lib.mapAttrs (_: lib.mapAttrs' (name: value: lib.nameValuePair (rename product name) value)) (
-                flake.${attr} or { }
-              )
-            ) flakes
-          );
-        # A product's formatter as the app `fmt` (`<product>-fmt` at the root), run from its directory
-        # (`nix run ..#kekkai-fmt`); the root's is `nix fmt`. The tree root is forced to the
-        # product's flake.nix: nixfmt-tree's default, the git root, would format the whole monorepo.
-        formatters = lib.mapAttrs (product: flake: {
-          apps = lib.mapAttrs (system: formatter: {
-            fmt = {
-              type = "app";
-              program = toString (
-                inputs.nixpkgs.legacyPackages.${system}.writeShellScript "${product}-fmt" ''
-                  exec ${lib.getExe formatter} --tree-root-file=flake.nix "$@"
-                ''
-              );
-            };
-          }) (flake.formatter or { });
-        }) products;
-      in
       {
         # sekkeizu (the machines) on kiso (the common base, which sets `systems`), until their
         # dissolution into platform/ and machines/. private/ directories (git-crypt encrypted) are
@@ -106,14 +67,14 @@
           ./dandori/nix/flake-module.nix
           ./genkan/nix/flake-module.nix
           ./hanko/nix/flake-module.nix
-          ./kanna/nix/flake-module.nix
-          ./koseki/nix/flake-module.nix
-          ./masu/nix/flake-module.nix
-          ./nuri/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix
+          ./kanna/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
+          ./koseki/nix/flake-module.nix
+          ./masu/nix/flake-module.nix
           ./nisshi/nix/flake-module.nix
+          ./nuri/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
           ./rirekisho/nix/flake-module.nix
           ./shiori/nix/flake-module.nix
@@ -127,13 +88,6 @@
             ./sekkeizu/flake
           ])
         ];
-        config.flake = {
-          packages = perSystem products "packages";
-          checks = perSystem products "checks";
-          devShells = perSystem products "devShells";
-          apps = lib.recursiveUpdate (perSystem products "apps") (perSystem formatters "apps");
-        };
-
         # flake-parts declares `flake.nixosModules` but not `flake.darwinModules`: declared here,
         # the same way, so that the products' modules merge into it.
         options.flake.darwinModules = lib.mkOption {

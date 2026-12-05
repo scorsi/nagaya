@@ -37,27 +37,24 @@ its full history imported from its former repository, and [sekkeizu](sekkeizu) d
 
 ## One flake, one lock
 
-- The root [flake.nix](flake.nix) declares every external input once; [flake.lock](flake.lock) is
-  the only lock. Each product's `flake.nix` is an input `path:./<product>` whose inputs `follow`
-  the root's. Products reach each other through the root (sekkeizu's inputs are `scorsi-<product>`).
-- The root re-exports `packages`, `checks`, `devShells` and `apps`, prefixed by product: a
-  product's `default` becomes `<product>`, its `x` becomes `<product>-x` (names already starting
-  with the product are kept); sekkeizu's are kept as they are. `nixosConfigurations`,
-  `darwinConfigurations` and `formatter` come from sekkeizu.
-- One Cargo/Go/pnpm workspace per product, no global one. Sharing a crate across products is a
-  `path` dependency between workspaces. Go module paths stay `github.com/scorsi/<product>`.
+- The root [flake.nix](flake.nix) is the only flake (ADR 0003): it declares every external input
+  once, and [flake.lock](flake.lock) is the only lock. Each product exposes its outputs from
+  `<p>/nix/flake-module.nix`, a flake-parts module: `packages.<p>`, `checks.<p>-<name>`,
+  `devShells.<p>`, `nixosModules.<p>`, `lib.<p>`… A product reaches another through the root
+  (`inputs.self.lib.masu.proto`).
+- One Cargo workspace for every product but kajiba; one Go module per product, paths
+  `github.com/scorsi/<product>`; one pnpm workspace per product (ADR 0001).
 
 ```sh
 nix eval .#packages.x86_64-linux --apply builtins.attrNames   # what can be built
-nix build .#kekkai                                            # a product's default package
-nix build .#checks.x86_64-linux.hikyaku-treefmt                # one check
+nix build .#kekkai                                            # a product's package
+nix build .#checks.x86_64-linux.kajiba-treefmt                # one check
 nix develop .#kekkai                                          # a product's dev shell
-nix fmt
-cd kekkai && nix run ..#kekkai-fmt                            # format one product, from its directory
+nix fmt                                                       # the root formatter (nixfmt-tree)
 ```
 
-Run them from the repo root. Building many checks at once needs a lot of memory: see
-[CLAUDE.md](CLAUDE.md).
+Run them from the repo root. Formatting a product is `dandori fmt`; building many checks at once
+needs a lot of memory: see [CLAUDE.md](CLAUDE.md).
 
 ## Secrets
 

@@ -34,19 +34,25 @@ oroshi) is verified by dandori only; the others by their root checks (Nix sectio
 
 ## Nix
 
-- Run every `nix` command from the repo root. Never `nix flake update`, `nix flake lock` or
-  `nix develop` inside a product directory: it would create a stray per-product `flake.lock`.
-  Use `nix develop .#<product>` from the root; lock updates happen once, at the root.
-- Format one product with `nix run ..#<product>-fmt` from its directory, never `nix fmt` there.
-- A new external input is declared in the root `flake.nix` and followed by the sub-flakes that
-  use it. A product reaches another one through the root, never through its own URL.
+- Run every `nix` command from the repo root. The root `flake.nix` is the only flake (ADR 0003):
+  never a `flake.nix` or a `flake.lock` below it, never `nix flake update` or `nix flake lock` in a
+  product directory. Lock updates happen once, at the root. Use `nix develop .#<product>` from the
+  root.
+- A product's outputs come from `<p>/nix/flake-module.nix`, a flake-parts module imported by the
+  root: per system `packages.<p>`, `checks.<p>-<name>`, `devShells.<p>`, `apps.<p>-<name>`; flake-wide
+  `nixosModules.<p>`, `overlays.<p>`, `homeModules.<p>`, `darwinModules.<p>-<name>` and `lib.<p>`.
+  Never set `_module.args.pkgs` there (shared by every product): build a local `pkgs`. Never use
+  treefmt-nix's flakeModule: a product still needing a treefmt check builds it with
+  `treefmt-nix.lib.evalModule`. Format with `dandori fmt`.
+- A new external input is declared once, in the root `flake.nix`. A product reaches another through
+  `inputs.self` (`inputs.self.lib.masu.proto`, `inputs.self.nixosModules.masu`), never by path.
 - Never evaluate or build many checks in one `nix` process: evaluating all the NixOS VM tests
   needs ~12 GB and OOM-kills the laptop. Build per product, memory-capped and with a timeout:
 
   ```sh
   timeout 3600 systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=2G \
-    nix build --max-jobs 2 --cores 6 --keep-going -o result-hikyaku-treefmt \
-    .#checks.x86_64-linux.hikyaku-treefmt
+    nix build --max-jobs 2 --cores 6 --keep-going -o result-kajiba-treefmt \
+    .#checks.x86_64-linux.kajiba-treefmt
   ```
 
   Listing names is cheap: `nix eval .#checks.x86_64-linux --apply builtins.attrNames`.
@@ -54,10 +60,9 @@ oroshi) is verified by dandori only; the others by their root checks (Nix sectio
 - Only the exit status of `nix build --keep-going` proves success. A failed build can leave a
   stray output directory: check with `nix-store --check-validity <path>` or `nix path-info <path>`,
   never `test -e`.
-- In a sub-flake, `self` (and another product's input, `"${masu}/…"`) is a subdirectory of the
-  whole repository's source: anything interpolating it rebuilds on every commit anywhere in the
-  repo. Take sources through `lib.fileset` or a path literal (`./fixtures`, copied alone), and
-  another product's files through its `lib` (`masu.lib.proto`); treefmt checks set `projectRoot`.
+- `self` is the whole repository's source: anything interpolating it (`"${inputs.self}/…"`)
+  rebuilds on every commit in the repo. Take sources through `lib.fileset` or a path literal, and
+  another product's files through its `lib` (`inputs.self.lib.masu.proto`).
 
 ## Workspaces
 
