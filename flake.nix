@@ -71,10 +71,6 @@
       url = "path:./dandori";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nuri = {
-      url = "path:./nuri";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     rirekisho = {
       url = "path:./rirekisho";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -140,6 +136,7 @@
           ./genkan/nix/flake-module.nix
           ./hanko/nix/flake-module.nix
           ./kanna/nix/flake-module.nix
+          ./nuri/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
@@ -189,6 +186,13 @@
             }
           );
           description = "home-manager modules.";
+        };
+
+        # The same for `flake.lib`: what a product exposes to the others (validators, protos, fixtures).
+        options.flake.lib = lib.mkOption {
+          type = lib.types.lazyAttrsOf lib.types.anything;
+          default = { };
+          description = "Libraries and files a product shares with the others, by product.";
         };
       }
     );

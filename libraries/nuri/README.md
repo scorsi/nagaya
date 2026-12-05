@@ -16,6 +16,6 @@ Change a parameter, then regenerate with `nix run ..#nuri` (from `nuri/`) and co
 `nuri-yukiyo` check of the monorepo's root flake fails if
 `yukiyo.yaml` no longer matches `yukiyo.json`.
 
-The flake exposes the scheme as `schemes.yukiyo`, for Stylix (`stylix.base16Scheme`) or any base16/base24
+The monorepo's root flake exposes the scheme as `lib.nuri.schemes.yukiyo`, for Stylix (`stylix.base16Scheme`) or any base16/base24
 consumer. The slots keep their ANSI meaning (`base08` is red, `base0D` blue…); the roles in source code
 (keywords in frost blue, strings in green…) follow Nord's split.

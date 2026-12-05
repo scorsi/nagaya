@@ -463,22 +463,6 @@
         "type": "github"
       }
     },
-    "nuri": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./nuri",
-        "type": "path"
-      },
-      "original": {
-        "path": "./nuri",
-        "type": "path"
-      },
-      "parent": []
-    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -526,7 +510,6 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "nuri": "nuri",
         "preservation": "preservation",
         "rirekisho": "rirekisho",
         "sops-nix": "sops-nix",
