@@ -24,7 +24,7 @@ in
 
 
   def validate_metrics(machine, url):
-      machine.succeed(f"${masu.lib.validateMetrics.${system}} validate --metrics {shlex.quote(url)}")
+      machine.succeed(f"${masu.validateMetrics.${system}} validate --metrics {shlex.quote(url)}")
 
 
   # J2 repository fixture: main holds flake.nix and README.md, an annotated tag v1 points at

@@ -200,11 +200,15 @@ in
         });
         genkan-vm = import ./vm-test.nix self {
           inherit pkgs;
-          inherit (inputs) nisshi masu;
+          inherit (inputs) nisshi;
+          # masu's `lib`, from the root flake now.
+          masu = inputs.self.lib.masu;
         };
         genkan-vm-edge = import ./vm-test-edge.nix self {
           inherit pkgs;
-          inherit (inputs) nisshi masu;
+          inherit (inputs) nisshi;
+          # masu's `lib`, from the root flake now.
+          masu = inputs.self.lib.masu;
         };
       };
 

@@ -59,7 +59,8 @@
         yagura-vm-node-state = import ./tests/node-state.nix {
           inherit pkgs;
           self = inputs.self;
-          inherit (inputs) masu nisshi;
+          inherit (inputs) nisshi;
+          masu = inputs.self.lib.masu;
         };
       };
 

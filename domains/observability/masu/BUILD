@@ -1,11 +1,11 @@
 load("//dandori/rules:files.bzl", "files")
 load("//dandori/rules:nix.bzl", "nix_fmt")
 
-# The flake's files, which no other target holds: `flake-fmt` checks them (nixfmt).
+# The flake module's files, which no other target holds: `flake-fmt` checks them (nixfmt).
 nix_fmt(
     name = "flake",
     srcs = [
-        "flake.nix",
+        "nix/flake-module.nix",
         "nix/package.nix",
     ],
 )

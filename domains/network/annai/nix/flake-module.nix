@@ -171,7 +171,7 @@ in
             # nisshi's and masu's validators (ADR 0011): every test checks annai's real output.
             validate = {
               logs = inputs.nisshi.lib.validateLogs.${system};
-              metrics = inputs.masu.lib.validateMetrics.${system};
+              metrics = inputs.self.lib.masu.validateMetrics.${system};
             };
           in
           {

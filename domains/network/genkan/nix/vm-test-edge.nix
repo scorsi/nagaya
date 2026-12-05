@@ -15,7 +15,7 @@ self:
 let
   system = pkgs.stdenv.hostPlatform.system;
   validateLogs = nisshi.lib.validateLogs.${system};
-  validateMetrics = masu.lib.validateMetrics.${system};
+  validateMetrics = masu.validateMetrics.${system};
   metrics = "127.0.0.1:9101";
 
   certs = pkgs.runCommand "genkan-edge-test-certs" { nativeBuildInputs = [ pkgs.openssl ]; } ''

@@ -41,7 +41,7 @@ in
       port = observability.stores.masu.port;
     in
     {
-      imports = [ inputs.masu.nixosModules.default ];
+      imports = [ inputs.self.nixosModules.masu ];
 
       sops.secrets.masu-tls-key = {
         sopsFile = ../../shared/secrets/${config.networking.hostName}/observability.yaml;

@@ -49,15 +49,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    masu = {
-      url = "path:./masu";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        flake-parts.follows = "flake-parts";
-        treefmt-nix.follows = "treefmt-nix";
-        crane.follows = "crane";
-      };
-    };
     nisshi = {
       url = "path:./nisshi";
       inputs = {
@@ -126,6 +117,7 @@
           ./hanko/nix/flake-module.nix
           ./kanna/nix/flake-module.nix
           ./koseki/nix/flake-module.nix
+          ./masu/nix/flake-module.nix
           ./nuri/nix/flake-module.nix
           ./hikyaku/nix/flake-module.nix
           ./kajiba/nix/flake-module.nix

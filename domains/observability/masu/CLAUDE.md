@@ -35,6 +35,6 @@ The delivery semantics themselves (ADR 0003: streams, `hwm`, the response table,
 - Check from the monorepo's root with `dandori test //masu/...`: crate tests, clippy (`-lint`),
   rustfmt, nixfmt and buf (`-fmt`), nix tests and the system tests (`tests/`). Before
   `cargo`, `dandori gen` generates the protos' Rust into `proto/dandori-out/` (never committed).
-- Format with `dandori fmt` from the root, or `nix run ..#masu-fmt` from this directory (treefmt).
+- Format with `dandori fmt` (`--check` to verify).
 - Public repository: no host names, domains, addresses or keys of any deployment.
 - Code, comments, docs and commits in English.

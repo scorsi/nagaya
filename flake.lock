@@ -285,31 +285,6 @@
         "type": "github"
       }
     },
-    "masu": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
-        ]
-      },
-      "locked": {
-        "path": "./masu",
-        "type": "path"
-      },
-      "original": {
-        "path": "./masu",
-        "type": "path"
-      },
-      "parent": []
-    },
     "nisshi": {
       "inputs": {
         "crane": [
@@ -454,7 +429,6 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "masu": "masu",
         "nisshi": "nisshi",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

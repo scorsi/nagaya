@@ -66,6 +66,6 @@ in
   flake.modules.homeManager.masu-cli =
     { pkgs, ... }:
     {
-      home.packages = [ inputs.masu.packages.${pkgs.stdenv.hostPlatform.system}.masu ];
+      home.packages = [ inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.masu ];
     };
 }

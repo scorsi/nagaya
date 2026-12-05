@@ -122,6 +122,6 @@ in
   validate = m: ''
     ${m}.succeed("journalctl --sync; journalctl _SYSTEMD_UNIT=azukari-server.service -o cat"
                  " | ${nisshi.lib.validateLogs.${system}} validate --logs")
-    ${m}.succeed("${masu.lib.validateMetrics.${system}} validate --metrics http://${metrics}/metrics")
+    ${m}.succeed("${masu.validateMetrics.${system}} validate --metrics http://${metrics}/metrics")
   '';
 }
