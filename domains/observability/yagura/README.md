@@ -36,7 +36,7 @@ Nix flake, NixOS module, `nixosTest`. Docs in English.
 
 ## Develop
 
-Node 24 and pnpm 11.27 are provided by `nix develop ..#yagura`, from `yagura/`. Install the locked dependencies:
+Node 24 and pnpm 11.27 are provided by `nix develop .#yagura`, from the monorepo's root. Install the locked dependencies:
 
 ```sh
 pnpm install --frozen-lockfile

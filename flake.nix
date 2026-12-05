@@ -113,14 +113,6 @@
         nisshi.follows = "nisshi";
       };
     };
-    yagura = {
-      url = "path:./yagura";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        masu.follows = "masu";
-        nisshi.follows = "nisshi";
-      };
-    };
     dandori = {
       url = "path:./dandori";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -200,6 +192,7 @@
           ./hikyaku/nix/flake-module.nix
           ./kekkai/nix/flake-module.nix
           ./oroshi/nix/flake-module.nix
+          ./yagura/nix/flake-module.nix
           (import ./kiso/flake-module.nix inputs)
           (inputs.import-tree.filterNot (lib.hasInfix "/private/") [
             ./sekkeizu/features

@@ -52,7 +52,7 @@ pkgs.testers.runNixOSTest {
   name = "yagura-node-state";
   nodes.machine = {
     imports = [
-      self.nixosModules.default
+      self.nixosModules.yagura
       masu.nixosModules.default
       nisshi.nixosModules.default
     ];
