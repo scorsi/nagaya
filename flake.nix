@@ -220,52 +220,64 @@
     };
   };
 
+  # One flake (ADR 0003): each product's outputs come from its `nix/flake-module.nix`, a
+  # flake-parts module imported below; the products not converted yet are still sub-flakes, whose
+  # outputs are merged in under the same names.
   outputs =
     inputs:
-    let
-      inherit (inputs.nixpkgs) lib;
-      # The sub-flakes: the inputs named after a directory of this repository.
-      products = lib.filterAttrs (name: _: builtins.pathExists ./${name}/flake.nix) inputs;
-      # `kekkai`'s `default` becomes `kekkai`, `node` becomes `kekkai-node`; sekkeizu's stay as they are.
-      rename =
-        product: name:
-        if product == "sekkeizu" || lib.hasPrefix product name then
-          name
-        else if name == "default" then
-          product
-        else
-          "${product}-${name}";
-      perSystem =
-        flakes: attr:
-        lib.zipAttrsWith (_: lib.foldl' (a: b: a // b) { }) (
-          lib.mapAttrsToList (
-            product: flake:
-            lib.mapAttrs (_: lib.mapAttrs' (name: value: lib.nameValuePair (rename product name) value)) (
-              flake.${attr} or { }
-            )
-          ) flakes
-        );
-      # A product's formatter as the app `fmt` (`<product>-fmt` at the root), run from its directory
-      # (`nix run ..#kekkai-fmt`); sekkeizu's is the root's `nix fmt`. The tree root is forced to the
-      # product's flake.nix: nixfmt-tree's default, the git root, would format the whole monorepo.
-      formatters = lib.mapAttrs (product: flake: {
-        apps = lib.mapAttrs (system: formatter: {
-          fmt = {
-            type = "app";
-            program = toString (
-              inputs.nixpkgs.legacyPackages.${system}.writeShellScript "${product}-fmt" ''
-                exec ${lib.getExe formatter} --tree-root-file=flake.nix "$@"
-              ''
-            );
-          };
-        }) (flake.formatter or { });
-      }) (removeAttrs products [ "sekkeizu" ]);
-    in
-    {
-      packages = perSystem products "packages";
-      checks = perSystem products "checks";
-      devShells = perSystem products "devShells";
-      apps = lib.recursiveUpdate (perSystem products "apps") (perSystem formatters "apps");
-      inherit (inputs.sekkeizu) nixosConfigurations darwinConfigurations formatter;
-    };
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+      { lib, ... }:
+      let
+        # The sub-flakes: the inputs named after a directory of this repository.
+        products = lib.filterAttrs (name: _: builtins.pathExists ./${name}/flake.nix) inputs;
+        # `kekkai`'s `default` becomes `kekkai`, `node` becomes `kekkai-node`; sekkeizu's stay as they are.
+        rename =
+          product: name:
+          if product == "sekkeizu" || lib.hasPrefix product name then
+            name
+          else if name == "default" then
+            product
+          else
+            "${product}-${name}";
+        perSystem =
+          flakes: attr:
+          lib.zipAttrsWith (_: lib.foldl' (a: b: a // b) { }) (
+            lib.mapAttrsToList (
+              product: flake:
+              lib.mapAttrs (_: lib.mapAttrs' (name: value: lib.nameValuePair (rename product name) value)) (
+                flake.${attr} or { }
+              )
+            ) flakes
+          );
+        # A product's formatter as the app `fmt` (`<product>-fmt` at the root), run from its directory
+        # (`nix run ..#kekkai-fmt`); sekkeizu's is the root's `nix fmt`. The tree root is forced to the
+        # product's flake.nix: nixfmt-tree's default, the git root, would format the whole monorepo.
+        formatters = lib.mapAttrs (product: flake: {
+          apps = lib.mapAttrs (system: formatter: {
+            fmt = {
+              type = "app";
+              program = toString (
+                inputs.nixpkgs.legacyPackages.${system}.writeShellScript "${product}-fmt" ''
+                  exec ${lib.getExe formatter} --tree-root-file=flake.nix "$@"
+                ''
+              );
+            };
+          }) (flake.formatter or { });
+        }) (removeAttrs products [ "sekkeizu" ]);
+      in
+      {
+        systems = [
+          "aarch64-darwin"
+          "aarch64-linux"
+          "x86_64-linux"
+        ];
+        flake = {
+          packages = perSystem products "packages";
+          checks = perSystem products "checks";
+          devShells = perSystem products "devShells";
+          apps = lib.recursiveUpdate (perSystem products "apps") (perSystem formatters "apps");
+          inherit (inputs.sekkeizu) nixosConfigurations darwinConfigurations formatter;
+        };
+      }
+    );
 }
