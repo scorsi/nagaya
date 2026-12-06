@@ -2,7 +2,7 @@
 
 Ordered so that the author runs shiori daily from the first milestone on. Each milestone lists what is in, what is out, verifiable exit criteria and the ADRs it implements. "Daily use" means the author's Claude Code sessions on the nix-darwin machine show a shiori status line.
 
-## M1 — Replace the sekkeizu status line
+## M1 — Replace the status line the platform had
 
 **Goal**: shiori does what `claude-code-statusline.nim` does today, from a flake, configured by TOML, installed by home-manager.
 
@@ -13,7 +13,7 @@ Ordered so that the author runs shiori daily from the first milestone on. Each m
 - Robustness rules of ADR 0002 (fallback line, exit 0, stderr only).
 - Fixtures `full`, `minimal`, `invalid`, `pre-first-reply`, `free-plan` with snapshots for `plain`; format parser unit tests (ADR 0008).
 - home-manager module: `enable`, `package`, `settings`, `claudeCode.enable` with the jq activation patch (ADR 0009).
-- sekkeizu: input `scorsi-shiori`, module imported, old derivation and `statusLine` key removed.
+- The platform: input `scorsi-shiori`, module imported, old derivation and `statusLine` key removed.
 
 **Out**: other segments, `fill`, palettes, presets other than the built-in default, `timings`, `preview`, bench, README beyond a paragraph.
 
@@ -22,7 +22,7 @@ Ordered so that the author runs shiori daily from the first milestone on. Each m
 - `echo '{}' | shiori` and `echo 'garbage' | shiori` print a non-empty line and exit 0.
 - `shiori` on the `full` fixture renders the four segments; the snapshot is committed.
 - A config with a parse error prints one stderr line and the default rendering.
-- sekkeizu's `nix flake check` passes with `programs.shiori.enable = true`; after activation, `~/.claude/settings.json` has `statusLine.command` pointing at the store path and keeps every other key.
+- The platform's `nix flake check` passes with `programs.shiori.enable = true`; after activation, `~/.claude/settings.json` has `statusLine.command` pointing at the store path and keeps every other key.
 - Daily use: the author's sessions show the shiori line for one week without a blank line observed.
 
 **ADRs**: 0001, 0002, 0003, 0004, 0005 (four segments), 0008 (partial), 0009, 0010.
@@ -36,7 +36,7 @@ implemented. All eight fixtures have snapshots for both presets; Git branch, det
 worktree and missing-repository tests use temporary directories. `nix flake check` passes on
 `aarch64-darwin`. The measured median is recorded in the README with the fixture setup.
 
-**Remaining manual acceptance:** update sekkeizu's pinned input after review and publication,
+**Remaining manual acceptance:** update the platform's pinned input after review and publication,
 activate `nerd-font` with `settings.palette = "catppuccin-mocha"`, and confirm daily use.
 The repository task does not modify platform.
 

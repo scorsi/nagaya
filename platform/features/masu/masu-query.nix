@@ -47,13 +47,14 @@ in
   flake.modules.darwin.masu-query-client =
     { config, ... }:
     {
-      # Darwin has no networking.hosts option; keep every unmanaged hosts entry intact.
+      # Darwin has no networking.hosts option; keep every unmanaged hosts entry intact. The
+      # deletion matches any marker ending in -masu-query, so a line left by an older name goes too.
       system.activationScripts.postActivation.text = lib.mkAfter ''
-        /usr/bin/sed -i "" '/ # sekkeizu-masu-query$/d' /etc/hosts
+        /usr/bin/sed -i "" '/-masu-query$/d' /etc/hosts
         if [ -n "$(/usr/bin/tail -c 1 /etc/hosts)" ]; then
           printf '\n' >> /etc/hosts
         fi
-        printf '%s\n' '${address} ${store.serverName} # sekkeizu-masu-query' >> /etc/hosts
+        printf '%s\n' '${address} ${store.serverName} # masu-query' >> /etc/hosts
         /usr/bin/dscacheutil -flushcache
       '';
       environment.variables = {
