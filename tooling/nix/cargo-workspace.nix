@@ -51,13 +51,13 @@ in
         mkdir -p $dir/dandori-out/$out
         (cd $dir && protoc --prost_out=dandori-out/$out ''${opts:+--prost_opt=$opts} -I . "$@")
       }
-      gen masu/proto ingest-rust bytes=. masu/v1/ingest.proto
-      gen masu/proto query-rust \
+      gen domains/observability/masu/proto ingest-rust bytes=. masu/v1/ingest.proto
+      gen domains/observability/masu/proto query-rust \
         bytes=.,btree_map=.masu.v1.QueryRequest.queries,btree_map=.masu.v1.QueryResponse.results \
         masu/v1/query.proto
-      gen nisshi/proto proto-rust bytes=. nisshi/v1/ingest.proto
+      gen domains/observability/nisshi/proto proto-rust bytes=. nisshi/v1/ingest.proto
       # kekkai's control API: server and client, and the descriptor set kekkai-control includes.
-      gen kekkai/proto proto-rust "" --tonic_out=dandori-out/proto-rust --include_imports \
+      gen domains/network/kekkai/proto proto-rust "" --tonic_out=dandori-out/proto-rust --include_imports \
         --include_source_info --descriptor_set_out=dandori-out/proto-rust/descriptors.bin \
         kekkai/control/v1/control.proto
     '';
