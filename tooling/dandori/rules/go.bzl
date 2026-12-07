@@ -48,8 +48,10 @@ def go_module(name, modules_hash, visibility = None):
 def go_library(name, srcs, deps = [], visibility = None):
     _go("go_library", name, srcs, deps, visibility)
 
-def go_binary(name, srcs, deps = [], visibility = None):
-    _go("go_binary", name, srcs, deps, visibility)
+def go_binary(name, srcs, deps = [], visibility = None, bin = None):
+    """bin: the binary's name when it differs from the target's (genkan-server builds genkan):
+    the tests find the package under it."""
+    _go("go_binary", name, srcs, deps, visibility, {"bin": bin} if bin else {})
 
 def go_test(name, srcs, deps = [], tools = [], visibility = None):
     """tools: nixpkgs packages the tests run, such as git."""

@@ -12,7 +12,7 @@
 let
   inherit (pkgs) lib;
   # The deps' Rust crates under their crate names and their binaries', and a Go binary under its
-  # name (`pkgs.genkan-server`), as in system_test.nix.
+  # name (`pkgs.genkan`), as in system_test.nix.
   withMainProgram =
     d: name:
     d

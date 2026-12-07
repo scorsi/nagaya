@@ -33,7 +33,7 @@ in
     imports = [
       (interfaces { eth1 = edgeIP; })
       (import ../../nix/module.nix {
-        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan;
       })
     ];
     virtualisation.vlans = [ 1 ];
@@ -80,7 +80,7 @@ in
     imports = [
       (interfaces { eth1 = homelabIP; })
       (import ../../nix/module.nix {
-        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan;
       })
     ];
     virtualisation.vlans = [ 1 ];

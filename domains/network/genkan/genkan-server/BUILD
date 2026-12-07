@@ -6,6 +6,7 @@ go_binary(
         ["*.go"],
         exclude = ["*_test.go"],
     ),
+    bin = "genkan",
     deps = [
         "//domains/network/genkan:mod",
         "//domains/network/genkan:version",

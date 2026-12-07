@@ -15,7 +15,7 @@ in
   machine = {
     imports = [
       (import ../../nix/module.nix {
-        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan;
       })
     ];
 

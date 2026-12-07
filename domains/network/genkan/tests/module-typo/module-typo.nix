@@ -7,7 +7,7 @@ let
     system = null;
     modules = [
       (import ../../nix/module.nix {
-        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan;
       })
       ../../nix/example.nix
       {

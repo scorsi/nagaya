@@ -3,7 +3,7 @@
 { pkgs, lib }:
 let
   genkanModule = import ../../nix/module.nix {
-    packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+    packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan;
   };
   systemWith =
     extra:

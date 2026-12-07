@@ -55,6 +55,9 @@ timeout (`--timeout`, 30m). It reports each target as cached, built, failed or t
 Go: a `go_module` per `go.mod` (`modules_hash` is the hash of its third-party modules: set it to
 `""` and read the value from the first build), on which every Go target of the module depends.
 
+Go: a `go_binary` may give its binary another name than its target's (`bin`):
+`genkan-server` builds `genkan`, and the tests find the package under the binary's name.
+
 Rust: a `rust_library`, `rust_binary` or `rust_test` per crate, its `deps` matching its
 `Cargo.toml` path dependencies (checked before each run). For each Cargo workspace, dandori
 generates `dandori-out/cargo/<ws>/Cargo.nix` with crate2nix when a `Cargo.toml` or the

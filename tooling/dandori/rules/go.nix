@@ -76,6 +76,8 @@ let
     dontFixup = true;
   };
 
+  bin = attrs.bin or name;
+
   tools = map (t: pkgs.${t}) (attrs.tools or [ ]);
   run = pkgs.runCommand drvName;
 in
@@ -91,17 +93,17 @@ in
     cp -r $tree $out
   '';
 
-  # The system tests find a binary's package under its name (`pkgs.genkan`), as they do a Rust
+  # The tests find a binary's package under the binary's name (`pkgs.genkan`), as they do a Rust
   # crate's. With a VERSION file in reach, the package carries the version and the binary prints
   # it (`main.version`).
   go_binary =
     (run { nativeBuildInputs = [ pkgs.go ]; } (compile ''
       go build -trimpath -ldflags "-s -w${
         lib.optionalString (version != "") " -X main.version=${version}"
-      }" -o $out/bin/${lib.escapeShellArg name} "$rel"
+      }" -o $out/bin/${lib.escapeShellArg bin} "$rel"
     ''))
     // {
-      dandoriBin = name;
+      dandoriBin = bin;
     }
     // (lib.optionalAttrs (version != "") { inherit version; });
 
