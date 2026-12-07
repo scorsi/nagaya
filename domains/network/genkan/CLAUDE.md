@@ -20,8 +20,7 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
   a platform host) are flagged, not decided here.
 - Verify from the monorepo's root with `dandori test //domains/network/genkan/...`: the Go
   packages' tests and fmt, nixfmt over `nix/`, and the system tests of `tests/` (Lua scripts over
-  nspawn containers). Their Python predecessors in `nix/` (`vm-test`, `vm-test-edge`) remain
-  checks of the root flake until they are removed. Format with `dandori fmt` (`--check` to verify).
+  nspawn containers). Format with `dandori fmt` (`--check` to verify).
 
 ## Hard constraints
 
@@ -31,7 +30,7 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 - Dependencies: only those listed in ADR 0005; anything else needs an ADR.
 - Nix flake is mandatory: package (`buildGoModule`), NixOS module, devShell,
   checks (`genkan-*` in the monorepo's root flake, built one at a time from the root). Unit
-  tests run on every system; the NixOS VM test needs a Linux builder.
+  tests run on every system; the module's TOML checks need a Linux builder.
 
 ## Vocabulary
 

@@ -1,5 +1,4 @@
-# genkan's outputs in the root flake (nagaya ADR 0003). masu and nisshi are still sub-flakes,
-# read through `inputs` by the VM tests.
+# genkan's outputs in the root flake (nagaya ADR 0003).
 { inputs, lib, ... }:
 let
   self = inputs.self;
@@ -26,8 +25,8 @@ in
       genkan = pkgs.callPackage ./package.nix { inherit src; };
 
       # The package's check phase runs `go vet` and `go test` (nix/package.nix). On Linux, the
-      # module builds the validated TOML of nix/example.nix, a typo in it fails the build, and the
-      # VM tests of nix/vm-test.nix and nix/vm-test-edge.nix run (need a Linux builder).
+      # module builds the validated TOML of nix/example.nix, and a typo in it fails the build.
+      # The system tests are dandori targets, not checks of this flake.
       moduleConfig =
         extra:
         (lib.nixosSystem {
@@ -199,20 +198,6 @@ in
         genkan-module-typo = pkgs.testers.testBuildFailure (moduleConfig {
           services.genkan.settings.log.levle = "info";
         });
-        genkan-vm = import ./vm-test.nix self {
-          inherit pkgs;
-          # nisshi's `lib`, from the root flake now.
-          nisshi = inputs.self.lib.nisshi;
-          # masu's `lib`, from the root flake now.
-          masu = inputs.self.lib.masu;
-        };
-        genkan-vm-edge = import ./vm-test-edge.nix self {
-          inherit pkgs;
-          # nisshi's `lib`, from the root flake now.
-          nisshi = inputs.self.lib.nisshi;
-          # masu's `lib`, from the root flake now.
-          masu = inputs.self.lib.masu;
-        };
       };
 
       devShells.genkan = pkgs.mkShellNoCC {

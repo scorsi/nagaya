@@ -7,8 +7,3 @@ files(
         "package.nix",
     ],
 )
-
-files(
-    name = "h2c-probe",
-    srcs = ["h2c-probe.go"],
-)

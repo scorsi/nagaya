@@ -11,7 +11,4 @@ let
 in
 {
   inherit certs;
-  backend = "${pkgs.backend}/bin/backend";
-  sshBackend = "${pkgs.ssh_backend}/bin/ssh_backend";
-  sshClient = "${pkgs.ssh_client}/bin/ssh_client";
 }

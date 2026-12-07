@@ -12,10 +12,8 @@ system_test(
     script = "test.lua",
     deps = [
         "//domains/network/genkan/genkan-server",
+        "//domains/network/genkan/genkan-testkit",
         "//domains/network/genkan/nix:modules",
-        "//domains/network/genkan/tests/vm-edge/backend",
-        "//domains/network/genkan/tests/vm-edge/ssh_backend",
-        "//domains/network/genkan/tests/vm-edge/ssh_client",
         "//domains/observability/masu/masu-cli",
         "//domains/observability/nisshi/nisshi-cli",
     ],

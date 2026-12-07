@@ -27,10 +27,11 @@ the plan in [`docs/milestones.md`](docs/milestones.md), the config reference in 
 Nix flake: package, `nixosModules.genkan`, devShell, checks (`genkan-*` in
 the monorepo's root flake, one `nix build .#checks.<system>.<name>` at a time) run
 `go vet` and the unit tests, and on Linux build the validated
-config of [`nix/example.nix`](nix/example.nix), check that a typo in it
-fails the build, and run the NixOS VM tests of
-[`nix/vm-test.nix`](nix/vm-test.nix) and [`nix/vm-test-edge.nix`](nix/vm-test-edge.nix)
-(Linux builder only); `nix develop .#genkan` gives `go` and `gopls`; `nix fmt` formats the
+config of [`nix/example.nix`](nix/example.nix) and check that a typo in it
+fails the build; the NixOS tests of [`tests/vm`](tests/vm) and
+[`tests/vm-edge`](tests/vm-edge) are dandori system tests
+(`dandori test //domains/network/genkan/...`, Linux builder only).
+`nix develop .#genkan` gives `go` and `gopls`; `nix fmt` formats the
 Nix files.
 
 ## NixOS module

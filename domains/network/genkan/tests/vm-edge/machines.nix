@@ -2,7 +2,7 @@
 { pkgs, lib }:
 let
   assets = import ./assets.nix { inherit pkgs; };
-  inherit (assets) certs backend sshBackend;
+  inherit (assets) certs;
   edgeIP = "192.168.1.1";
   homelabIP = "192.168.1.2";
   clientIP = "192.168.1.3";
@@ -92,11 +92,11 @@ in
     systemd.services.backend = {
       wantedBy = [ "multi-user.target" ];
       before = [ "genkan.service" ];
-      serviceConfig.ExecStart = "${backend}";
+      serviceConfig.ExecStart = "${pkgs.genkan-testkit}/bin/genkan-testkit http-echo";
     };
     systemd.services.ssh-backend = {
       wantedBy = [ "multi-user.target" ];
-      serviceConfig.ExecStart = "${sshBackend}";
+      serviceConfig.ExecStart = "${pkgs.genkan-testkit}/bin/genkan-testkit tcp-echo";
     };
     services.genkan = {
       enable = true;

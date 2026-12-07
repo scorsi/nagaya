@@ -7,7 +7,7 @@ local machine = dandori.machine("machine")
 local data = dandori.data()
 local certs = data.certs
 local ca = data.ca
-local probe = data.probe
+local testkit = data.testkit
 
 ---@param host string
 ---@param path? string
@@ -57,7 +57,7 @@ machine:fail("curl -sS -k --resolve other.test:443:127.0.0.1 https://other.test/
 
 dandori.log("gRPC bidi stream over h2c: silent past 60 s, trailers relayed")
 machine:wait_for_unit("h2c-backend.service")
-out = machine:succeed(string.format("%s client 127.0.0.1:443 grpc.test %s 65s", probe, ca))
+out = machine:succeed(string.format("%s h2c client 127.0.0.1:443 grpc.test %s 65s", testkit, ca))
 check(out:find("ok alpn=h2 grpc-status=3 grpc-message=probe grpc-status-details-bin=CAMSBGRldGFpbA", 1, true) ~= nil,
   "grpc bidi stream", out)
 out = curl("grpc.test", "/proto", "--http2")

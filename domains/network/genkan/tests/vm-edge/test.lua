@@ -7,7 +7,7 @@ local homelab = dandori.machine("homelab")
 local client = dandori.machine("client")
 local data = dandori.data()
 local ca = data.ca
-local ssh_client = data.sshClient
+local testkit = data.testkit
 local EDGE, HOMELAB, CLIENT = data.edgeIP, data.homelabIP, data.clientIP
 local journal = "journalctl _SYSTEMD_UNIT=genkan.service -o cat"
 
@@ -58,7 +58,7 @@ check(out:sub(1, 12) == "HTTP/1.1 301", "redirect status", out)
 check(out:find("Location: https://app.test/p?q=1\r\n", 1, true) ~= nil, "redirect location", out)
 
 dandori.log("git SSH by port, without PROXY header, half-close carried both ways")
-out = client:succeed(string.format("%s %s", ssh_client, EDGE))
+out = client:succeed(string.format("%s tcp-client %s", testkit, EDGE))
 check(out == string.format("ping from %s", EDGE), "ssh passthrough", out)
 
 dandori.log("a reload keeps passthrough")

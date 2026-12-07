@@ -17,19 +17,10 @@ let
     echo docs > $out/docs/index.html
     echo x > $out/bare/x.txt
   '';
-
-  # A gRPC backend and client by hand (stdlib Go, built here; excluded from the package by its tag).
-  probe = pkgs.runCommand "h2c-probe" { nativeBuildInputs = [ pkgs.go ]; } ''
-    export HOME=$TMPDIR GOCACHE=$TMPDIR/go-cache CGO_ENABLED=0
-    cp ${../../nix/h2c-probe.go} probe.go
-    go build -o $out/bin/h2c-probe probe.go
-  '';
 in
 {
   inherit
     certs
     site
-    probe
     ;
-  backend = "${pkgs.backend}/bin/backend";
 }

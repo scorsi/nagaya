@@ -1,13 +1,3 @@
-//go:build ignore
-
-// h2c-probe stands in for a gRPC backend and client in the NixOS VM test (ADR 0016), standard
-// library only, gRPC framing by hand: a compression flag, a 4-byte length, the message.
-//
-//	h2c-probe server <addr>                        HTTP/1.1 and h2c prior knowledge on one port
-//	h2c-probe client <addr> <host> <ca> <silence>  bidi stream through genkan's TLS listener
-//
-// The server echoes every message of /echo.Echo/Bidi (HTTP/2 only) and ends the call with
-// grpc-status 3 in the trailers; any other path answers the request's protocol.
 package main
 
 import (
@@ -21,13 +11,19 @@ import (
 	"time"
 )
 
+// The h2c stand-in of ADR 0016: a gRPC backend and client by hand, standard library only, gRPC
+// framing by hand: a compression flag, a 4-byte length, the message.
+//
+// The server echoes every message of /echo.Echo/Bidi (HTTP/2 only) and ends the call with
+// grpc-status 3 in the trailers; any other path answers the request's protocol.
+
 func frame(msg []byte) []byte {
 	b := make([]byte, 5, 5+len(msg))
 	binary.BigEndian.PutUint32(b[1:], uint32(len(msg)))
 	return append(b, msg...)
 }
 
-func read(r io.Reader) ([]byte, error) {
+func readFrame(r io.Reader) ([]byte, error) {
 	var head [5]byte
 	if _, err := io.ReadFull(r, head[:]); err != nil {
 		return nil, err
@@ -37,7 +33,9 @@ func read(r io.Reader) ([]byte, error) {
 	return msg, err
 }
 
-func server(addr string) error {
+// h2cServer answers HTTP/1.1 and h2c prior knowledge on one port, as a gRPC backend behind a
+// route raised to a long progress timeout.
+func h2cServer(addr string) error {
 	p := new(http.Protocols)
 	p.SetHTTP1(true)
 	p.SetUnencryptedHTTP2(true)
@@ -54,7 +52,7 @@ func server(addr string) error {
 		w.WriteHeader(http.StatusOK)
 		w.(http.Flusher).Flush()
 		for {
-			msg, err := read(r.Body)
+			msg, err := readFrame(r.Body)
 			if err != nil {
 				break
 			}
@@ -67,7 +65,9 @@ func server(addr string) error {
 	})}).ListenAndServe()
 }
 
-func client(addr, host, ca string, silence time.Duration) error {
+// h2cClient streams three messages through genkan's TLS listener to the h2c server, stays silent
+// for the given duration before the last, and checks the trailers it gets back.
+func h2cClient(addr, host, ca string, silence time.Duration) error {
 	pem, err := os.ReadFile(ca)
 	if err != nil {
 		return err
@@ -101,34 +101,15 @@ func client(addr, host, ca string, silence time.Duration) error {
 		if _, err := pw.Write(frame([]byte(msg))); err != nil {
 			return err
 		}
-		if got, err := read(res.Body); err != nil || string(got) != "echo:"+msg {
+		if got, err := readFrame(res.Body); err != nil || string(got) != "echo:"+msg {
 			return fmt.Errorf("message %q: got %q, %v", msg, got, err)
 		}
 	}
 	pw.Close()
-	if _, err := read(res.Body); err != io.EOF {
+	if _, err := readFrame(res.Body); err != io.EOF {
 		return fmt.Errorf("end of stream: %v", err)
 	}
 	fmt.Printf("ok alpn=%s grpc-status=%s grpc-message=%s grpc-status-details-bin=%s\n", res.TLS.NegotiatedProtocol,
 		res.Trailer.Get("Grpc-Status"), res.Trailer.Get("Grpc-Message"), res.Trailer.Get("Grpc-Status-Details-Bin"))
 	return nil
-}
-
-func main() {
-	var err error
-	switch {
-	case len(os.Args) == 3 && os.Args[1] == "server":
-		err = server(os.Args[2])
-	case len(os.Args) == 6 && os.Args[1] == "client":
-		var silence time.Duration
-		if silence, err = time.ParseDuration(os.Args[5]); err == nil {
-			err = client(os.Args[2], os.Args[3], os.Args[4], silence)
-		}
-	default:
-		err = fmt.Errorf("usage: h2c-probe server <addr> | client <addr> <host> <ca> <silence>")
-	}
-	if err != nil {
-		fmt.Fprintln(os.Stderr, err)
-		os.Exit(1)
-	}
 }

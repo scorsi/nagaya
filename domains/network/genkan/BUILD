@@ -21,7 +21,5 @@ nix_fmt(
         "nix/flake-module.nix",
         "nix/module.nix",
         "nix/package.nix",
-        "nix/vm-test.nix",
-        "nix/vm-test-edge.nix",
     ],
 )

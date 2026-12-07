@@ -6,8 +6,6 @@ let
   inherit (assets)
     certs
     site
-    backend
-    probe
     ;
   dir = "/var/lib/hanko/test";
   late = "/var/lib/hanko/late";
@@ -24,13 +22,13 @@ in
     systemd.services.backend = {
       wantedBy = [ "multi-user.target" ];
       before = [ "genkan.service" ];
-      serviceConfig.ExecStart = "${backend}";
+      serviceConfig.ExecStart = "${pkgs.genkan-testkit}/bin/genkan-testkit http-echo";
     };
 
     systemd.services.h2c-backend = {
       wantedBy = [ "multi-user.target" ];
       before = [ "genkan.service" ];
-      serviceConfig.ExecStart = "${probe}/bin/h2c-probe server 127.0.0.1:8081";
+      serviceConfig.ExecStart = "${pkgs.genkan-testkit}/bin/genkan-testkit h2c server 127.0.0.1:8081";
     };
 
     systemd.tmpfiles.rules = [
