@@ -19,8 +19,9 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 - Questions that belong to kekkai (overlay network) or Torii (public VPS, a
   a platform host) are flagged, not decided here.
 - Verify from the monorepo's root with `dandori test //domains/network/genkan/...`: the Go
-  packages' tests and fmt, and nixfmt over `nix/`. The NixOS tests (`vm-test`, `vm-test-edge`) are
-  still checks of the root flake. Format with `dandori fmt` (`--check` to verify).
+  packages' tests and fmt, nixfmt over `nix/`, and the system tests of `tests/` (Lua scripts over
+  nspawn containers). Their Python predecessors in `nix/` (`vm-test`, `vm-test-edge`) remain
+  checks of the root flake until they are removed. Format with `dandori fmt` (`--check` to verify).
 
 ## Hard constraints
 
