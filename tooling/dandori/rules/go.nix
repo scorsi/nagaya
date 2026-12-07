@@ -47,7 +47,7 @@ let
     rel=${lib.escapeShellArg pkg}
     rel=''${rel#"$mod"}
     rel=./''${rel#/}
-    cd $tree/$mod
+    cd "$tree/$mod"
     export HOME=$TMPDIR GOCACHE=$TMPDIR/cache GOPATH=$TMPDIR/go GOTOOLCHAIN=local GOSUMDB=off
     export GOPROXY=file://$(cat .dandori-goproxy) CGO_ENABLED=0
     ${script}
@@ -96,9 +96,9 @@ in
   # it (`main.version`).
   go_binary =
     (run { nativeBuildInputs = [ pkgs.go ]; } (compile ''
-      go build -trimpath ${
-        lib.optionalString (version != "") ''-ldflags "-s -w -X main.version=${version}"''
-      } -o $out/bin/${lib.escapeShellArg name} "$rel"
+      go build -trimpath -ldflags "-s -w${
+        lib.optionalString (version != "") " -X main.version=${version}"
+      }" -o $out/bin/${lib.escapeShellArg name} "$rel"
     ''))
     // {
       dandoriBin = name;
