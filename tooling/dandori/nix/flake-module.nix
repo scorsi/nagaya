@@ -8,6 +8,7 @@ let
   src = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [
+      ../VERSION
       ../go.mod
       ../go.sum
       ../dandori-driver/lua # embedded in dandori-driver

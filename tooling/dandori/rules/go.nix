@@ -8,12 +8,24 @@
   kind,
   pkg,
   srcs,
+  srcPaths,
+  sources,
   deps,
   attrs,
   ...
 }:
 let
   inherit (pkgs) lib;
+
+  # A VERSION file among the target's files or its deps' (the `version` files target of the
+  # product's root): the binary's version, set as `main.version` as the Nix packages of the Go
+  # products do (ADR 0002: one version per product).
+  versionFile = lib.findFirst (p: baseNameOf p == "VERSION") null (
+    srcPaths ++ lib.concatMap (d: d.dandoriPaths or [ ]) deps
+  );
+  version = lib.optionalString (versionFile != null) (
+    lib.trim (lib.fileContents "${sources [ versionFile ]}/${versionFile}")
+  );
 
   # The target's sources and its dependencies' trees, at their repository paths, into $tree.
   merge = ''
@@ -35,7 +47,7 @@ let
     rel=${lib.escapeShellArg pkg}
     rel=''${rel#"$mod"}
     rel=./''${rel#/}
-    cd "$tree/$mod"
+    cd $tree/$mod
     export HOME=$TMPDIR GOCACHE=$TMPDIR/cache GOPATH=$TMPDIR/go GOTOOLCHAIN=local GOSUMDB=off
     export GOPROXY=file://$(cat .dandori-goproxy) CGO_ENABLED=0
     ${script}
@@ -79,14 +91,19 @@ in
     cp -r $tree $out
   '';
 
-  # The system tests find a binary's package under its name (`pkgs.genkan`), as they do a Rust crate's.
+  # The system tests find a binary's package under its name (`pkgs.genkan`), as they do a Rust
+  # crate's. With a VERSION file in reach, the package carries the version and the binary prints
+  # it (`main.version`).
   go_binary =
     (run { nativeBuildInputs = [ pkgs.go ]; } (compile ''
-      go build -trimpath -ldflags "-s -w" -o $out/bin/${lib.escapeShellArg name} "$rel"
+      go build -trimpath ${
+        lib.optionalString (version != "") ''-ldflags "-s -w -X main.version=${version}"''
+      } -o $out/bin/${lib.escapeShellArg name} "$rel"
     ''))
     // {
       dandoriBin = name;
-    };
+    }
+    // (lib.optionalAttrs (version != "") { inherit version; });
 
   # The output is the proof the tests passed.
   go_test = run { nativeBuildInputs = [ pkgs.go ] ++ tools; } (compile ''

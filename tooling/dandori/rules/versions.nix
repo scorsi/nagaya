@@ -11,12 +11,15 @@ let
   inherit (pkgs) lib;
   paths = lib.concatMap (d: d.dandoriPaths or [ ]) deps;
   tree = sources paths;
+  # Either kind of file may end its version with a newline.
   version =
     p:
-    if baseNameOf p == "VERSION" then
-      lib.fileContents "${tree}/${p}"
-    else
-      toString ((lib.importTOML "${tree}/${p}").package.version or "(none)");
+    lib.trim (
+      if baseNameOf p == "VERSION" then
+        lib.fileContents "${tree}/${p}"
+      else
+        toString ((lib.importTOML "${tree}/${p}").package.version or "(none)")
+    );
   declared = map (p: "${p}: ${version p}") paths;
   versions = lib.unique (map version paths);
 in

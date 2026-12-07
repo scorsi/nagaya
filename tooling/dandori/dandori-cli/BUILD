@@ -8,6 +8,7 @@ go_binary(
     ),
     deps = [
         "//tooling/dandori:mod",
+        "//tooling/dandori:version",
         "//tooling/dandori/dandori-graph",
         "//tooling/dandori/dandori-nixgen",
         "//tooling/dandori/dandori-rust",

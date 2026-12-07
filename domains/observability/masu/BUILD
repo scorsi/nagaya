@@ -14,6 +14,7 @@ nix_fmt(
 files(
     name = "manifests",
     srcs = [
+        "VERSION",
         "masu-cli/Cargo.toml",
         "masu-core/Cargo.toml",
         "masu-query/Cargo.toml",

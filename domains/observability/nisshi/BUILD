@@ -14,6 +14,7 @@ nix_fmt(
 files(
     name = "manifests",
     srcs = [
+        "VERSION",
         "nisshi-cli/Cargo.toml",
         "nisshi-core/Cargo.toml",
         "nisshi-store/Cargo.toml",

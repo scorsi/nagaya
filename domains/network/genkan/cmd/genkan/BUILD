@@ -8,6 +8,7 @@ go_binary(
     ),
     deps = [
         "//domains/network/genkan:mod",
+        "//domains/network/genkan:version",
         "//domains/network/genkan/internal/config",
         "//domains/network/genkan/internal/logging",
         "//domains/network/genkan/internal/metrics",

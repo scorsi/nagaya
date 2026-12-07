@@ -16,6 +16,7 @@ nix_fmt(
 files(
     name = "manifests",
     srcs = [
+        "VERSION",
         "hikyaku-agent/Cargo.toml",
         "hikyaku-testkit/Cargo.toml",
     ],

@@ -14,6 +14,7 @@ nix_fmt(
 files(
     name = "manifests",
     srcs = [
+        "VERSION",
         "oroshi-nix/Cargo.toml",
         "oroshi-server/Cargo.toml",
         "oroshi-store/Cargo.toml",

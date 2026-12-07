@@ -9,6 +9,7 @@ let
   src = lib.fileset.toSource {
     root = ../.;
     fileset = lib.fileset.unions [
+      ../VERSION
       ../go.mod
       (lib.fileset.maybeMissing ../go.sum)
       (lib.fileset.fileFilter (f: f.hasExt "go") ../.)
