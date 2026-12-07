@@ -79,9 +79,14 @@ in
     cp -r $tree $out
   '';
 
-  go_binary = run { nativeBuildInputs = [ pkgs.go ]; } (compile ''
-    go build -trimpath -ldflags "-s -w" -o $out/bin/${lib.escapeShellArg name} "$rel"
-  '');
+  # The system tests find a binary's package under its name (`pkgs.genkan`), as they do a Rust crate's.
+  go_binary =
+    (run { nativeBuildInputs = [ pkgs.go ]; } (compile ''
+      go build -trimpath -ldflags "-s -w" -o $out/bin/${lib.escapeShellArg name} "$rel"
+    ''))
+    // {
+      dandoriBin = name;
+    };
 
   # The output is the proof the tests passed.
   go_test = run { nativeBuildInputs = [ pkgs.go ] ++ tools; } (compile ''
