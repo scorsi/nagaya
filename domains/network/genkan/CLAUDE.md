@@ -19,8 +19,9 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 - Questions that belong to kekkai (overlay network) or Torii (public VPS, a
   a platform host) are flagged, not decided here.
 - Verify from the monorepo's root with `dandori test //domains/network/genkan/...`: the Go
-  packages' tests and fmt, nixfmt over `nix/`, and the system tests of `tests/` (Lua scripts over
-  nspawn containers). Format with `dandori fmt` (`--check` to verify).
+  packages' tests and fmt, nixfmt over `nix/`, the module tests of `tests/module*` (`nix_test`
+  targets), and the system tests of `tests/vm*` (Lua scripts over nspawn containers). Format
+  with `dandori fmt` (`--check` to verify).
 
 ## Hard constraints
 
@@ -28,9 +29,8 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
   overlay address and of certificate files only.
 - Secrets in config are sops file paths, never values.
 - Dependencies: only those listed in ADR 0005; anything else needs an ADR.
-- Nix flake is mandatory: package (`buildGoModule`), NixOS module, devShell,
-  checks (`genkan-*` in the monorepo's root flake, built one at a time from the root). Unit
-  tests run on every system; the module's TOML checks need a Linux builder.
+- Nix flake is mandatory: package (`buildGoModule`), NixOS module, devShell. genkan is
+  verified by dandori only: no `genkan-*` check is left in the monorepo's root flake.
 
 ## Vocabulary
 

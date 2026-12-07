@@ -1,5 +1,6 @@
-# Sample configuration for the module checks in flake.nix: the v1.0 homelab role on ishizue, with
-# illustrative names: the LAN listener, and the overlay listener fed by the edge. Building its /etc/genkan/genkan.toml runs `genkan validate` on it.
+# Sample configuration for the module tests of tests/module*: the v1.0 homelab role on ishizue,
+# with illustrative names: the LAN listener, and the overlay listener fed by the edge. Building
+# its /etc/genkan/genkan.toml runs `genkan validate` on it.
 {
   system.stateVersion = "26.05";
 

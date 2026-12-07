@@ -6,8 +6,8 @@ See [README.md](README.md) for the layout. Each product has its own `CLAUDE.md` 
 ## Verification: dandori, then the root flake's checks
 
 Products move from the root flake's checks to dandori targets one by one (dandori ADR 0008).
-A product with BUILD files and no `<product>-*` root check (hikyaku, kekkai, masu, nisshi,
-oroshi) is verified by dandori only; the others by their root checks (Nix section below).
+A product with BUILD files and no `<product>-*` root check (genkan, hikyaku, kekkai, masu,
+nisshi, oroshi) is verified by dandori only; the others by their root checks (Nix section below).
 
 - Use `./result-packages.x86_64-linux.dandori/bin/dandori` from the root; rebuild it
   (`nix build -o result-packages.x86_64-linux.dandori .#packages.x86_64-linux.dandori`) after

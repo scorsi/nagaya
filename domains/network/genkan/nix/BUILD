@@ -7,3 +7,9 @@ files(
         "package.nix",
     ],
 )
+
+# The sample configuration the module tests of tests/module* evaluate.
+files(
+    name = "example",
+    srcs = ["example.nix"],
+)
