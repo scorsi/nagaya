@@ -1,4 +1,4 @@
-# hikyaku built by crane from the repository's Cargo workspace (../../../../tooling/nix/cargo-workspace.nix);
+# hikyaku built by crane from the repository's Cargo workspace (../../../../nix/cargo-workspace.nix);
 # it includes masu's and nisshi's generated ingestion code, as its dandori targets do.
 {
   lib,
@@ -8,7 +8,7 @@
   craneLib,
 }:
 let
-  workspace = import ../../../../tooling/nix/cargo-workspace.nix {
+  workspace = import ../../../../nix/cargo-workspace.nix {
     inherit
       lib
       craneLib

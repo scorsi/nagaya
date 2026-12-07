@@ -1,4 +1,4 @@
-# masu built by crane from the repository's Cargo workspace (../../../../tooling/nix/cargo-workspace.nix): the
+# masu built by crane from the repository's Cargo workspace (../../../../nix/cargo-workspace.nix): the
 # data CLI `masu`, datastore `masu-store` and reader `masu-query` (ADR 0012) in one package. The
 # test pusher of ADR 0009 is a dandori target (//domains/observability/masu/masu-testkit).
 {
@@ -9,7 +9,7 @@
   craneLib,
 }:
 let
-  workspace = import ../../../../tooling/nix/cargo-workspace.nix {
+  workspace = import ../../../../nix/cargo-workspace.nix {
     inherit
       lib
       craneLib

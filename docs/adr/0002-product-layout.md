@@ -73,7 +73,8 @@ domains/<domain>/<p>/   a product, by concern:
                         personal/       rirekisho
 libraries/<p>/          code shared by the domains, with no concern of its own: nuri
 tooling/<p>/            the tools the repository itself is built and worked with: dandori kanna
-                        shiori; and nix/cargo-workspace.nix
+                        shiori
+nix/cargo-workspace.nix  the root Cargo workspace for the products' crane packages, next to it
 platform/               configuration only: features/ flake/ shared/ infra/ scripts/
 machines/<host>/        default.nix, secrets/, recovery.yaml; machines/hardware/ holds the
                         hardware modules
@@ -126,7 +127,7 @@ gives a directory: its content keeps its relative paths.
 | `rirekisho/` | `domains/personal/rirekisho/` |
 | `nuri/` (whole tree, `nix/flake-module.nix` included) | `libraries/nuri/` |
 | `dandori/`, `kanna/`, `shiori/` | `tooling/<p>/` |
-| `nix/cargo-workspace.nix` | `tooling/nix/cargo-workspace.nix` |
+| `nix/cargo-workspace.nix` | unchanged: it describes the root Cargo workspace and stays beside it (first moved under `tooling/`, put back in the commit that follows) |
 | `kiso/modules/base/{home-manager,nix,owner,secrets}.nix` | `platform/features/` |
 | `kiso/modules/home/{cli,fish,git,kanna,nushell,pay-respects,ssh,theme,tmux}.nix` | `platform/features/` |
 | `kiso/modules/macos/{defaults,homebrew}.nix` | `platform/features/` |
@@ -163,7 +164,7 @@ for upwards from a file's directory: sops stops at the first `.sops.yaml` above 
 Only paths move in the history. The files below change content, in one commit after the rewrite:
 
 - The root `flake.nix`: the eighteen imports by their new paths, kiso's two imports in their place.
-- `Cargo.toml`'s members; `tooling/nix/cargo-workspace.nix`'s sources and the five Rust products'
+- `Cargo.toml`'s members; `nix/cargo-workspace.nix`'s sources and the five Rust products'
   `nix/` files that read it.
 - BUILD labels in every BUILD file and every file naming a label (148 files).
 - `.gitattributes`: `hosts/*/recovery.yaml` becomes `machines/*/recovery.yaml`. The rules for

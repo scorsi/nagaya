@@ -1,4 +1,4 @@
-# oroshi-server built by crane from the repository's Cargo workspace (../../../../tooling/nix/cargo-workspace.nix).
+# oroshi-server built by crane from the repository's Cargo workspace (../../../../nix/cargo-workspace.nix).
 {
   lib,
   craneLib,
@@ -9,7 +9,7 @@
   pkg-config,
 }:
 let
-  workspace = import ../../../../tooling/nix/cargo-workspace.nix {
+  workspace = import ../../../../nix/cargo-workspace.nix {
     inherit
       lib
       craneLib

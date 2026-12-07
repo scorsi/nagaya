@@ -17,21 +17,21 @@ in
   common = {
     strictDeps = true;
     src = lib.fileset.toSource {
-      root = ../../.;
+      root = ../.;
       fileset = lib.fileset.unions [
-        ../../Cargo.toml
-        ../../Cargo.lock
-        (craneLib.fileset.commonCargoSources ../../domains/observability/hikyaku)
-        (craneLib.fileset.commonCargoSources ../../domains/network/kekkai)
-        (craneLib.fileset.commonCargoSources ../../domains/observability/masu)
-        (craneLib.fileset.commonCargoSources ../../domains/observability/nisshi)
-        (craneLib.fileset.commonCargoSources ../../domains/forge/oroshi)
+        ../Cargo.toml
+        ../Cargo.lock
+        (craneLib.fileset.commonCargoSources ../domains/observability/hikyaku)
+        (craneLib.fileset.commonCargoSources ../domains/network/kekkai)
+        (craneLib.fileset.commonCargoSources ../domains/observability/masu)
+        (craneLib.fileset.commonCargoSources ../domains/observability/nisshi)
+        (craneLib.fileset.commonCargoSources ../domains/forge/oroshi)
         # oroshi-store compiles its schema in (include_str!).
-        ../../domains/forge/oroshi/oroshi-store/src/schema.sql
+        ../domains/forge/oroshi/oroshi-store/src/schema.sql
         # The protos only: <dir>/dandori-out is the working tree's link to generated code.
-        (protos ../../domains/network/kekkai/proto)
-        (protos ../../domains/observability/masu/proto)
-        (protos ../../domains/observability/nisshi/proto)
+        (protos ../domains/network/kekkai/proto)
+        (protos ../domains/observability/masu/proto)
+        (protos ../domains/observability/nisshi/proto)
       ];
     };
   };
