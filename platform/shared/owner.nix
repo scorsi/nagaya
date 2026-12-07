@@ -19,7 +19,6 @@
   # Where the bootstrap script clones the monorepo, whose root flake `drs` rebuilds from; kanna's
   # live clone (kanna-dev) is its kanna/ directory.
   platform.configDir = "repositories/nagaya";
-  platform.reposDir = "repositories/nagaya";
   # The root flake also re-exports every product's checks, NixOS VM tests included: too heavy at once.
   platform.checkOwnChecksOnly = true;
 

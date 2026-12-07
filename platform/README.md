@@ -428,7 +428,7 @@ features": nothing about these machines goes into them.
 The Neovim config is a product of the monorepo, [kanna](../tooling/kanna), whose module the root
 flake exposes (`homeModules.kanna`). Feature `kanna`: the config from the store, frozen with the
 commit. Feature `kanna-dev` (jiban): `~/.config/nvim` links to the clone in
-`<reposDir>/kanna` (`platform.reposDir`), so Lua edits apply without a rebuild. Nix changes in
+`<configDir>/tooling/kanna` (`platform.configDir`), so Lua edits apply without a rebuild. Nix changes in
 kanna apply at the next switch.
 
 ## Options and features
@@ -436,8 +436,7 @@ kanna apply at the next switch.
 | Option               | What it is                                                                  |
 | -------------------- | --------------------------------------------------------------------------- |
 | `platform.owner`     | the primary user: name, full name, email, FIDO2 SSH keys (login and commit signing) |
-| `platform.configDir` | where the repository is cloned, relative to home (`drs` rebuilds from there) |
-| `platform.reposDir`  | where clones of other repos live (`repositories` by default; kanna's live clone) |
+| `platform.configDir` | where the repository is cloned, relative to home (`drs` rebuilds from there; kanna-dev finds kanna's directory there) |
 | `platform.stateVersions` | `darwin`, `nixos`, `homeManager` state versions                         |
 
 The features declare the other options (`platform.secrets`… is not one: `secrets` is the sops-nix

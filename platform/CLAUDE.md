@@ -54,7 +54,8 @@ platform is and how it is laid out.
 ## kanna (the Neovim config)
 
 Neovim and its Lua config live in their own directory of the monorepo, `tooling/kanna`
-(`../tooling/kanna`); on jiban `~/.config/nvim` links to that directory (`platform.reposDir`).
+(`../tooling/kanna`); with the `kanna-dev` feature, `~/.config/nvim` links to that directory
+in the repository's clone (`platform.configDir`).
 A Neovim change is committed **in `tooling/kanna/`**; the platform picks it up at the next
 switch, no pin to move.
 

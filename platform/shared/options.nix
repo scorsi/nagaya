@@ -53,15 +53,6 @@ in
       '';
     };
 
-    reposDir = mkOption {
-      type = types.str;
-      default = "repositories";
-      description = ''
-        Where clones of the owner's other repos live, relative to the home directory (kanna's
-        live clone is <reposDir>/kanna, see the `kanna-dev` feature).
-      '';
-    };
-
     checkOwnChecksOnly = mkOption {
       type = types.bool;
       default = false;

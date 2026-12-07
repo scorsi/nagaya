@@ -2,12 +2,12 @@
 # Its home-manager module installs Neovim and owns ~/.config/nvim.
 #
 #   kanna      the config from the store: frozen, the plugins follow the lockfile pinned by flake.lock.
-#   kanna-dev  where the config is worked on: ~/.config/nvim links to the live clone in
-#              <reposDir>/kanna (Lua edits apply without a rebuild, lazy.nvim updates the clone's
+#   kanna-dev  where the config is worked on: ~/.config/nvim links to kanna's directory in the
+#              repository's clone (Lua edits apply without a rebuild, lazy.nvim updates the clone's
 #              lockfile), plus the LSP servers and formatters.
 { config, inputs, ... }:
 let
-  inherit (config.platform) reposDir;
+  inherit (config.platform) configDir;
 in
 {
   flake.modules.homeManager.kanna = {
@@ -18,7 +18,7 @@ in
     { config, ... }:
     {
       programs.kanna = {
-        devPath = "${config.home.homeDirectory}/${reposDir}/kanna";
+        devPath = "${config.home.homeDirectory}/${configDir}/tooling/kanna";
         withDevTools = true;
       };
     };
