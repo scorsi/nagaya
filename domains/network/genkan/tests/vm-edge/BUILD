@@ -11,7 +11,7 @@ system_test(
     machines = "machines.nix",
     script = "test.lua",
     deps = [
-        "//domains/network/genkan/cmd/genkan",
+        "//domains/network/genkan/genkan-server",
         "//domains/network/genkan/nix:modules",
         "//domains/network/genkan/tests/vm-edge/backend",
         "//domains/network/genkan/tests/vm-edge/ssh_backend",

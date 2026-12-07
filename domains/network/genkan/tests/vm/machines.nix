@@ -16,10 +16,10 @@ in
 {
   machine = {
     imports = [
-      (import ../../nix/module.nix { packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan; })
+      (import ../../nix/module.nix {
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+      })
     ];
-
-    services.genkan.package = lib.mkForce pkgs.genkan;
 
     systemd.services.backend = {
       wantedBy = [ "multi-user.target" ];

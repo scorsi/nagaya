@@ -1,5 +1,7 @@
 result
 result-*
 .direnv/
-/genkan
+# The binary `go build ./genkan-server` writes here; the directory of the same name is tracked.
+/genkan-server
+!/genkan-server/
 .claude/napkin.md

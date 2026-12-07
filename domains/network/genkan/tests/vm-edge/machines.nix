@@ -32,10 +32,11 @@ in
   edge = {
     imports = [
       (interfaces { eth1 = edgeIP; })
-      (import ../../nix/module.nix { packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan; })
+      (import ../../nix/module.nix {
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+      })
     ];
     virtualisation.vlans = [ 1 ];
-    services.genkan.package = lib.mkForce pkgs.genkan;
     networking.firewall.allowedTCPPorts = [
       80
       443
@@ -78,10 +79,11 @@ in
   homelab = {
     imports = [
       (interfaces { eth1 = homelabIP; })
-      (import ../../nix/module.nix { packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan; })
+      (import ../../nix/module.nix {
+        packages.${pkgs.stdenv.hostPlatform.system}.genkan = pkgs.genkan-server;
+      })
     ];
     virtualisation.vlans = [ 1 ];
-    services.genkan.package = lib.mkForce pkgs.genkan;
     networking.firewall.allowedTCPPorts = [
       443
       2222

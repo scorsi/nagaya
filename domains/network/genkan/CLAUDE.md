@@ -41,5 +41,5 @@ Reverse proxy in Go for a Nix homelab. Read `docs/adr/README.md` and
 - kekkai: the future overlay network replacing Tailscale; provides stable
   per-node addresses and transport encryption.
 - kajiba: a future git forge; may need path-prefix routing.
-- Go packages take plain English names (`config`, `router`, `cert`, `serve`);
+- Go packages take plain English names (`config`, `router`, `cert`, `logging`, `metrics`);
   Japanese names are for repos and hosts only.
