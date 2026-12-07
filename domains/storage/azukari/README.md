@@ -48,7 +48,7 @@ from the store; symlinks in the copy are refused, rsync's temporary `.name.XXXXX
 
 ## Not its job
 
-The live data of services, S3 compatibility, package registries ([oroshi](../oroshi)),
+The live data of services, S3 compatibility, package registries ([oroshi](../../forge/oroshi)),
 a general-purpose client, a web UI.
 
 ## Documents

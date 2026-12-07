@@ -9,7 +9,7 @@ backups that do not go through a workstation, survive the loss of the node that 
 and of the local storage, and that a compromised node cannot erase. Every other piece of the
 stack is built in house; the backups are the one place still served by a third-party tool.
 
-[oroshi](../../../oroshi) (0001) keeps a generic artifact store and S3 compatibility out of its
+[oroshi](../../../../forge/oroshi) (0001) keeps a generic artifact store and S3 compatibility out of its
 scope on purpose: it serves package ecosystems to their stock clients and holds mostly
 rebuildable cache. The data here has the opposite profile: the owner is its only source, it
 must never be lost, and it is opaque to whoever keeps it.
